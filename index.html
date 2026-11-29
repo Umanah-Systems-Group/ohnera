@@ -55,7 +55,7 @@ nav.light.solid{background:rgba(244,241,236,.8);border-bottom-color:rgba(0,0,0,.
 nav.light{color:var(--char)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 17px/1 var(--display);letter-spacing:.32em}
-.logo svg{height:36px;width:auto;aspect-ratio:385/100}
+.logo svg{height:40px;width:auto;aspect-ratio:375/112}
 .nav-links{display:flex;gap:34px;list-style:none;font-size:14px}
 .nav-links a{text-decoration:none;opacity:.72;transition:opacity .2s}
 .nav-links a:hover{opacity:1}
@@ -138,26 +138,22 @@ nav.light{color:var(--char)}
 @media(max-width:600px){.tag{position:static;display:inline-block;margin-bottom:14px}}
 
 /* APP */
-#app{padding:40px 0 170px}
-.app-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-.phone{width:min(330px,80vw);aspect-ratio:9/19.3;background:#000;border-radius:52px;padding:12px;justify-self:center;box-shadow:0 60px 120px -40px rgba(0,0,0,.45),0 0 0 1.5px #2a2b2d inset;position:relative}
-.screen{width:100%;height:100%;border-radius:42px;background:#060606;overflow:hidden;color:#eee;padding:54px 22px 22px;position:relative;font-size:12px}
-.screen .tt{font:500 11px var(--sans);color:#8a857e;letter-spacing:.12em;text-transform:uppercase}
-.screen h5{font:500 24px/1.15 var(--display);letter-spacing:-.02em;margin:8px 0 18px;color:#fff}
-.fuel{display:flex;gap:16px;align-items:stretch;height:46%}
-.scale{width:14px;border-radius:10px;background:linear-gradient(#3DDC97,#A99BFF 45%,#5BC8F5 70%,#FF8FB1);position:relative}
-.scale i{position:absolute;left:-6px;width:26px;height:26px;border-radius:50%;background:#fff;border:5px solid #060606;box-shadow:0 0 0 2px #3DDC97;top:18%;transition:top 1.8s cubic-bezier(.2,.8,.2,1)}
-.fuel-copy{display:flex;flex-direction:column;justify-content:space-between;padding:4px 0}
-.fuel-copy b{font:500 34px/1 var(--display);color:var(--green);letter-spacing:-.03em}
-.fuel-copy p{color:#9a958e;line-height:1.45}
-.chip{display:inline-block;padding:7px 11px;border-radius:99px;background:#161718;color:#d6d2cc;font-size:11px;margin:4px 4px 0 0}
-.breathe-btn{position:absolute;left:22px;right:22px;bottom:24px;height:52px;border-radius:99px;background:var(--orange);color:#140800;display:grid;place-items:center;font:600 14px var(--sans)}
-.app-feats{display:grid;gap:30px;margin-top:44px}
-.feat{display:grid;grid-template-columns:44px 1fr;gap:18px}
-.feat .ic{width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center}
-.feat h4{font:500 18px var(--display);letter-spacing:-.02em;margin-bottom:4px}
-.feat p{font-size:15px;color:#6d675f}
-@media(max-width:900px){.app-grid{grid-template-columns:1fr}}
+#app{position:relative;height:640vh}
+.app-stage{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden;padding-top:64px}
+.app-grid{display:grid;grid-template-columns:auto 1fr;gap:80px;align-items:center}
+.phone{height:min(calc(100svh - 120px),760px);aspect-ratio:780/1688;background:#000;border-radius:54px;padding:11px;box-shadow:0 60px 120px -40px rgba(0,0,0,.5),0 0 0 1.5px #2a2b2d inset;justify-self:center}
+.screen{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:#000}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateY(40px) scale(.98);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.screen img.on{opacity:1;transform:none}
+.screen img.past{opacity:0;transform:translateY(-40px) scale(.98)}
+.asteps{list-style:none;display:grid;gap:2px}
+.asteps li{padding:12px 0 12px 22px;border-left:2px solid rgba(0,0,0,.1);opacity:.38;transition:opacity .5s,border-color .5s}
+.asteps li b{font:500 19px/1.25 var(--display);letter-spacing:-.02em;display:block}
+.asteps li span{display:block;color:#6d675f;font-size:15px;max-height:0;overflow:hidden;transition:max-height .6s,margin .6s}
+.asteps li.on{opacity:1;border-color:var(--orange)}
+.asteps li.on span{max-height:90px;margin-top:6px}
+.sample{font-size:12px;color:#a49d93;margin-top:22px}
+@media(max-width:900px){.app-grid{grid-template-columns:1fr;gap:16px}.phone{height:56svh}.app-stage .h-m,.app-stage .eyebrow{display:none}.asteps li:not(.on){display:none}.asteps li{border:0;padding:0;text-align:center}.sample{text-align:center;margin-top:8px}}
 
 /* KOLA STORY */
 #kola{padding:190px 0;position:relative;overflow:hidden}
@@ -189,14 +185,23 @@ blockquote small{display:block;font:400 14px var(--sans);color:var(--stone);marg
 .status.first{background:var(--green);color:#03140c}
 
 /* CORE */
-#core{padding:170px 0}
-.core-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:end}
-.core-img{border-radius:32px;overflow:hidden;background:#000;margin-top:70px}
-.core-img img{width:100%;height:auto}
-.ticks{list-style:none;margin-top:36px;display:grid;gap:16px}
-.ticks li{display:grid;grid-template-columns:26px 1fr;gap:12px;color:#c9c4bc}
-.ticks li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:9px;box-shadow:0 0 10px var(--green)}
-@media(max-width:900px){.core-grid{grid-template-columns:1fr}}
+#core{position:relative;height:420vh}
+.core-stage{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden;padding-top:64px}
+.core-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.core-vis{position:relative;height:min(calc(100svh - 110px),820px);display:grid;place-items:center}
+.core-vis canvas{height:100%;max-width:100%;object-fit:contain;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(ellipse 62% 60% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 62% 60% at 50% 50%,#000 60%,transparent 100%);transition:opacity .6s,transform .8s}
+.core-vis img{position:absolute;width:100%;border-radius:28px;opacity:0;transform:translateX(60px) scale(.96);transition:opacity .8s,transform 1s cubic-bezier(.2,.8,.2,1)}
+#core.mask .core-vis canvas{opacity:0;transform:translateX(-80px) scale(.9)}
+#core.mask .core-vis img{opacity:1;transform:none}
+.csteps{list-style:none;display:grid;gap:4px;counter-reset:c}
+.csteps li{counter-increment:c;display:grid;grid-template-columns:44px 1fr;column-gap:16px;padding:16px 0;border-top:1px solid var(--line);opacity:.32;transition:opacity .5s}
+.csteps li::before{content:counter(c);grid-row:span 2;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font:500 14px var(--sans);transition:background .5s,color .5s,border-color .5s}
+.csteps li b{font:500 20px var(--display);letter-spacing:-.02em}
+.csteps li span{color:#a9a49c;font-size:15px;max-height:0;overflow:hidden;transition:max-height .6s}
+.csteps li.on{opacity:1}
+.csteps li.on::before{background:var(--green);border-color:var(--green);color:#03140c}
+.csteps li.on span{max-height:120px;margin-top:6px}
+@media(max-width:900px){.core-grid{grid-template-columns:1fr;gap:10px}.core-vis{height:42svh}.csteps li{padding:8px 0}.csteps li:not(.on){display:none}.core-stage .h-m{margin:6px 0 12px!important;font-size:28px}}
 
 /* CALM */
 #calm{padding:150px 0;text-align:center;position:relative;overflow:hidden}
@@ -257,7 +262,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 50px;color:var(--stone);f
 
 <nav id="nav">
   <div class="wrap nav-in">
-    <a href="#hero" class="logo" aria-label="Ohnera home"><svg viewBox="10 50 385 100" role="img" aria-label="Ohnera"><use href="#wordmark"/></svg></a>
+    <a href="#hero" class="logo" aria-label="Ohnera home"><svg viewBox="10 44 375 112" role="img" aria-label="Ohnera"><use href="#wordmark"/></svg></a>
     <ul class="nav-links">
       <li><a href="#spin">Ohnera Uwem</a></li>
       <li><a href="#family">The family</a></li>
@@ -271,11 +276,10 @@ footer{border-top:1px solid var(--line);padding:60px 0 50px;color:var(--stone);f
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <!-- Ohnera "Kola O" wordmark and split-kola symbol (final logo, 2026-11-29) -->
-    <path id="kolaRingUnused" d="M83.19,100.00 L83.27,99.08 L83.49,98.14 L83.72,97.19 L83.87,96.23 L83.89,95.28 L83.75,94.34 L83.48,93.42 L83.13,92.53 L82.71,91.67 L82.24,90.83 L81.73,90.01 L81.19,89.22 L80.62,88.45 L80.02,87.71 L79.41,86.99 L78.78,86.29 L78.15,85.62 L77.50,84.97 L76.85,84.34 L76.19,83.72 L75.54,83.12 L74.89,82.54 L74.25,81.96 L73.62,81.39 L72.99,80.83 L72.37,80.26 L71.76,79.70 L71.17,79.14 L70.58,78.57 L70.00,78.00 L69.43,77.42 L68.86,76.83 L68.30,76.24 L67.74,75.63 L67.17,75.01 L66.61,74.38 L66.04,73.75 L65.46,73.11 L64.88,72.46 L64.28,71.81 L63.66,71.15 L63.03,70.50 L62.38,69.85 L61.71,69.22 L61.01,68.59 L60.29,67.98 L59.55,67.38 L58.78,66.81 L57.99,66.27 L57.17,65.76 L56.33,65.29 L55.47,64.85 L54.59,64.46 L53.68,64.11 L52.76,63.81 L51.83,63.56 L50.88,63.36 L49.93,63.22 L48.97,63.14 L48.00,63.11 L47.03,63.14 L46.07,63.22 L45.12,63.36 L44.17,63.56 L43.24,63.81 L42.32,64.11 L41.41,64.46 L40.53,64.85 L39.67,65.29 L38.83,65.76 L38.01,66.27 L37.22,66.81 L36.45,67.38 L35.71,67.98 L34.99,68.59 L34.29,69.22 L33.62,69.85 L32.97,70.50 L32.34,71.15 L31.72,71.81 L31.12,72.46 L30.54,73.11 L29.96,73.75 L29.39,74.38 L28.83,75.01 L28.26,75.63 L27.70,76.24 L27.14,76.83 L26.57,77.42 L26.00,78.00 L25.42,78.57 L24.83,79.14 L24.24,79.70 L23.63,80.26 L23.01,80.83 L22.38,81.39 L21.75,81.96 L21.11,82.54 L20.46,83.12 L19.81,83.72 L19.15,84.34 L18.50,84.97 L17.85,85.62 L17.22,86.29 L16.59,86.99 L15.98,87.71 L15.38,88.45 L14.81,89.22 L14.27,90.01 L13.76,90.83 L13.29,91.67 L12.87,92.53 L12.52,93.42 L12.25,94.34 L12.11,95.28 L12.13,96.23 L12.28,97.19 L12.51,98.14 L12.73,99.08 L12.81,100.00 L12.73,100.92 L12.51,101.86 L12.28,102.81 L12.13,103.77 L12.11,104.72 L12.25,105.66 L12.52,106.58 L12.87,107.47 L13.29,108.33 L13.76,109.17 L14.27,109.99 L14.81,110.78 L15.38,111.55 L15.98,112.29 L16.59,113.01 L17.22,113.71 L17.85,114.38 L18.50,115.03 L19.15,115.66 L19.81,116.28 L20.46,116.88 L21.11,117.46 L21.75,118.04 L22.38,118.61 L23.01,119.17 L23.63,119.74 L24.24,120.30 L24.83,120.86 L25.42,121.43 L26.00,122.00 L26.57,122.58 L27.14,123.17 L27.70,123.76 L28.26,124.37 L28.83,124.99 L29.39,125.62 L29.96,126.25 L30.54,126.89 L31.12,127.54 L31.72,128.19 L32.34,128.85 L32.97,129.50 L33.62,130.15 L34.29,130.78 L34.99,131.41 L35.71,132.02 L36.45,132.62 L37.22,133.19 L38.01,133.73 L38.83,134.24 L39.67,134.71 L40.53,135.15 L41.41,135.54 L42.32,135.89 L43.24,136.19 L44.17,136.44 L45.12,136.64 L46.07,136.78 L47.03,136.86 L48.00,136.89 L48.97,136.86 L49.93,136.78 L50.88,136.64 L51.83,136.44 L52.76,136.19 L53.68,135.89 L54.59,135.54 L55.47,135.15 L56.33,134.71 L57.17,134.24 L57.99,133.73 L58.78,133.19 L59.55,132.62 L60.29,132.02 L61.01,131.41 L61.71,130.78 L62.38,130.15 L63.03,129.50 L63.66,128.85 L64.28,128.19 L64.88,127.54 L65.46,126.89 L66.04,126.25 L66.61,125.62 L67.17,124.99 L67.74,124.37 L68.30,123.76 L68.86,123.17 L69.43,122.58 L70.00,122.00 L70.58,121.43 L71.17,120.86 L71.76,120.30 L72.37,119.74 L72.99,119.17 L73.62,118.61 L74.25,118.04 L74.89,117.46 L75.54,116.88 L76.19,116.28 L76.85,115.66 L77.50,115.03 L78.15,114.38 L78.78,113.71 L79.41,113.01 L80.02,112.29 L80.62,111.55 L81.19,110.78 L81.73,109.99 L82.24,109.17 L82.71,108.33 L83.13,107.47 L83.48,106.58 L83.75,105.66 L83.89,104.72 L83.87,103.77 L83.72,102.81 L83.49,101.86 L83.27,100.92 Z"/>
-    <clipPath id="kolaClip"><path d="M182.45,100.00 L182.62,98.10 L183.06,96.17 L183.54,94.21 L183.86,92.24 L183.88,90.27 L183.60,88.34 L183.06,86.46 L182.32,84.63 L181.45,82.85 L180.48,81.11 L179.44,79.43 L178.32,77.80 L177.15,76.22 L175.93,74.69 L174.67,73.21 L173.38,71.78 L172.06,70.40 L170.73,69.06 L169.39,67.75 L168.05,66.49 L166.70,65.25 L165.37,64.04 L164.04,62.86 L162.74,61.68 L161.45,60.52 L160.18,59.37 L158.93,58.21 L157.70,57.06 L156.48,55.89 L155.29,54.71 L154.11,53.52 L152.94,52.30 L151.79,51.07 L150.63,49.82 L149.48,48.55 L148.32,47.26 L147.14,45.96 L145.96,44.63 L144.75,43.30 L143.51,41.95 L142.25,40.61 L140.94,39.27 L139.60,37.94 L138.22,36.62 L136.79,35.33 L135.31,34.07 L133.78,32.85 L132.20,31.68 L130.57,30.56 L128.89,29.51 L127.16,28.53 L125.38,27.64 L123.56,26.82 L121.70,26.11 L119.81,25.49 L117.89,24.98 L115.94,24.57 L113.97,24.28 L111.99,24.11 L110.00,24.05 L108.01,24.11 L106.03,24.28 L104.06,24.57 L102.11,24.98 L100.19,25.49 L98.30,26.11 L96.44,26.82 L94.62,27.64 L92.84,28.53 L91.11,29.51 L89.43,30.56 L87.80,31.68 L86.22,32.85 L84.69,34.07 L83.21,35.33 L81.78,36.62 L80.40,37.94 L79.06,39.27 L77.75,40.61 L76.49,41.95 L75.25,43.30 L74.04,44.63 L72.86,45.96 L71.68,47.26 L70.52,48.55 L69.37,49.82 L68.21,51.07 L67.06,52.30 L65.89,53.52 L64.71,54.71 L63.52,55.89 L62.30,57.06 L61.07,58.21 L59.82,59.37 L58.55,60.52 L57.26,61.68 L55.96,62.86 L54.63,64.04 L53.30,65.25 L51.95,66.49 L50.61,67.75 L49.27,69.06 L47.94,70.40 L46.62,71.78 L45.33,73.21 L44.07,74.69 L42.85,76.22 L41.68,77.80 L40.56,79.43 L39.52,81.11 L38.55,82.85 L37.68,84.63 L36.94,86.46 L36.40,88.34 L36.12,90.27 L36.14,92.24 L36.46,94.21 L36.94,96.17 L37.38,98.10 L37.55,100.00 L37.38,101.90 L36.94,103.83 L36.46,105.79 L36.14,107.76 L36.12,109.73 L36.40,111.66 L36.94,113.54 L37.68,115.37 L38.55,117.15 L39.52,118.89 L40.56,120.57 L41.68,122.20 L42.85,123.78 L44.07,125.31 L45.33,126.79 L46.62,128.22 L47.94,129.60 L49.27,130.94 L50.61,132.25 L51.95,133.51 L53.30,134.75 L54.63,135.96 L55.96,137.14 L57.26,138.32 L58.55,139.48 L59.82,140.63 L61.07,141.79 L62.30,142.94 L63.52,144.11 L64.71,145.29 L65.89,146.48 L67.06,147.70 L68.21,148.93 L69.37,150.18 L70.52,151.45 L71.68,152.74 L72.86,154.04 L74.04,155.37 L75.25,156.70 L76.49,158.05 L77.75,159.39 L79.06,160.73 L80.40,162.06 L81.78,163.38 L83.21,164.67 L84.69,165.93 L86.22,167.15 L87.80,168.32 L89.43,169.44 L91.11,170.49 L92.84,171.47 L94.62,172.36 L96.44,173.18 L98.30,173.89 L100.19,174.51 L102.11,175.02 L104.06,175.43 L106.03,175.72 L108.01,175.89 L110.00,175.95 L111.99,175.89 L113.97,175.72 L115.94,175.43 L117.89,175.02 L119.81,174.51 L121.70,173.89 L123.56,173.18 L125.38,172.36 L127.16,171.47 L128.89,170.49 L130.57,169.44 L132.20,168.32 L133.78,167.15 L135.31,165.93 L136.79,164.67 L138.22,163.38 L139.60,162.06 L140.94,160.73 L142.25,159.39 L143.51,158.05 L144.75,156.70 L145.96,155.37 L147.14,154.04 L148.32,152.74 L149.48,151.45 L150.63,150.18 L151.79,148.93 L152.94,147.70 L154.11,146.48 L155.29,145.29 L156.48,144.11 L157.70,142.94 L158.93,141.79 L160.18,140.63 L161.45,139.48 L162.74,138.32 L164.04,137.14 L165.37,135.96 L166.70,134.75 L168.05,133.51 L169.39,132.25 L170.73,130.94 L172.06,129.60 L173.38,128.22 L174.67,126.79 L175.93,125.31 L177.15,123.78 L178.32,122.20 L179.44,120.57 L180.48,118.89 L181.45,117.15 L182.32,115.37 L183.06,113.54 L183.60,111.66 L183.88,109.73 L183.86,107.76 L183.54,105.79 L183.06,103.83 L182.62,101.90 Z"/></clipPath>
+    <clipPath id="kolaClip"><path d="M185.95,100.00 L185.89,98.01 L185.72,96.03 L185.43,94.06 L185.02,92.11 L184.51,90.19 L183.89,88.30 L183.18,86.44 L182.36,84.62 L181.47,82.84 L180.49,81.11 L179.44,79.43 L178.32,77.80 L177.15,76.22 L175.93,74.69 L174.67,73.21 L173.38,71.78 L172.06,70.40 L170.73,69.06 L169.39,67.75 L168.05,66.49 L166.70,65.25 L165.37,64.04 L164.04,62.86 L162.74,61.68 L161.45,60.52 L160.18,59.37 L158.93,58.21 L157.70,57.06 L156.48,55.89 L155.29,54.71 L154.11,53.52 L152.94,52.30 L151.79,51.07 L150.63,49.82 L149.48,48.55 L148.32,47.26 L147.14,45.96 L145.96,44.63 L144.75,43.30 L143.51,41.95 L142.25,40.61 L140.94,39.27 L139.60,37.94 L138.22,36.62 L136.79,35.33 L135.31,34.07 L133.78,32.85 L132.20,31.68 L130.57,30.56 L128.89,29.51 L127.16,28.53 L125.38,27.64 L123.56,26.82 L121.70,26.11 L119.81,25.49 L117.89,24.98 L115.94,24.57 L113.97,24.28 L111.99,24.11 L110.00,24.05 L108.01,24.11 L106.03,24.28 L104.06,24.57 L102.11,24.98 L100.19,25.49 L98.30,26.11 L96.44,26.82 L94.62,27.64 L92.84,28.53 L91.11,29.51 L89.43,30.56 L87.80,31.68 L86.22,32.85 L84.69,34.07 L83.21,35.33 L81.78,36.62 L80.40,37.94 L79.06,39.27 L77.75,40.61 L76.49,41.95 L75.25,43.30 L74.04,44.63 L72.86,45.96 L71.68,47.26 L70.52,48.55 L69.37,49.82 L68.21,51.07 L67.06,52.30 L65.89,53.52 L64.71,54.71 L63.52,55.89 L62.30,57.06 L61.07,58.21 L59.82,59.37 L58.55,60.52 L57.26,61.68 L55.96,62.86 L54.63,64.04 L53.30,65.25 L51.95,66.49 L50.61,67.75 L49.27,69.06 L47.94,70.40 L46.62,71.78 L45.33,73.21 L44.07,74.69 L42.85,76.22 L41.68,77.80 L40.56,79.43 L39.51,81.11 L38.53,82.84 L37.64,84.62 L36.82,86.44 L36.11,88.30 L35.49,90.19 L34.98,92.11 L34.57,94.06 L34.28,96.03 L34.11,98.01 L34.05,100.00 L34.11,101.99 L34.28,103.97 L34.57,105.94 L34.98,107.89 L35.49,109.81 L36.11,111.70 L36.82,113.56 L37.64,115.38 L38.53,117.16 L39.51,118.89 L40.56,120.57 L41.68,122.20 L42.85,123.78 L44.07,125.31 L45.33,126.79 L46.62,128.22 L47.94,129.60 L49.27,130.94 L50.61,132.25 L51.95,133.51 L53.30,134.75 L54.63,135.96 L55.96,137.14 L57.26,138.32 L58.55,139.48 L59.82,140.63 L61.07,141.79 L62.30,142.94 L63.52,144.11 L64.71,145.29 L65.89,146.48 L67.06,147.70 L68.21,148.93 L69.37,150.18 L70.52,151.45 L71.68,152.74 L72.86,154.04 L74.04,155.37 L75.25,156.70 L76.49,158.05 L77.75,159.39 L79.06,160.73 L80.40,162.06 L81.78,163.38 L83.21,164.67 L84.69,165.93 L86.22,167.15 L87.80,168.32 L89.43,169.44 L91.11,170.49 L92.84,171.47 L94.62,172.36 L96.44,173.18 L98.30,173.89 L100.19,174.51 L102.11,175.02 L104.06,175.43 L106.03,175.72 L108.01,175.89 L110.00,175.95 L111.99,175.89 L113.97,175.72 L115.94,175.43 L117.89,175.02 L119.81,174.51 L121.70,173.89 L123.56,173.18 L125.38,172.36 L127.16,171.47 L128.89,170.49 L130.57,169.44 L132.20,168.32 L133.78,167.15 L135.31,165.93 L136.79,164.67 L138.22,163.38 L139.60,162.06 L140.94,160.73 L142.25,159.39 L143.51,158.05 L144.75,156.70 L145.96,155.37 L147.14,154.04 L148.32,152.74 L149.48,151.45 L150.63,150.18 L151.79,148.93 L152.94,147.70 L154.11,146.48 L155.29,145.29 L156.48,144.11 L157.70,142.94 L158.93,141.79 L160.18,140.63 L161.45,139.48 L162.74,138.32 L164.04,137.14 L165.37,135.96 L166.70,134.75 L168.05,133.51 L169.39,132.25 L170.73,130.94 L172.06,129.60 L173.38,128.22 L174.67,126.79 L175.93,125.31 L177.15,123.78 L178.32,122.20 L179.44,120.57 L180.49,118.89 L181.47,117.16 L182.36,115.38 L183.18,113.56 L183.89,111.70 L184.51,109.81 L185.02,107.89 L185.43,105.94 L185.72,103.97 L185.89,101.99 Z"/></clipPath>
     <g id="wordmark">
       <g transform="translate(0,40) scale(0.6)"><g clip-path="url(#kolaClip)"><rect width="220" height="200" fill="#3DDC97"/><path d="M29.5,105.6 C78.5,138.5 101.6,68.5 118.4,100.0 S141.5,131.5 190.5,94.4 L180.0,0.0 L-90.0,0.0 L-90.0,108.0 Z" fill="#FF7A2F"/><path d="M29.5,105.6 C78.5,138.5 101.6,68.5 118.4,100.0 S141.5,131.5 190.5,94.4" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round"/></g></g>
-      <text x="138" y="117" font-family="Sora, sans-serif" font-weight="600" font-size="46" letter-spacing="5" fill="currentColor">OHNERA</text>
+      <path fill="currentColor" d="M157.895 117.874Q153.341 117.874 150.006 116.2755Q146.671 114.677 144.486 112.0665Q142.301 109.456 141.23149999999998 106.44300000000001Q140.162 103.43 140.162 100.624V99.612Q140.162 96.53 141.26600000000002 93.4825Q142.37 90.435 144.601 87.93950000000001Q146.832 85.444 150.144 83.94900000000001Q153.456 82.45400000000001 157.895 82.45400000000001Q162.311 82.45400000000001 165.623 83.94900000000001Q168.935 85.444 171.166 87.93950000000001Q173.397 90.435 174.5125 93.4825Q175.628 96.53 175.628 99.612V100.624Q175.628 103.43 174.547 106.44300000000001Q173.466 109.456 171.281 112.0665Q169.096 114.677 165.761 116.2755Q162.426 117.874 157.895 117.874ZM157.895 111.802Q160.471 111.802 162.52949999999998 110.882Q164.588 109.962 166.03699999999998 108.34049999999999Q167.486 106.719 168.245 104.626Q169.004 102.533 169.004 100.164Q169.004 97.657 168.2335 95.541Q167.463 93.425 166.014 91.8495Q164.565 90.274 162.50650000000002 89.4Q160.448 88.526 157.895 88.526Q155.319 88.526 153.26049999999998 89.4Q151.202 90.274 149.753 91.8495Q148.304 93.425 147.54500000000002 95.541Q146.786 97.657 146.786 100.164Q146.786 102.533 147.54500000000002 104.626Q148.304 106.719 149.753 108.34049999999999Q151.202 109.962 153.26049999999998 110.882Q155.319 111.802 157.895 111.802Z M208.964 117.0V83.42H215.49599999999998V117.0ZM186.92999999999998 117.0V83.42H193.462V117.0ZM192.266 103.062V97.312H210.16V103.062Z M228.77599999999998 117.0V83.42H239.471L253.593 111.572H255.134L254.214 112.4V83.42H260.378V117.0H249.591L235.469 88.848H233.928L234.84799999999998 88.02V117.0Z M273.65799999999996 117.0V83.42H280.05199999999996V117.0ZM279.13199999999995 117.0V111.48H294.35799999999995V117.0ZM279.13199999999995 102.694V97.174H293.162V102.694ZM279.13199999999995 88.94V83.42H293.98999999999995V88.94Z M306.07399999999996 117.0V83.19H312.606V117.0ZM326.56699999999995 117.0 316.28599999999994 102.395H323.577L334.226 117.0ZM310.674 105.776V100.486H319.207Q321.02399999999994 100.486 322.3349999999999 99.75Q323.64599999999996 99.014 324.3705 97.69149999999999Q325.09499999999997 96.369 325.09499999999997 94.644Q325.09499999999997 92.896 324.3705 91.5735Q323.64599999999996 90.251 322.3349999999999 89.5035Q321.02399999999994 88.756 319.207 88.756H310.674V83.19H318.53999999999996Q322.56499999999994 83.19 325.5319999999999 84.39750000000001Q328.49899999999997 85.605 330.109 88.0315Q331.719 90.458 331.719 94.161V94.897Q331.719 98.6 330.086 101.0035Q328.453 103.407 325.50899999999996 104.5915Q322.56499999999994 105.776 318.53999999999996 105.776Z M340.88199999999995 117.0 352.313 83.42H362.98499999999996L374.784 117.0H368.04499999999996L358.08599999999996 87.882L360.409 88.894H354.659L357.07399999999996 87.882L347.414 117.0ZM348.88599999999997 108.099 350.933 102.57900000000001H364.549L366.59599999999995 108.099Z"/>
     </g>
   </defs>
 </svg>
@@ -383,31 +387,34 @@ footer{border-top:1px solid var(--line);padding:60px 0 50px;color:var(--stone);f
   </div>
 </section>
 
-<!-- APP (light) -->
-<section id="app" class="light" data-nav="light">
-  <div class="wrap app-grid">
-    <div class="phone reveal" id="phone">
-      <div class="screen">
-        <div class="tt">Today · 7:12 am</div>
-        <h5>Good morning.<br>You're in fat burn.</h5>
-        <div class="fuel">
-          <div class="scale"><i id="pin"></i></div>
-          <div class="fuel-copy">
-            <div><b>Fat burn</b><p style="margin-top:8px">Your body started the day running mostly on stored fat. A good time for a walk before breakfast.</p></div>
-            <div><span class="chip">Slept 7h 40m</span><span class="chip">Light dinner</span><span class="chip">Sample data</span></div>
-          </div>
-        </div>
-        <div class="breathe-btn">Breathe</div>
-      </div>
-    </div>
-    <div>
-      <div class="eyebrow reveal">The Ohnera app</div>
-      <h2 class="h-l reveal d1" style="margin:22px 0 26px">One app for everything you breathe, wear and hear.</h2>
-      <p class="lede reveal d2">See-through lungs instead of a plain dial. A vertical scale from fat to carbs. Patterns found for you across meals, sleep and training, each explained in a sentence.</p>
-      <div class="app-feats">
-        <div class="feat reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="#FF7A2F" stroke-width="2"/></svg></div><div><h4>A coach that explains itself</h4><p>Plain-language reasons behind every suggestion. Never a number without a meaning.</p></div></div>
-        <div class="feat reveal d1"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 14 C 6 4, 10 4, 10 10 S 14 16, 17 6" fill="none" stroke="#3DDC97" stroke-width="2" stroke-linecap="round"/></svg></div><div><h4>Patterns, not pings</h4><p>Ohnera notices what repeats in your week and tells you once, clearly.</p></div></div>
-        <div class="feat reveal d2"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20"><rect x="3" y="3" width="6" height="6" rx="2" fill="#A99BFF"/><rect x="11" y="3" width="6" height="6" rx="2" fill="#3DDC97"/><rect x="3" y="11" width="6" height="6" rx="2" fill="#FF7A2F"/><rect x="11" y="11" width="6" height="6" rx="2" fill="#5BC8F5"/></svg></div><div><h4>Every device, one view</h4><p>Breath, workouts and overnight heart patterns come together on one screen.</p></div></div>
+<!-- APP (light, pinned: real app screens step through as you scroll) -->
+<section id="app" class="light" data-nav="light" aria-label="The Ohnera app">
+  <div class="app-stage">
+    <div class="wrap app-grid">
+      <div class="phone"><div class="screen">
+          <img src="assets/app/01-today.jpg" alt="Ohnera app screen: Wake up to one clear read." class="on">
+          <img src="assets/app/02-breathe.jpg" alt="Ohnera app screen: Breathe out, guided." loading="lazy">
+          <img src="assets/app/03-result.jpg" alt="Ohnera app screen: Your breath print." loading="lazy">
+          <img src="assets/app/04-day.jpg" alt="Ohnera app screen: Your whole day in one ring." loading="lazy">
+          <img src="assets/app/05-trends.jpg" alt="Ohnera app screen: Patterns found for you." loading="lazy">
+          <img src="assets/app/06-all-devices.jpg" alt="Ohnera app screen: Breath, heart and training together." loading="lazy">
+          <img src="assets/app/07-mask-workout.jpg" alt="Ohnera app screen: Train with Odudu." loading="lazy">
+          <img src="assets/app/08-heart-night.jpg" alt="Ohnera app screen: A calm night with Obi." loading="lazy">
+      </div></div>
+      <div>
+        <div class="eyebrow">The Ohnera app</div>
+        <h2 class="h-m" style="margin:18px 0 30px;max-width:14em">One app for everything you breathe, wear and hear.</h2>
+        <ol class="asteps">
+          <li class="on"><b>Wake up to one clear read.</b><span>Your morning breath shows whether you woke up burning fat or carbs, plus one next move for the day.</span></li>
+          <li><b>Breathe out, guided.</b><span>The lungs light up as you exhale. Ohnera waits for the deep-lung part of your breath before it reads.</span></li>
+          <li><b>Your breath print.</b><span>Readings from all 64 sensors in one breath, compared with your usual morning and explained in a sentence.</span></li>
+          <li><b>Your whole day in one ring.</b><span>Every breath, workout and meal on one clock, coloured by the fuel you were using.</span></li>
+          <li><b>Patterns found for you.</b><span>Ohnera spots what repeats, like late dinners lowering your next morning, and suggests one change.</span></li>
+          <li><b>Breath, heart and training together.</b><span>Uwem, Obi and Odudu all feed one Today screen, one line per device you own.</span></li>
+          <li><b>Train with Odudu.</b><span>Live heart rate, calories and fuel while you run, with a coach that helps you hold your pace.</span></li>
+          <li><b>A calm night with Obi.</b><span>Your heart and breathing overnight, shown simply as how rested you are.</span></li>
+        </ol>
+        <p class="sample">App screens show sample data.</p>
       </div>
     </div>
   </div>
@@ -453,24 +460,25 @@ footer{border-top:1px solid var(--line);padding:60px 0 50px;color:var(--stone);f
   </div>
 </section>
 
-<!-- CORE -->
-<section id="core">
-  <div class="wrap">
-    <div class="core-grid">
-      <div>
-        <div class="eyebrow reveal">The core</div>
-        <h2 class="h-l reveal d1" style="margin:22px 0 0">Buy once. Grow with it.</h2>
+<!-- CORE (pinned, scroll-driven) -->
+<section id="core" aria-label="The removable core">
+  <div class="core-stage">
+    <div class="wrap core-grid">
+      <div class="core-vis">
+        <canvas id="coreCanvas" width="860" height="1080"></canvas>
+        <img id="coreMask" src="assets/core-mask.jpg" alt="The core slides sideways into the Ohnera Odudu training mask">
       </div>
       <div>
-        <p class="lede reveal d2">The sensing heart of Ohnera is a small removable core. Twist it a quarter turn to lift it out of the handheld, then slide it into Ohnera Odudu, the training mask, for your workouts.</p>
-        <ul class="ticks reveal d3">
-          <li>Quarter-turn twist lock with magnets and a seal</li>
-          <li>Magnetic mouthpiece that pulls straight off to wash</li>
-          <li>Same core, same app, more ways to use it</li>
-        </ul>
+        <div class="eyebrow">The core</div>
+        <h2 class="h-m" style="margin:18px 0 34px">Buy once. Grow with it.</h2>
+        <ol class="csteps">
+          <li data-from="0" data-to="0.3"><b>Lift the mouthpiece off</b><span>Magnets hold it on, so it pulls straight off. Rinse it and click it back.</span></li>
+          <li data-from="0.3" data-to="0.55"><b>Twist the core a quarter turn</b><span>The sensing core unlocks from the handle with a short twist. A seal and magnets keep it snug.</span></li>
+          <li data-from="0.55" data-to="0.8"><b>Lift it out</b><span>Inside is everything that reads your breath. The handle keeps the button, extra battery and charging contacts.</span></li>
+          <li data-from="0.8" data-to="1.01"><b>Slide it into Odudu</b><span>The same core slides sideways into the training mask. Same core, same app, more ways to use it.</span></li>
+        </ol>
       </div>
     </div>
-    <div class="core-img reveal"><img src="assets/core-swap.jpg" alt="The core twists out of the handheld and slides into the Ohnera Odudu mask" loading="lazy"></div>
   </div>
 </section>
 
@@ -544,7 +552,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 50px;color:var(--stone);f
 <footer>
   <div class="wrap">
     <div class="foot">
-      <a href="#hero" class="logo" style="color:#F2F0EC" aria-label="Ohnera"><svg viewBox="10 50 385 100" aria-hidden="true"><use href="#wordmark"/></svg></a>
+      <a href="#hero" class="logo" style="color:#F2F0EC" aria-label="Ohnera"><svg viewBox="10 44 375 112" aria-hidden="true"><use href="#wordmark"/></svg></a>
       <nav><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><span>A Umanah Systems Group company</span></nav>
     </div>
     <p class="disclaimer">Ohnera wellness products are designed for general wellness and lifestyle use. They are not medical devices and are not intended to diagnose, treat, cure or prevent any disease. Ohnera Clinical products are in development and are not available for sale. Product images are design concepts and may change. Charts and app screens show illustrative sample data. © 2026 Ohnera.</p>
@@ -570,6 +578,14 @@ addEventListener('load',()=>{for(let i=0;i<N;i++)if(!frames[i])load(i)});
 function nearest(i){for(let d=0;d<N;d++){for(const j of[i-d,i+d]){const k=(j+N)%N;const f=frames[k];if(f&&f.complete&&f.naturalWidth)return f}}return null}
 function draw(i){const f=nearest(i);if(!f)return;cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(f,0,0,cv.width,cv.height)}
 
+/* core frames */
+const CN=60, cframes=new Array(CN), ccv=$('#coreCanvas'), ccx=ccv.getContext('2d'), core=$('#core'), csteps=$$('.csteps li');let lastC=-1;
+function cload(i){const im=new Image();im.src=`assets/core/f_${String(i).padStart(3,'0')}.jpg`;im.onload=()=>{if(i===0||i===lastC)cdraw(i)};cframes[i]=im}
+addEventListener('load',()=>{for(let i=0;i<CN;i++)cload(i)});
+function cdraw(i){let f=null;for(let d=0;d<CN&&!f;d++){for(const j of[i-d,i+d]){const g=cframes[j];if(g&&g.complete&&g.naturalWidth){f=g;break}}}if(!f)return;ccx.clearRect(0,0,ccv.width,ccv.height);ccx.drawImage(f,0,0,ccv.width,ccv.height)}
+/* app screens */
+const app=$('#app'), aimgs=$$('.screen img'), asteps=$$('.asteps li');let lastA=0;
+
 /* statement words */
 const st=$('#statement');st.innerHTML=st.textContent.split(' ').map(w=>`<span class="wd">${w}</span>`).join(' ');
 const wds=$$('#statement .wd');
@@ -587,8 +603,6 @@ function dotsTick(t){
       else{d.style.background='#151719';d.style.boxShadow='none';d.classList.remove('hot')}})}
 }
 
-/* phone pin */
-new IntersectionObserver(es=>{if(es[0].isIntersecting){$('#pin').style.top='8%'}},{threshold:.5}).observe($('#phone'));
 
 const nav=$('#nav'), lights=$$('[data-nav=light]'), caps=$$('.spin-cap'), spin=$('#spin'), fam=$('#family'), track=$('#famTrack'), bar=$('#spinBar');
 function prog(el){const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
@@ -607,6 +621,9 @@ function frame(t){
   const lit=Math.floor(sp*wds.length);wds.forEach((w,i)=>w.classList.toggle('lit',i<lit));
   // family horizontal
   const fp=prog(fam);const max=track.scrollWidth-innerWidth;track.style.transform=`translate3d(${-fp*Math.max(0,max)}px,0,0)`;
+  const cp=prog(core);const ci=Math.min(CN-1,Math.floor(Math.min(1,cp/0.8)*CN));if(ci!==lastC){lastC=ci;cdraw(ci)}
+  core.classList.toggle('mask',cp>=0.8);csteps.forEach(li=>li.classList.toggle('on',cp>=+li.dataset.from&&cp<+li.dataset.to));
+  const ai=Math.min(aimgs.length-1,Math.floor(prog(app)*aimgs.length));if(ai!==lastA){lastA=ai;aimgs.forEach((m,k)=>{m.classList.toggle('on',k===ai);m.classList.toggle('past',k<ai)});asteps.forEach((l,k)=>l.classList.toggle('on',k===ai))}
   dotsTick(t);
   requestAnimationFrame(frame);
 }
