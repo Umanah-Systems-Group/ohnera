@@ -97,6 +97,17 @@ nav.light{color:var(--char)}
 .spin-bar i{display:block;height:100%;width:0;background:var(--green)}
 @media(max-width:860px){.spin-cap{width:auto;left:24px!important;right:24px!important;top:auto!important;bottom:84px;text-align:center!important;background:rgba(5,5,5,.78);padding:18px;border-radius:18px}}
 
+/* DETAILS */
+#details{padding:140px 0 120px}
+.btn-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:54px}
+.det-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+#details figure img{display:block;width:100%;border-radius:22px;background:#0b0b0c}
+.det-row figure img{aspect-ratio:13/15;object-fit:cover}
+#details figcaption{padding:16px 4px 0}
+#details figcaption b{display:block;font:500 20px var(--display);letter-spacing:-.02em}
+#details figcaption span{display:block;color:#a9a49c;font-size:15px;margin-top:4px}
+@media(max-width:760px){#details{padding:90px 0 70px}.btn-row{gap:10px}.btn-row figcaption b{font-size:16px}.btn-row figcaption span{font-size:13px}.det-row{grid-template-columns:1fr}}
+
 /* BREATH PRINT */
 #print{padding:180px 0 160px;position:relative}
 .print-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
@@ -310,10 +321,28 @@ footer{border-top:1px solid var(--line);padding:60px 0 50px;color:var(--stone);f
   <div class="spin-stage">
     <canvas id="spinCanvas" width="860" height="1080"></canvas>
     <div class="spin-cap l" data-from="0.02" data-to="0.2"><div class="spin-num">01</div><h3>Shaped after the kola nut.</h3><p>Four soft sides at the base that round into an oval as it rises. It sits in the hand like a river stone.</p></div>
-    <div class="spin-cap r" data-from="0.22" data-to="0.41"><div class="spin-num">02</div><h3>One flush button.</h3><p>A single button sits level with the surface, ringed in a thin green light. Press it once to wake Ohnera.</p></div>
+    <div class="spin-cap r" data-from="0.22" data-to="0.41"><div class="spin-num">02</div><h3>One flush button, shaped like our logo.</h3><p>A single button sits level with the surface. Its two halves light up in orange and green, so you can see at a glance that Ohnera is on.</p></div>
     <div class="spin-cap l" data-from="0.43" data-to="0.62"><div class="spin-num">03</div><h3>A cover that clicks on.</h3><p>The magnetic cover protects the mouthpiece in your bag. Lift it off and the mouthpiece is ready for your breath.</p></div>
     <div class="spin-cap r" data-from="0.66" data-to="1.01"><div class="spin-num">04</div><h3>Charges on its kola base.</h3><p>Four gold contacts underneath meet spring pins in the base, and magnets centre it as you set it down. The base plugs in with USB-C.</p></div>
     <div class="spin-bar"><i id="spinBar"></i></div>
+  </div>
+</section>
+
+<!-- DETAILS (button lights, base, underside) -->
+<section id="details" aria-label="Button lights and charging base">
+  <div class="wrap">
+    <div class="eyebrow reveal">The details</div>
+    <h2 class="h-m reveal d1" style="margin:18px 0 14px;max-width:16em">One button. Three lights.</h2>
+    <p class="lede reveal d2" style="max-width:34em">The button is the split kola from our logo. Its colours tell you how Ohnera is doing, without a screen.</p>
+    <div class="btn-row">
+      <figure class="reveal"><img src="assets/btn-on.jpg" alt="Power button lit orange and green" loading="lazy"><figcaption><b>On</b><span>Orange and green, steady</span></figcaption></figure>
+      <figure class="reveal d1"><img src="assets/btn-charging.jpg" alt="Power button with the green half glowing while charging" loading="lazy"><figcaption><b>Charging</b><span>The green half pulses slowly</span></figcaption></figure>
+      <figure class="reveal d2"><img src="assets/btn-low.jpg" alt="Power button lit red for low battery" loading="lazy"><figcaption><b>Battery low</b><span>Both halves turn red</span></figcaption></figure>
+    </div>
+    <div class="det-row">
+      <figure class="reveal"><img src="assets/cradle.jpg" alt="Ohnera Uwem standing in its four-sided charging base, OHNERA on the front" loading="lazy"><figcaption><b>A base that holds it upright</b><span>The four-sided base cradles the handle and glows softly underneath. It plugs in with USB-C.</span></figcaption></figure>
+      <figure class="reveal d1"><img src="assets/underside.jpg" alt="Underside of the handheld with four gold charging contacts, above its base" loading="lazy"><figcaption><b>Four gold contacts</b><span>They meet spring pins in the base, and magnets centre the handheld as you set it down.</span></figcaption></figure>
+    </div>
   </div>
 </section>
 
