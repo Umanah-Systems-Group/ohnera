@@ -200,19 +200,19 @@ blockquote small{display:block;font:400 14px var(--sans);color:var(--stone);marg
 .core-stage{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden;padding-top:64px}
 .core-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .core-vis{position:relative;height:min(calc(100svh - 110px),820px);display:grid;place-items:center}
-.core-vis canvas{height:100%;max-width:100%;object-fit:contain;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(ellipse 62% 60% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 62% 60% at 50% 50%,#000 60%,transparent 100%);transition:opacity .6s,transform .8s}
+.core-vis canvas{height:min(82svh,820px);width:auto;max-width:100%;object-fit:contain;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(ellipse 62% 60% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 62% 60% at 50% 50%,#000 60%,transparent 100%);transition:opacity .6s,transform .8s}
 .core-vis img{position:absolute;width:100%;border-radius:28px;opacity:0;transform:translateX(60px) scale(.96);transition:opacity .8s,transform 1s cubic-bezier(.2,.8,.2,1)}
 #core.mask .core-vis canvas{opacity:0;transform:translateX(-80px) scale(.9)}
 #core.mask .core-vis img{opacity:1;transform:none}
 .csteps{list-style:none;display:grid;gap:4px;counter-reset:c}
 .csteps li{counter-increment:c;display:grid;grid-template-columns:44px 1fr;column-gap:16px;padding:16px 0;border-top:1px solid var(--line);opacity:.32;transition:opacity .5s}
-.csteps li::before{content:counter(c);grid-row:span 2;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font:500 14px var(--sans);transition:background .5s,color .5s,border-color .5s}
+.csteps li::before{content:attr(data-n);grid-row:span 2;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font:500 14px var(--sans);transition:background .5s,color .5s,border-color .5s}
 .csteps li b{font:500 20px var(--display);letter-spacing:-.02em}
 .csteps li span{color:#a9a49c;font-size:15px;max-height:0;overflow:hidden;transition:max-height .6s}
 .csteps li.on{opacity:1}
 .csteps li.on::before{background:var(--green);border-color:var(--green);color:#03140c}
 .csteps li.on span{max-height:120px;margin-top:6px}
-@media(max-width:900px){.core-grid{grid-template-columns:1fr;gap:10px}.core-vis{height:42svh}.csteps li{padding:8px 0}.csteps li:not(.on){display:none}.core-stage .h-m{margin:6px 0 12px!important;font-size:28px}}
+@media(max-width:900px){.core-grid{grid-template-columns:1fr;gap:10px}.core-vis{height:42svh}.core-vis canvas{height:42svh}.csteps li{padding:8px 0}.csteps li:not(.on){display:none}.core-stage .h-m{margin:6px 0 12px!important;font-size:28px}}
 
 /* CALM */
 #calm{padding:150px 0;text-align:center;position:relative;overflow:hidden}
@@ -501,10 +501,10 @@ footer{border-top:1px solid var(--line);padding:60px 0 50px;color:var(--stone);f
         <div class="eyebrow">The core</div>
         <h2 class="h-m" style="margin:18px 0 34px">Buy once. Grow with it.</h2>
         <ol class="csteps">
-          <li data-from="0" data-to="0.3"><b>Lift the mouthpiece off</b><span>Magnets hold it on, so it pulls straight off. Rinse it and click it back.</span></li>
-          <li data-from="0.3" data-to="0.55"><b>Twist the core a quarter turn</b><span>The sensing core unlocks from the handle with a short twist. A seal and magnets keep it snug.</span></li>
-          <li data-from="0.55" data-to="0.8"><b>Lift it out</b><span>Inside is everything that reads your breath. The handle keeps the button, extra battery and charging contacts.</span></li>
-          <li data-from="0.8" data-to="1.01"><b>Slide it into Odudu</b><span>The same core slides sideways into the training mask. Same core, same app, more ways to use it.</span></li>
+          <li data-n="1" data-from="0" data-to="0.3"><b>Lift the mouthpiece off</b><span>Magnets hold it on, so it pulls straight off. Rinse it and click it back.</span></li>
+          <li data-n="2" data-from="0.3" data-to="0.55"><b>Twist the core a quarter turn</b><span>The sensing core unlocks from the handle with a short twist. A seal and magnets keep it snug.</span></li>
+          <li data-n="3" data-from="0.55" data-to="0.8"><b>Lift it out</b><span>Inside is everything that reads your breath. The handle keeps the button, extra battery and charging contacts.</span></li>
+          <li data-n="4" data-from="0.8" data-to="1.01"><b>Slide it into Odudu</b><span>The same core slides sideways into the training mask. Same core, same app, more ways to use it.</span></li>
         </ol>
       </div>
     </div>
