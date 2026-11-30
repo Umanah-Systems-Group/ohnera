@@ -329,7 +329,7 @@ def page_uwem():
         ('Morning', 'Wake-up breath', 'See whether you woke up burning mostly fat or carbs, plus one simple next step.'),
         ('Before training', 'Check your fuel', 'A quick breath before a workout shows what your body has to work with.'),
         ('After a meal', 'See the shift', 'Watch how a meal moves your read over the next hour or two.'),
-        ('Evening', 'Close the day', 'One last breath, and the app shows how your day went in a single ring.')]) + SEC_CLOSE
+        ('Evening', 'Close the day', 'One last breath, and the app shows how your day went on a single dial.')]) + SEC_CLOSE
     h += app('app', 'Your breath, explained in a sentence.', 'Every reading becomes one plain sentence and one next step. No charts to decode unless you want them.', [
         ('01-today', 'Today', 'Wake up to one clear read on your fuel, plus one next move for the day.'),
         ('02-breathe', 'Breathe', 'The lungs light up as you breathe out, and Uwem waits for the deep-lung part.'),
