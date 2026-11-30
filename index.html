@@ -11,11 +11,11 @@
 <meta property="og:title" content="Your breath knows something you don't. · Ohnera">
 <meta name="twitter:title" content="Your breath knows something you don't. · Ohnera">
 <meta property="og:description" content="One breath. A calm read on your body's fuel. A family of devices grown from one seed.">
-<meta property="og:image" content="https://ohnera.com/og-image.png?v=4">
+<meta property="og:image" content="https://ohnera.com/og-image.png?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The narrow Ohnera Uwem breath handheld glowing green in the dark, with the words Your breath knows something you don't.">
-<meta name="twitter:image" content="https://ohnera.com/og-image.png?v=4">
+<meta name="twitter:image" content="https://ohnera.com/og-image.png?v=5">
 <meta property="og:site_name" content="Ohnera">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ohnera.com/">
@@ -102,7 +102,7 @@ a.prod{color:inherit;text-decoration:none;display:block}
 .spin-num{font:500 12px var(--sans);letter-spacing:.2em;color:var(--green)}
 .spin-bar{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);width:180px;height:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
 .spin-bar i{display:block;height:100%;width:0;background:var(--green)}
-@media(max-width:860px){.spin-cap{width:auto;left:24px!important;right:24px!important;top:auto!important;bottom:84px;text-align:center!important;background:rgba(5,5,5,.78);padding:18px;border-radius:18px}}
+@media(max-width:860px){.spin-stage{place-items:start center}.spin-stage canvas{margin-top:82px;height:min(52svh,calc(100vw * 1080 / 860))}.spin-cap{width:auto;left:24px!important;right:24px!important;top:calc(82px + min(52svh,calc(100vw * 1080 / 860)) + 6px)!important;bottom:auto;text-align:center!important;background:none;padding:0}.spin-cap h3{font-size:24px;margin:8px 0 8px}.spin-cap p{font-size:15px;line-height:1.5}.spin-bar{bottom:24px}}
 
 /* DETAILS */
 #details{padding:140px 0 120px}
@@ -274,6 +274,48 @@ footer{border-top:1px solid var(--line);padding:60px 0 50px;color:var(--stone);f
 .foot nav a{text-decoration:none}
 .disclaimer{margin-top:36px;max-width:60em;line-height:1.7;font-size:12px;color:#6e6a64}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero-copy h1 .w span,.hero-copy .lede,.hero-actions,.hero-dev{transform:none;opacity:1}}
+
+.mega{font:600 18.6vw/.78 var(--display);letter-spacing:.07em;text-indent:.07em;text-align:center;white-space:nowrap;margin:64px 0 0;padding-bottom:.05em;background:linear-gradient(180deg,#f2f0ec 0%,#f2f0ec 30%,#3DDC97 78%,rgba(61,220,151,.15) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(61,220,151,.18));user-select:none}
+footer{overflow:hidden;padding-bottom:0!important}
+@media(min-width:1600px){.mega{font-size:298px}}
+/* PHONE AND TABLET: everything centred and symmetrical */
+@media(max-width:860px){
+  #details .wrap,#print .wrap,#data .wrap,#kola .wrap,#core .wrap,#calm .wrap,#clinical .wrap,#road .wrap,#join .wrap,footer .wrap{text-align:center}
+  .lede,.muted{margin-left:auto!important;margin-right:auto!important}
+  #details h2,#print h2,#data h2,#kola h2,#clinical h2,#road h2,#join h2{margin-left:auto!important;margin-right:auto!important}
+  .btn-row figcaption,.det-row figcaption{text-align:center}
+  .det-row{margin-top:40px;gap:36px}
+  .btn-row figcaption b{font-size:15px}.btn-row figcaption span{font-size:12.5px;line-height:1.4}
+  .print-legend{display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;gap:14px 34px;text-align:left}
+  .dots{max-width:340px;margin:0 auto}
+  .data-head{flex-direction:column;align-items:center;text-align:center;margin-bottom:44px;gap:18px}
+  .card,.stat{text-align:center}
+  .tag{position:static;display:inline-block;margin-bottom:14px}
+  #kola blockquote{border-left:0;padding:22px 0 0;margin:30px auto;max-width:18em;position:relative}
+  #kola blockquote::before{content:'';position:absolute;top:0;left:50%;width:36px;height:2px;margin-left:-18px;background:var(--orange)}
+  .fam-head{flex-direction:column;align-items:center;text-align:center;gap:12px;margin-bottom:28px}
+  .fam-head .h-m{margin-top:12px!important}
+  .prod .pc{text-align:center;padding-left:22px;padding-right:22px}
+  .prod p{margin:0 auto}
+  .core-stage .wrap{text-align:center}
+  .csteps li{grid-template-columns:1fr;justify-items:center;text-align:center;border-top:0}
+  .csteps li::before{grid-row:auto;margin-bottom:10px}
+  .calm-cols{text-align:center}
+  .badge-line{justify-content:center}
+  #clinical div[style*="flex"]{justify-content:center}
+  .step{padding-right:0;text-align:center}
+  .step i{margin:0 auto 22px}
+  .step p{margin:0 auto}
+  .field label{text-align:center}
+  form button[type=submit]{justify-self:center}
+  .foot{flex-direction:column;align-items:center;text-align:center;gap:22px}
+  .foot nav{flex-wrap:wrap;justify-content:center;gap:14px 20px}
+  .disclaimer{margin-left:auto;margin-right:auto;text-align:center}
+  .app-stage{padding-top:76px;align-items:flex-start}
+  .phone{height:min(66svh,calc((100vw - 40px) * 1688 / 780));border-radius:38px;padding:8px}
+  .screen{border-radius:31px}
+  .asteps li b{font-size:21px}
+}
 </style>
 </head>
 <body>
@@ -349,7 +391,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 50px;color:var(--stone);f
       <figure class="reveal d2"><img src="assets/btn-low.jpg" alt="Power button lit red for low battery" loading="lazy"><figcaption><b>Battery low</b><span>Both halves turn red</span></figcaption></figure>
     </div>
     <div class="det-row">
-      <figure class="reveal"><img src="assets/cradle.jpg" alt="Ohnera Uwem standing in its four-sided charging base, OHNERA on the front" loading="lazy"><figcaption><b>A base that holds it upright</b><span>The four-sided base cradles the handle and glows softly underneath. It plugs in with USB-C.</span></figcaption></figure>
+      <figure class="reveal"><img src="assets/spin/f_000.jpg" alt="Ohnera Uwem standing in its four-sided charging base, OHNERA on the front" loading="lazy"><figcaption><b>A base that holds it upright</b><span>The four-sided base cradles the handle and glows softly underneath. It plugs in with USB-C.</span></figcaption></figure>
       <figure class="reveal d1"><img src="assets/underside.jpg" alt="Underside of the handheld with four gold charging contacts, above its base" loading="lazy"><figcaption><b>Four gold contacts</b><span>They meet spring pins in the base, and magnets centre the handheld as you set it down.</span></figcaption></figure>
     </div>
   </div>
@@ -595,6 +637,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 50px;color:var(--stone);f
     </div>
     <p class="disclaimer">Ohnera wellness products are designed for general wellness and lifestyle use. They are not medical devices and are not intended to diagnose, treat, cure or prevent any disease. Ohnera Clinical products are in development and are not available for sale. Product images are design concepts and may change. Charts and app screens show illustrative sample data. © 2026 Ohnera.</p>
   </div>
+  <div class="mega" aria-hidden="true">OHNERA</div>
 </footer>
 
 <script>

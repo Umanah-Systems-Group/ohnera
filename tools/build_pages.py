@@ -52,7 +52,7 @@ def head(title, desc, url):
 <meta property="og:url" content="https://ohnera.com/{url}">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
-<meta property="og:image" content="https://ohnera.com/og-image.png">
+<meta property="og:image" content="https://ohnera.com/og-image.png?v=5">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ohnera.com/{url}">
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
@@ -245,6 +245,7 @@ FOOT = '''<footer>
     </div>
     <p class="disclaimer">Ohnera wellness products are designed for general wellness and lifestyle use. They are not medical devices and are not intended to diagnose, treat, cure or prevent any disease. Ohnera Clinical products are in development, have not been cleared by the FDA and are not available for sale. Product images are design concepts and may change. Charts, signals and app screens show illustrative sample data. © 2026 Ohnera.</p>
   </div>
+  <div class="mega" aria-hidden="true">OHNERA</div>
 </footer>
 <script src="assets/site.js"></script>
 </body>
