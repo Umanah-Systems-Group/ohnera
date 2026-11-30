@@ -141,10 +141,17 @@ def layers(id_, eyebrow, title, parts, gap=64):
 </section>
 '''
 
-def seq(id_, src, n, head_title, caps, vh=480):
+def seq(id_, src, n, head_title, caps, vh=480, crop=None):
     cs = ''.join(f'<div class="seq-cap {side}" data-from="{a}" data-to="{b}"><div class="num">{num}</div><h3>{E(h)}</h3><p>{E(p)}</p></div>'
                  for side, a, b, num, h, p in caps)
     hd = f'<div class="seq-head"><h2 class="h-m">{head_title}</h2></div>' if head_title else ''
+    if crop:
+        x, y, w, hh = crop
+        cv = f'<canvas width="{w}" height="{hh}"></canvas>'
+        return f'''<section id="{id_}" class="seq wide" data-src="{src}" data-n="{n}" data-crop="{x},{y},{w},{hh}" style="height:{vh}vh;--ar:{w}/{hh};--arn:{w / hh:.4f}">
+  <div class="seq-stage">{hd}{cv}{cs}<div class="seq-bar"><i></i></div></div>
+</section>
+'''
     return f'''<section id="{id_}" class="seq" data-src="{src}" data-n="{n}" style="height:{vh}vh">
   <div class="seq-stage">{hd}<canvas width="860" height="1080"></canvas>{cs}<div class="seq-bar"><i></i></div></div>
 </section>
@@ -261,7 +268,7 @@ def page_uwem():
               'Uwem means life in Ibibio. One slow breath each morning, and Uwem tells you in plain words how your body is using fuel today. It lives on your nightstand, not on your wrist.',
               'assets/handheld-hero.jpg', 'Ohnera Uwem breath handheld standing on its charging base with a green light',
               ('First release', 'first'), [JOIN, ('See how it works', '#how', 'btn-g')])
-    h += subnav('Ohnera Uwem', [('how', 'How it works'), ('close', 'Up close'), ('inside', 'Inside'), ('apart', 'Apart'), ('cutaway', 'See inside'), ('core', 'The core'), ('lights', 'Lights'), ('base', 'Base'), ('day', 'Your day'), ('app', 'App'), ('specs', 'Details'), ('faq', 'FAQ')])
+    h += subnav('Ohnera Uwem', [('how', 'How it works'), ('close', 'Up close'), ('apart', 'Apart'), ('cutaway', 'See inside'), ('core', 'The core'), ('lights', 'Lights'), ('base', 'Base'), ('day', 'Your day'), ('app', 'App'), ('specs', 'Details'), ('faq', 'FAQ')])
     h += stats([('<em>1</em> breath', 'is all a reading takes'), ('<em>64</em>', 'tiny sensors read every breath'), ('<em>3</em> parts', 'mouthpiece, core and handle'), ('<em>0</em>', 'buzzing notifications during the day')])
     h += flow([('breath', 'Breathe in slowly', 'Sit down, relax, and take one calm breath in through your nose.'),
                ('core', 'Breathe out into Uwem', 'The light guides your pace. Uwem waits for the air from deep in your lungs.'),
@@ -279,24 +286,14 @@ def page_uwem():
     h += seq('explode', 'assets/uwem/explode/f_###.jpg', 48, 'Three parts. No tools.', [
         ('l', 0.04, 0.4, '01', 'It opens up', 'Cover, mouthpiece, core and handle separate along one line.'),
         ('r', 0.45, 1.01, '02', 'And clicks back together', 'Magnets and a quarter-turn lock bring it back into one calm object.')], vh=380)
-    h += layers('inside', 'Inside Uwem', 'Nine parts. One calm object.', [
-        ('cap', 'Magnetic cover', 'Clicks over the mouthpiece to keep it clean in a bag or a drawer.'),
-        ('shell', 'Mouthpiece', 'Held on by magnets. It pulls straight off to rinse and clicks back.'),
-        ('ring', 'Light ring', 'A thin green ring that guides your breathing pace and shows when a reading is done.'),
-        ('grid', 'Sensing core: 64 sensors', 'A grid of tiny sensors, each reacting a little differently to the compounds in your breath.'),
-        ('board', 'Core board', 'The chip that turns the sensor pattern into a reading and sends it to your phone over Bluetooth.'),
-        ('battery', 'Core battery', 'A small battery so the core keeps working when it moves into Odudu.'),
-        ('shell', 'Handle', 'The four-sided body you hold. It carries the flush logo button.'),
-        ('battery', 'Extra battery', 'A second battery in the handle for longer between charges.'),
-        ('contacts', 'Charging contacts', 'Four gold contacts and a magnet ring that meet the base.')])
-    h += hotspots('apart', 'Take it apart', 'Pull, twist, lift.', 'Uwem comes apart by hand, without tools. The mouthpiece pulls off on magnets, and the core unlocks from the handle with a quarter turn.', 'assets/p/uwem-exploded.jpg', 'Ohnera Uwem taken apart above its charging base', 'tools/data/uwem-exploded.json', ar='1100/1438')
+    h += hotspots('apart', 'Take it apart', 'Twist, lift, twist.', 'Uwem comes apart by hand, without tools. The mouthpiece twists and lifts off, and the core unlocks from the handle with a quarter turn.', 'assets/p/uwem-exploded.jpg', 'Ohnera Uwem taken apart above its charging base', 'tools/data/uwem-exploded.json', ar='1100/1438')
     h += seq('cutaway', 'assets/uwem/cutaway/f_###.jpg', 48, 'See inside.', [
         ('l', 0.0, 0.26, '01', 'Lift the cover', 'The magnetic cover comes off, and the mouthpiece is ready for your breath.'),
         ('r', 0.26, 0.68, '02', 'Look through the shell', 'Inside are the 64-sensor breath array, the board that reads it, and two batteries: a small one in the core and an extra one in the handle.'),
         ('l', 0.68, 1.01, '03', 'Follow your breath', 'Breath flows in through the mouthpiece, across the sensors in the core and out again. The green lines show its path.')], vh=440)
     h += seq('core', 'assets/uwem/coreswap/f_###.jpg', 48, 'Buy once. Grow with it.', [
         ('l', 0.0, 0.3, '01', 'Lift the cover off', 'The magnetic cover lifts straight off.'),
-        ('r', 0.3, 0.62, '02', 'Pull the mouthpiece away', 'Magnets hold it on, so it pulls straight off. Rinse it and click it back.'),
+        ('r', 0.3, 0.62, '02', 'Twist, then lift the mouthpiece', 'Magnets pull it into place and a quarter turn locks it, so it cannot fall off. Twist it back to lift it off and rinse it.'),
         ('l', 0.62, 1.01, '03', 'Twist and lift the core', 'A quarter turn unlocks the core from the handle. Everything that reads your breath is inside it, ready to slide into Ohnera Odudu.')], vh=440)
     h += sec_open('lights', 'The button', 'One button. Three lights.', 'The button is the split kola from our logo. Its colours tell you how Uwem is doing, without a screen.') + cards([
         ('On', 'Orange and green, steady', 'Uwem is awake and ready for a breath.', 'assets/btn-on.jpg', 'Power button lit orange and green'),
@@ -321,7 +318,7 @@ def page_uwem():
                 ('Charging', 'Four-sided base, magnets and gold contacts, USB-C'), ('Connection', 'Bluetooth to the Ohnera app'), ('Works with', 'Ohnera Odudu (the same core)')])
     h += faq([('What does Uwem actually tell me?', 'It shows how your body is using fuel right now, from mostly fat to mostly carbs, in a plain sentence with one suggestion. It is a wellness read, not a medical test.'),
               ('Do I need to do anything before a reading?', 'Sit down, breathe normally for a moment, then take one slow breath out into Uwem. The light shows you the pace.'),
-              ('How do I clean it?', 'Pull the mouthpiece off (it is held by magnets), rinse it, let it dry and click it back on. The cover keeps it clean between readings.'),
+              ('How do I clean it?', 'Twist the mouthpiece a quarter turn and lift it off, rinse it, let it dry, then set it back on its magnets and twist to lock. The cover keeps it clean between readings.'),
               ('Can I share it with my family?', 'The plan is for each person to have their own profile in the app. Mouthpieces will be easy to swap.'),
               ('What is the core for?', 'The core holds everything that reads your breath. Twist it out of the handle and it slides into Ohnera Odudu, so you can use the same sensors while you train.')])
     h += next_products('uwem.html')
@@ -334,7 +331,7 @@ def page_odudu():
               'Odudu means strength in Ibibio. Slide the core from Uwem into this light sport mask, and it follows every breath in and out while you run, ride or lift.',
               'assets/p/odudu-hero.jpg', 'Ohnera Odudu training mask in black with a green light on the side pod',
               ('In development', ''), [JOIN, ('See how it works', '#how', 'btn-g')])
-    h += subnav('Ohnera Odudu', [('how', 'How it works'), ('signal', 'While you train'), ('inside', 'Inside'), ('apart', 'Apart'), ('cutaway', 'See inside'), ('core', 'The core'), ('fit', 'Fit'), ('session', 'A session'), ('app', 'App'), ('specs', 'Details'), ('faq', 'FAQ')])
+    h += subnav('Ohnera Odudu', [('how', 'How it works'), ('signal', 'While you train'), ('explode', 'Apart'), ('apart', 'Parts'), ('cutaway', 'See inside'), ('core', 'The core'), ('colours', 'Colours'), ('session', 'A session'), ('app', 'App'), ('specs', 'Details'), ('faq', 'FAQ')])
     h += stats([('<em>1</em> core', 'shared with Uwem'), ('<em>2</em> sensors', 'for airflow and oxygen in the mask'), ('<em>Live</em>', 'every breath in and out, followed'), ('<em>0</em>', 'tubes or carts')])
     h += flow([('core', 'Slide the core in', 'Twist the core out of Uwem and slide it sideways into the mask pod. It clicks in.'),
                ('mask', 'Put it on', 'A soft seal sits over your nose and mouth. One strap goes around your head.'),
@@ -344,31 +341,17 @@ def page_odudu():
     h += wave('train', 'While you train', 'Breath by breath, live.', 'Odudu measures how much air moves with each breath, and the core reads what is in it. Together they show your effort and your fuel as you go.',
               [('#5BC8F5', 'Air in and out'), ('#FF7A2F', 'Effort')])
     h += seq('explode', 'assets/odudu/explode/f_###.jpg', 48, 'Every part, in its place.', [
-        ('l', 0.04, 0.45, '01', 'It opens up', 'Seal, shield, pod, core, side door and grille cap separate.'),
-        ('r', 0.5, 1.01, '02', 'And comes back together', 'Magnets and one latch hold it all as one light mask.')], vh=380)
-    h += layers('inside', 'Inside Odudu', 'Built around the core.', [
-        ('strap', 'Head strap', 'One soft strap that adjusts with a single pull.'),
-        ('seal', 'Soft silicone seal', 'Sits gently over your nose and mouth so every breath goes through the pod.'),
-        ('knit', 'Knit-covered front shield', 'A light, breathable shell with OHNERA pressed into the knit.'),
-        ('shell', 'Pod housing', 'Clicks onto the shield with magnets and holds the core.'),
-        ('grid', 'Shared core', 'The same 64-sensor core from Uwem, with its chip and battery.'),
-        ('mic', 'Airflow sensor', 'Measures how much air moves with every breath in and out.'),
-        ('mic', 'Oxygen sensor', 'A small sensor that works at room temperature, so there is nothing to warm up.'),
-        ('honey', 'Magnetic grille cap', 'Your breath leaves through the honeycomb. It pulls off to rinse.'),
-        ('ring', 'Side door with light', 'Holds the green light, the flush power button and the slide-down latch.')])
-    h += hotspots('apart', 'Take it apart', 'Every part, laid out.', 'The seal, the shield, the side pod and the shared core. Each one comes apart for cleaning.', 'assets/p/odudu-exploded.jpg', 'Ohnera Odudu taken apart, with the core and side pod pulled out', 'tools/data/odudu-exploded.json', drop=('button', 'power'), ar='1600/1067', nudge={'o2': (0, -0.04), 'flow': (0, 0.03)})
-    h += hotspots('door', 'The side door', 'One light. One button. One latch.', 'Everything you touch on Odudu sits on the side door, flush with the surface so nothing catches during a workout.', 'assets/p/odudu-latch.jpg', 'Close-up of the Odudu side door with its light ring, power button and latch', 'tools/data/odudu-latch.json', ar='1000/1091', light=True)
+        ('c', 0.04, 0.5, '01', 'It opens up', 'The seal and strap, the knit shield, the side pod, the shared core, the side door and the grille cap.'),
+        ('c', 0.55, 1.01, '02', 'And comes back together', 'Magnets hold the pod to the shield, and one latch holds the core inside.')], vh=360, crop=(100, 270, 720, 470))
+    h += hotspots('apart', 'Each part, named', 'What you just saw.', 'Point at a number to see what each part does.', 'assets/p/odudu-exploded.jpg', 'Ohnera Odudu taken apart, with the core and side pod pulled out', 'tools/data/odudu-exploded.json', drop=('button', 'power'), ar='1600/1067', nudge={'o2': (0, -0.04), 'flow': (0, 0.03)})
     h += seq('cutaway', 'assets/odudu/cutaway/f_###.jpg', 48, 'See inside.', [
-        ('r', 0.0, 0.3, '01', 'The pod on the side', 'The core sits in a sealed pod beside your cheek, so your view stays clear.'),
-        ('r', 0.3, 0.6, '02', 'Look inside the pod', 'The same core from Uwem lies sideways in the pod, with the flow and oxygen sensors around it.'),
-        ('l', 0.6, 1.01, '03', 'Every breath, measured', 'Breath passes across the sensors and out through the honeycomb grille. The green lines show its path.')], vh=420)
+        ('c', 0.0, 0.3, '01', 'The pod on the side', 'The core sits in a sealed pod beside your cheek, so your view stays clear.'),
+        ('c', 0.3, 0.62, '02', 'Look inside the pod', 'The same core from Uwem lies sideways in the pod, with the airflow and oxygen sensors around it.'),
+        ('c', 0.62, 1.01, '03', 'Every breath, measured', 'Breath passes across the sensors and out through the honeycomb grille. The green lines show its path.')], vh=400, crop=(0, 90, 830, 670))
     h += seq('core', 'assets/odudu/corein/f_###.jpg', 48, 'Slide, click, train.', [
-        ('l', 0.0, 0.5, '01', 'Slide the core in', 'The core from Uwem slides sideways into the pod.'),
-        ('r', 0.5, 0.8, '02', 'Close the side door', 'The door with the light and power button swings shut over it.'),
-        ('l', 0.8, 1.01, '03', 'Slide the latch up', 'The latch locks the core in, sealed against sweat. Slide it down to take the core back to Uwem.')], vh=420)
-    h += sec_open('fit', 'Fit', 'Light enough to forget.', 'A low profile that sits close to your face, with the pod on the side so your view stays clear.') + \
-        '<div class="gallery" style="--c:3">' + ''.join(f'<figure class="reveal d{i}"><img src="{s}" alt="{E(a)}" loading="lazy"><figcaption>{E(c)}</figcaption></figure>' for i, (s, a, c) in enumerate([
-            ('assets/p/odudu-front.jpg', 'Odudu from the front on a head form', 'Front'), ('assets/p/odudu-3q.jpg', 'Odudu from three quarters', 'Three quarters'), ('assets/p/odudu-side.jpg', 'Odudu from the side showing the pod', 'Side')])) + '</div>\n' + SEC_CLOSE
+        ('c', 0.0, 0.45, '01', 'Slide the core in', 'The core from Uwem slides sideways into the pod.'),
+        ('c', 0.45, 0.78, '02', 'Close the side door', 'The door carries the green light and the flush power button.'),
+        ('c', 0.78, 1.01, '03', 'Slide the latch up', 'The latch locks the core in, sealed against sweat. Slide it down to take the core back to Uwem.')], vh=400, crop=(0, 210, 780, 680))
     h += split('colours', 'Colours', 'Black for training. White for the studio.', ['Odudu starts in black, with a white version planned. The pod, light and core are the same in both.'],
                'assets/p/odudu-white.jpg', 'Odudu in white', rev=True, ar='4/3')
     h += sec_open('session', 'A session', 'What a workout looks like.', 'Odudu is made for steady training, not for wearing all day.', light=True) + day([
@@ -397,7 +380,7 @@ def page_obi():
               'Obi means heart in Igbo, and kola in Yoruba. A slim pod, about the size of a coin, that you wear overnight. It listens to your heart and breathing and shows you in the morning how rested you are.',
               'assets/p/obi-hero.jpg', 'Ohnera Obi heart pod on its four-lobed charging base with a green glow',
               ('In development', ''), [JOIN, ('See how it works', '#how', 'btn-g')])
-    h += subnav('Ohnera Obi', [('how', 'How it works'), ('signal', 'What it hears'), ('inside', 'Inside'), ('wear', 'Ways to wear'), ('charge', 'Charging'), ('night', 'Your night'), ('app', 'App'), ('specs', 'Details'), ('faq', 'FAQ')])
+    h += subnav('Ohnera Obi', [('how', 'How it works'), ('signal', 'What it hears'), ('explode', 'Inside'), ('wear', 'Ways to wear'), ('charge', 'Charging'), ('night', 'Your night'), ('app', 'App'), ('specs', 'Details'), ('faq', 'FAQ')])
     h += stats([('<em>~30</em> mm', 'across, about the size of a coin'), ('<em>~7</em> mm', 'thin'), ('<em>2-3</em> days', 'battery, target'), ('<em>0</em>', 'screens. It just listens')])
     h += flow([('patch', 'Click it in', 'Obi clicks into a clear skin patch, a soft chest band or Ohnera Eka.'),
                ('moon', 'Wear it to sleep', 'Light enough to forget. No screen, no glow while you sleep.'),
@@ -408,15 +391,11 @@ def page_obi():
               'Obi uses a microphone that hears very low sounds, including the slow swell of your breathing that sits below the range of human hearing.',
               [('#FF7A2F', 'Heartbeat'), ('#5BC8F5', 'Slow breathing wave')])
     h += seq('explode', 'assets/obi/explode/f_###.jpg', 48, 'Small outside. Layered inside.', [
-        ('l', 0.04, 0.6, '01', 'It opens up', 'Top shell, light ring and main board, battery, then the microphone on the base.'),
-        ('r', 0.66, 1.01, '02', 'And closes again', 'Every layer stacks back into one thin pod about the size of a coin.')], vh=380)
-    h += layers('inside', 'Inside Obi', 'Six thin layers.', [
-        ('glass', 'Top shell and dark glass', 'A polished bezel and a dark glass face, the same family look as Ohnera Kola.'),
-        ('ring', 'Light ring', 'A thin ring that glows orange while listening and green when done. It stays dark at night.'),
-        ('board', 'Main board', 'A low-power Bluetooth chip and a motion sensor.'),
-        ('battery', 'Thin battery', 'Rechargeable, with a target of two to three nights between charges.'),
-        ('mic', 'Low-frequency microphone', 'Hears very slow, very quiet sounds from the chest.'),
-        ('membrane', 'Sealed base', 'A sealed membrane on the skin side, plus the magnet ring and charging contacts shared with Uwem.')], gap=70)
+        ('l', 0.04, 0.22, '01', 'Top shell and dark glass', 'A polished bezel and a dark glass face, the same family look as Ohnera Kola.'),
+        ('r', 0.22, 0.36, '02', 'Light ring and main board', 'The ring glows orange while listening and green when done, and stays dark at night. Under it, a low-power Bluetooth chip and a motion sensor.'),
+        ('l', 0.36, 0.5, '03', 'Thin battery', 'Rechargeable, with a target of two to three nights between charges.'),
+        ('r', 0.5, 0.66, '04', 'Microphone and sealed base', 'A microphone that hears very slow, quiet sounds from the chest, above a sealed base with the magnet ring and charging contacts.'),
+        ('l', 0.7, 1.01, '05', 'One thin pod', 'Every layer stacks back into a pod about the size of a coin.')], vh=480)
     h += split('wear', 'Ways to wear', 'Patch, band or belt.', ['The same pod clicks into three holders. Pick whatever is most comfortable for you.'],
                'assets/p/obi-mounts.jpg', 'Obi on a clear patch, a chest band and a belt', ['A thin clear patch, worn on the chest', 'A soft chest band for nights or training', 'Ohnera Eka, a gentle belt for pregnancy'], ar='3/2')
     h += sec_open('worn', 'On the body', 'Close to the heart.', '') + '<div class="gallery" style="--c:3;--ar:4/5">' + ''.join(
@@ -488,7 +467,7 @@ def page_kola():
               'A digital stethoscope in development for doctors and nurses. Everything lives in one kola-shaped chestpiece with a screen, so you can listen as usual and also see sounds that sit below human hearing.',
               'assets/p/kola-hero.jpg', 'Ohnera Kola stethoscope chestpiece with a screen showing an orange listening arc',
               ('In development · Not for sale', 'clin'), [('Ask about a clinical pilot', 'index.html#join', 'btn-o'), ('See how it works', '#how', 'btn-g')])
-    h += subnav('Ohnera Kola', [('how', 'How it works'), ('signal', 'Below hearing'), ('inside', 'Inside'), ('design', 'Design'), ('clinical-app', 'Clinical app'), ('path', 'Path to clinic'), ('faq', 'FAQ')])
+    h += subnav('Ohnera Kola', [('how', 'How it works'), ('signal', 'Below hearing'), ('explode', 'Inside'), ('design', 'Design'), ('clinical-app', 'Clinical app'), ('path', 'Path to clinic'), ('faq', 'FAQ')])
     h += stats([('<em>1</em> chestpiece', 'all the electronics, no middle box'), ('<em>Screen</em>', 'shows the sound as you listen'), ('<em>Record</em>', 'and share to the clinical app'), ('<em>510(k)</em>', 'FDA clearance planned')])
     h += flow([('heart', 'Place the chestpiece', 'Use it like any stethoscope. The finger grip keeps it steady on the chest.'),
                ('ear', 'Listen as usual', 'Tubing and earpieces work the way clinicians expect, with optional amplification.'),
@@ -498,15 +477,11 @@ def page_kola():
     h += wave('steth', 'Below hearing', 'Half of the signal is silent.', 'Some slow chest sounds and movements sit below the range of human hearing. Kola is designed to capture them and show them on screen.',
               [('#FF7A2F', 'Sounds you can hear'), ('#5BC8F5', 'Slow sounds below hearing')])
     h += seq('explode', 'assets/kola/explode/f_###.jpg', 48, 'One chestpiece. Everything inside.', [
-        ('l', 0.04, 0.6, '01', 'It opens up', 'Screen, screen module, main board, battery, microphone and body.'),
-        ('r', 0.66, 1.01, '02', 'And closes again', 'No box on the tubing. All of it fits in the kola-shaped chestpiece.')], vh=380)
-    h += layers('inside', 'Inside Kola', 'All in the chestpiece.', [
-        ('screen', 'Screen', 'A small round screen with an orange listening arc and the live sound wave.'),
-        ('ring', 'Light ring', 'Orange while listening, green when a recording is saved.'),
-        ('board', 'Main board', 'A low-power Bluetooth chip that sends recordings to the clinical app.'),
-        ('battery', 'Rechargeable battery', 'Charges on the same four-lobed base as the rest of the family.'),
-        ('mic', 'Low-frequency microphone', 'Designed to hear from very slow sounds up into the normal listening range.'),
-        ('membrane', 'Diaphragm', 'A sealed chest-side diaphragm, easy to wipe clean between patients.')], gap=68)
+        ('l', 0.04, 0.2, '01', 'Screen', 'A small screen with an orange listening ring and the live sound wave.'),
+        ('r', 0.2, 0.34, '02', 'Main board', 'A low-power Bluetooth chip that sends recordings to the clinical app.'),
+        ('l', 0.34, 0.48, '03', 'Rechargeable battery', 'Charges on the same four-lobed base as the rest of the family.'),
+        ('r', 0.48, 0.64, '04', 'Microphone and body', 'A microphone designed to hear from very slow sounds up into the normal listening range, in a body with a sealed, wipe-clean diaphragm.'),
+        ('l', 0.68, 1.01, '05', 'No box on the tubing', 'All of it closes back into the kola-shaped chestpiece.')], vh=480)
     h += split('design', 'Design', 'No box in the middle.', ['Many digital stethoscopes add a bulky electronics box on the tubing. Kola keeps everything inside a slim, four-lobed chestpiece shaped after the kola nut, with a finger grip on the side.'],
                'assets/p/kola-side.jpg', 'Kola chestpiece from the front and the side', ['Screen in the chestpiece', 'Finger grip for a steady hold', 'Classic tubing and earpieces'], ar='4/3')
     h += sec_open('gallery', 'Up close', 'A familiar tool, refined.', '') + '<div class="gallery" style="--c:2;--ar:10/9">' + ''.join(

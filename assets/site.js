@@ -29,10 +29,10 @@ sizeFlows();addEventListener('resize',sizeFlows);
 
 /* frame sequences */
 const seqs=$$('.seq').map(sec=>{
-  const cv=$('canvas',sec),cx=cv.getContext('2d'),N=+sec.dataset.n,src=sec.dataset.src,frames=new Array(N);let last=-1;
+  const cv=$('canvas',sec),cx=cv.getContext('2d'),N=+sec.dataset.n,src=sec.dataset.src,frames=new Array(N);let last=-1;const crop=sec.dataset.crop?sec.dataset.crop.split(',').map(Number):null;
   const load=i=>{const im=new Image();im.decoding='async';im.src=src.replace('###',String(i).padStart(3,'0'));im.onload=()=>{if(i===0||i===last)draw(i)};frames[i]=im};
   const near=i=>{for(let d=0;d<N;d++)for(const j of[i-d,i+d]){const f=frames[j];if(f&&f.complete&&f.naturalWidth)return f}return null};
-  const draw=i=>{const f=near(i);if(!f)return;cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(f,0,0,cv.width,cv.height)};
+  const draw=i=>{const f=near(i);if(!f)return;cx.clearRect(0,0,cv.width,cv.height);if(crop)cx.drawImage(f,crop[0],crop[1],crop[2],crop[3],0,0,cv.width,cv.height);else cx.drawImage(f,0,0,cv.width,cv.height)};
   for(let i=0;i<N;i+=8)load(i);
   new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){for(let i=0;i<N;i++)if(!frames[i])load(i);o.disconnect()}},{rootMargin:'100% 0px'}).observe(sec);
   return{sec,N,caps:$$('.seq-cap',sec),bar:$('.seq-bar i',sec),tick(){const p=prog(sec);const f=Math.min(N-1,Math.floor(p*N));if(f!==last){last=f;draw(f)}
