@@ -2,7 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ohnera">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>Ohnera app prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
@@ -12,7 +19,7 @@
    PICTURE the shipped phone app itself, a desktop window beside it, and a back-end console that sees everything
    COLOUR black ground, orange #FF7A2F brand, green #3DDC97 fat burn, heart rose, calm violet, belt peach
    TYPE Sora for headings and numbers, Inter for text; LAYOUT a switcher on top, the chosen surface large below */
-:root{color-scheme:dark;--bg:#050606;--ink:#F2F4F3;--mute:#9AA29F;--line:#1C2220;--surf:#0C0F0E;--surf2:#121615;--brand:#FF7A2F;--g:#3DDC97;--heart:#FF6B81;--calm:#A99BFF;--belt:#FFB59A;--cyan:#5BC8F5;--rose:#FF8FB1;--gold:#F2D45C}
+:root{--top:54px;color-scheme:dark;--bg:#050606;--ink:#F2F4F3;--mute:#9AA29F;--line:#1C2220;--surf:#0C0F0E;--surf2:#121615;--brand:#FF7A2F;--g:#3DDC97;--heart:#FF6B81;--calm:#A99BFF;--belt:#FFB59A;--cyan:#5BC8F5;--rose:#FF8FB1;--gold:#F2D45C}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -41,8 +48,8 @@ h1,h2,h3,.sora{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em}
 .phone .scr::-webkit-scrollbar{display:none}
 .notch{position:absolute;top:10px;left:50%;width:110px;height:30px;margin-left:-55px;border-radius:20px;background:#000;z-index:30;box-shadow:0 0 0 1px #15191A}
 @media(max-width:600px){.phone{width:100%;max-width:390px;height:780px;border-width:6px;border-radius:40px}.side{padding-top:0}}
-.pad{padding:58px 22px 0}
-.hdr{display:flex;align-items:center;justify-content:space-between;padding:54px 16px 0}
+.pad{padding:calc(var(--top) + 4px) 22px 0}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:var(--top) 16px 0}
 .hdr .t{font-family:Sora;font-weight:600;font-size:16px}
 .ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surf);display:flex;align-items:center;justify-content:center}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:27px;border:0;background:var(--brand);color:#000;font:600 15px Sora,sans-serif;width:100%}
@@ -81,6 +88,18 @@ h1,h2,h3,.sora{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em}
 .spin{width:64px;height:64px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--brand);animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .pulse{animation:pl 1.6s ease-in-out infinite}@keyframes pl{0%,100%{opacity:.45}50%{opacity:1}}
 .wavemove{animation:wm 3s linear infinite}@keyframes wm{to{transform:translateX(-171px)}}
+/* app mode: on a phone the app fills the screen like an installed app */
+body.app{--top:calc(env(safe-area-inset-top, 0px) + 14px);background:#000;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+body.app.v-phone .top{display:none}
+body.app.v-phone .stage{padding:0;display:block}
+body.app.v-phone .side{display:none}
+body.app.v-phone .phone{position:fixed;inset:0;width:100%;max-width:none;height:100%;border:0;border-radius:0;box-shadow:none}
+body.app.v-phone .notch{display:none}
+body.app.v-phone .phone .scr{padding-bottom:calc(100px + env(safe-area-inset-bottom, 0px));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+body.app.v-phone .tabs{height:auto;padding:8px 6px calc(10px + env(safe-area-inset-bottom, 0px));background:rgba(0,0,0,.94);backdrop-filter:blur(12px)}
+body.app button{user-select:none;-webkit-user-select:none}
+body.app .top{padding-top:calc(10px + env(safe-area-inset-top, 0px))}
+body.app .top .note{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .pick{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;border:1px solid var(--line);background:var(--surf);text-align:left;width:100%}
 .bub{padding:11px 14px;font-size:14px;line-height:1.45;max-width:84%}
@@ -88,7 +107,8 @@ h1,h2,h3,.sora{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em}
 .bot{align-self:flex-start;background:var(--surf);border:1px solid var(--line);border-radius:18px 18px 18px 4px}
 .input{flex:1;height:48px;border-radius:24px;border:1px solid var(--line);background:var(--surf);color:var(--ink);padding:0 16px;font-size:16px}
 /* desktop window */
-.dwrap{width:min(1280px,100%)}
+.dwrap{width:min(1280px,100%);overflow-x:auto}
+body.app .stage{padding:12px 0 40px}body.app .dwrap{padding:0 12px}body.app .dwrap::after{content:'Swipe sideways to see the whole window. Best viewed on a computer.';display:block;font-size:12px;color:var(--mute);padding:10px 2px 0}
 .win{width:1280px;height:820px;transform-origin:0 0;border-radius:16px;border:1px solid #2a3130;background:#000;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 120px rgba(0,0,0,.6)}
 .wbar{height:38px;flex:none;display:flex;align-items:center;gap:8px;padding:0 14px;background:#0B0E0D;border-bottom:1px solid var(--line)}
 .wbar i{width:11px;height:11px;border-radius:50%;background:#2a3130;display:inline-block}
@@ -199,7 +219,7 @@ const sw = (on, act, i, label) => `<button class="sw" role="switch" aria-checked
 
 // ---------- phone screens
 const PH = {};
-PH.welcome = () => `<div style="min-height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:120px 26px 40px;background:radial-gradient(70% 40% at 50% 30%,rgba(255,122,47,.16),transparent 70%)">
+PH.welcome = () => `<div style="min-height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--top) + 66px) 26px 40px;background:radial-gradient(70% 40% at 50% 30%,rgba(255,122,47,.16),transparent 70%)">
  <div style="display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center">${logo(96, false)}<span class="sora" style="font-weight:600;font-size:20px;letter-spacing:.32em;margin-right:-.32em">OHNERA</span>
  <h1 style="margin:10px 0 0;font-size:28px;line-height:1.15">Your breath, your heart, your body. One calm app.</h1>
  <p class="muted" style="margin:0">Scan the code in your box. Ohnera opens only what you bought.</p></div>
@@ -235,7 +255,7 @@ function oneThing() { if (has('obi') && has('odudu')) return 'A good day for int
   if (has('obi')) return 'Lights out by 10:45 to keep this rhythm.'; return 'Five minutes of breathing together tonight.'; }
 function accent() { return has('uwem') ? C.g : has('obi') ? C.heart : has('odudu') ? C.brand : C.belt; }
 PH.today = () => { const [h, s] = headline(); const ss = sigs(); const missing = ORDER.filter(k => !has(k) && !P[k].clinical);
- return `<div class="pad" style="padding-top:56px"><div class="row" style="justify-content:space-between">${logo(20)}<button class="chip" data-go="you" aria-label="Your devices">${consumer().map(k => `<span style="color:${P[k].col}">${ic(P[k].icon, 14)}</span>`).join('')}</button></div>
+ return `<div class="pad" style="padding-top:calc(var(--top) + 2px)"><div class="row" style="justify-content:space-between">${logo(20)}<button class="chip" data-go="you" aria-label="Your devices">${consumer().map(k => `<span style="color:${P[k].col}">${ic(P[k].icon, 14)}</span>`).join('')}</button></div>
  <p class="muted" style="margin:18px 0 0;font-size:13px">Sunday · 7:05 AM</p><h1 style="margin:6px 0 0;font-size:28px;line-height:1.1">${h}</h1><p class="muted" style="margin:6px 0 0">${s}</p></div>
  <div style="position:relative">${figbox(300, body(S.sex, accent(), {h: 300, heart: has('obi')}), 0)}
  ${has('uwem') ? `<div style="position:absolute;left:18px;top:30px;width:98px;padding:10px 12px;border-radius:16px;background:rgba(0,0,0,.94);border:1px solid var(--line)"><div class="big" style="font-size:44px;color:${C.g}">82</div><div class="lab" style="margin-top:4px">FAT BURN</div></div>` : ''}
@@ -247,7 +267,7 @@ PH.today = () => { const [h, s] = headline(); const ss = sigs(); const missing =
 
 PH.breathe = () => { const t = S._bt; const run = t != null; const left = run ? Math.max(0, t) : 10; const off = 207.3 * (left / 10);
  const step = !run ? -1 : left > 6 ? 0 : left > 1 ? 1 : 2;
- return `<div style="position:relative">${figbox(500, body(S.sex, C.brand, {h: 680, exhale: run}), 60)}<div style="position:absolute;top:0;left:0;right:0">${hdr('Breathe out', 'today', 'Uwem')}</div></div>
+ return `<div style="position:relative">${appMQ.matches ? figbox(350, body(S.sex, C.brand, {h: 480, exhale: run}), 36) : figbox(500, body(S.sex, C.brand, {h: 680, exhale: run}), 60)}<div style="position:absolute;top:0;left:0;right:0">${hdr('Breathe out', 'today', 'Uwem')}</div></div>
  <div style="padding:0 24px;display:flex;flex-direction:column;gap:16px;background:#000">
  <div class="row" style="gap:18px"><div style="position:relative;width:76px;height:76px;flex:none"><svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="33" fill="none" stroke="${C.line}" stroke-width="5"/><circle cx="38" cy="38" r="33" fill="none" stroke="${C.brand}" stroke-width="5" stroke-linecap="round" stroke-dasharray="207.3" stroke-dashoffset="${(207.3 - off).toFixed(1)}" transform="rotate(-90 38 38)"/></svg><span class="big" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px">${left}</span></div>
  <div><div class="sora" style="font-size:22px;font-weight:600">${run ? 'Keep going' : 'Ready when you are'}</div><div style="color:#C6CCC9">${run ? 'Slow and steady, like fogging a mirror.' : 'Breathe in normally, then one long, slow breath out.'}</div></div></div>
@@ -270,7 +290,7 @@ PH.train = () => `<div class="pad"><div class="lab">ODUDU</div><h1 style="margin
  <div class="card" style="margin:10px 16px 0"><div class="lab">YOUR ZONES, FROM YOUR BREATH</div>${[['Zone 1 · Easy', '112–131', C.cyan, 30], ['Zone 2 · Fat-max', '132–151', C.g, 55], ['Zone 3 · Steady', '152–164', C.gold, 70], ['Zone 4 · Hard', '165–176', C.rose, 85], ['Zone 5 · Max', '177+', '#FF5D6C', 100]].map(z => `<div style="margin-top:10px"><div class="row" style="justify-content:space-between;font-size:13px"><span style="color:${z[2]};font-weight:600">${z[0]}</span><span class="muted">${z[1]} bpm</span></div>${bar(z[3], z[2])}</div>`).join('')}</div>
  <div class="card" style="margin:10px 16px 0;background:rgba(255,122,47,.08);border-color:rgba(255,122,47,.35)"><div class="lab" style="color:var(--brand)">THIS WEEK</div><div style="margin-top:3px">Two easy rides and one test. Your plan changes with your morning check.</div></div>`;
 PH.rest = () => { const t = S._rt; const run = t != null; const left = run ? t : 300; const mm = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
- return `<div style="position:relative">${figbox(390, body('male', C.calm, {h: 400, mask: true, exhale: run}), 96)}<div style="position:absolute;top:0;left:0;right:0">${hdr('Resting check', 'train', 'Odudu')}</div></div>
+ return `<div style="position:relative">${appMQ.matches ? figbox(280, body('male', C.calm, {h: 320, mask: true, exhale: run}), 74) : figbox(390, body('male', C.calm, {h: 400, mask: true, exhale: run}), 96)}<div style="position:absolute;top:0;left:0;right:0">${hdr('Resting check', 'train', 'Odudu')}</div></div>
  <div style="padding:8px 24px 0;display:flex;flex-direction:column;gap:16px"><div style="text-align:center"><div class="big" style="font-size:52px;color:${C.calm}">${mm}</div><div class="sora" style="font-size:20px;font-weight:600;margin-top:10px">${run ? 'Just sit and breathe' : 'Sit back, relax'}</div><div style="color:#C6CCC9;font-size:14px;margin-top:4px">${run ? 'No effort needed. Breathe the way you normally do.' : 'Put Odudu on and sit for about five minutes.'}</div></div>
  <div class="grid3">${tile('BREATHS', run ? 12 : '–', '/min')}${tile('HEART', run ? 61 : '–', 'bpm')}${tile('OXYGEN', run ? 3.6 : '–', 'ml/kg')}</div>
  ${run ? `<p class="muted" style="margin:0;font-size:12.5px">Demo runs fast: five minutes shown as ten seconds.</p>` : `<button class="btn" data-act="rest">Start resting check</button>`}</div>`; };
@@ -306,7 +326,8 @@ PH.you = () => `<div class="pad"><div class="row"><span style="width:56px;height
  <div class="card" style="margin:14px 16px 0;padding:4px 16px">
  ${consumer().length ? `<button class="sig" data-go="ask" style="border-top:0"><span class="ico" style="color:var(--brand)">${ic('spark', 18)}</span><span style="flex:1">Ask Ohnera</span>${ic('chev', 16)}</button><button class="sig" data-go="share"><span class="ico">${ic('share', 18)}</span><span style="flex:1">Share with your coach</span>${ic('chev', 16)}</button><button class="sig" data-go="quiet"><span class="ico">${ic('bell', 18)}</span><span style="flex:1">Notifications</span>${ic('chev', 16)}</button>` : ''}
  <div class="sig" style="${consumer().length ? '' : 'border-top:0'}"><span class="ico">${ic('user', 18)}</span><span style="flex:1">Body figure</span><span class="seg" style="padding:2px">${['female', 'male'].map(x => `<button data-act="sex" data-v="${x}" aria-pressed="${S.sex === x}" style="padding:6px 12px;min-height:34px">${x === 'female' ? 'Female' : 'Male'}</button>`).join('')}</span></div></div>
- <button class="btn sec" style="margin:14px 16px 0;width:calc(100% - 32px)" data-act="reset">Reset demo</button>`;
+ <div class="lab" style="margin:22px 24px 8px">DEMO VIEWS</div><div class="grid2" style="margin:0 16px"><button class="btn sec" data-view="desktop">Desktop app</button><button class="btn sec" data-view="backend">Back end</button></div>
+ <button class="btn sec" style="margin:10px 16px 0;width:calc(100% - 32px)" data-act="reset">Reset demo</button>`;
 const REPLIES = [[/eat|food|meal/i, 'After an easy ride, a normal breakfast is fine. Your breath shows fat burn lasts until about 9:30, so if you want to stretch it, eat after then.'], [/sleep|night|tired/i, 'Your heart rhythm settled by 11:20 and stayed steady. Short nights are the main thing pulling your stress balance down this week.'], [/train|run|ride|workout/i, 'Keep today easy: 40 minutes in zone 2, about 132 to 151 bpm. Save intervals for Thursday.'], [/./, 'Here is what I can see from your devices today. This is a demo, so answers come from sample data.']];
 PH.ask = () => `${hdr('Ask Ohnera', 'you', 'Any time')}<div style="margin:16px 16px 0;display:flex;flex-direction:column;gap:12px">
  <div class="bub me">Why is my stress balance low today?</div><div class="bub bot">Two things lined up: a short night (5 h 50 min) and fast breathing for the first two minutes of this morning's check. Your heart settled well after that, so this looks like one short night, not a trend.<div class="chips" style="margin-top:8px">${has('uwem') ? `<span class="chip"><span style="color:${C.g}">${ic('hand', 12)}</span>Uwem · 7:04 AM</span>` : ''}${has('odudu') ? `<span class="chip"><span style="color:${C.brand}">${ic('mask', 12)}</span>Odudu · 7:10 AM</span>` : ''}${has('obi') ? `<span class="chip"><span style="color:${C.heart}">${ic('pod', 12)}</span>Obi · last night</span>` : ''}</div></div>
@@ -415,7 +436,9 @@ function side() { const own = S.owned;
   <ol class="plist" aria-label="Ohnera products">${ORDER.map(k => `<li class="${has(k) ? 'on' : ''}"><span class="pi" style="color:${P[k].col}">${ic(P[k].icon, 18)}</span><b>${P[k].name}</b><span class="pw">${P[k].what}</span><span class="ps">${has(k) ? 'On' : 'Off'}</span></li>`).join('')}</ol>
   <div class="row" style="flex-wrap:wrap;gap:8px"><button class="ghost" data-act="reset">Start over</button><button class="ghost" data-view="backend">See the back end</button></div>
   <p class="sample">Sample data throughout. Camera scanning is simulated in this demo.</p></div>`; }
+const appMQ = matchMedia('(max-width: 700px)');
 function render() {
+  document.body.classList.toggle('app', appMQ.matches); document.body.classList.toggle('v-phone', S.view === 'phone');
   document.querySelectorAll('.seg [data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === S.view));
   if (S.view === 'phone') { const r = PH[S.route] ? S.route : 'welcome'; const keep = stage.querySelector('.scr');
     const top = keep && keep.dataset.r === r ? keep.scrollTop : 0;
@@ -423,7 +446,8 @@ function render() {
     stage.querySelector('.scr').scrollTop = top;
   } else { stage.innerHTML = `<div class="dwrap" id="dwrap"><div class="win" id="win"><div class="wbar"><i></i><i></i><i></i><span class="url">${S.view === 'backend' ? 'console.ohnera.com' : 'app.ohnera.com'}</span></div>${S.view === 'backend' ? backend() : desktop()}</div></div>`; fit(); }
   save(); }
-function fit() { const w = document.getElementById('dwrap'), win = document.getElementById('win'); if (!w || !win) return; const s = Math.min(1, w.clientWidth / 1280); win.style.transform = `scale(${s})`; w.style.height = (820 * s) + 'px'; }
+function fit() { const w = document.getElementById('dwrap'), win = document.getElementById('win'); if (!w || !win) return; const s = appMQ.matches ? 0.62 : Math.min(1, w.clientWidth / 1280); win.style.zoom = s; }
+appMQ.addEventListener('change', () => render());
 const fitObs = new ResizeObserver(fit); fitObs.observe(stage);
 function go(r) { stopTimers(); S.route = r; render(); }
 function addOwned(k) { if (!has(k)) S.owned.push(k); const ser = `${P[k].serial}-24-${String(1000 + ORDER.indexOf(k) * 317).padStart(5, '0')}`; S.acts.push(['Just now', ser, k, 'Ada (this demo phone)']); }
