@@ -35,8 +35,40 @@ const seqs=$$('.seq').map(sec=>{
   const draw=i=>{const f=near(i);if(!f)return;cx.clearRect(0,0,cv.width,cv.height);if(crop)cx.drawImage(f,crop[0],crop[1],crop[2],crop[3],0,0,cv.width,cv.height);else cx.drawImage(f,0,0,cv.width,cv.height)};
   for(let i=0;i<N;i+=8)load(i);
   new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){for(let i=0;i<N;i++)if(!frames[i])load(i);o.disconnect()}},{rootMargin:'100% 0px'}).observe(sec);
+  /* part labels: labels.json gives each part's position per frame (fractions of the full frame).
+     Wide screens: a dot on the part and a leader line out to a label beside the device, never on it.
+     Phones: a numbered dot on the part and a matching list under the caption. */
+  let L=null,key='';const stage=$('.seq-stage',sec),NS='http://www.w3.org/2000/svg';
+  if(sec.dataset.labels)fetch(sec.dataset.labels).then(r=>r.json()).then(d=>{const svg=document.createElementNS(NS,'svg');svg.setAttribute('class','seq-lines');svg.setAttribute('aria-hidden','true');stage.appendChild(svg);
+    const lg=document.createElement('ol');lg.className='seq-legend';L={d,svg,lg,el:{}};
+    for(const id in d.labels){const t=d.labels[id],c=t.indexOf(':'),e=document.createElement('div');e.className='seq-lab';const b=document.createElement('b');b.textContent=c>0?t.slice(0,c):t;e.appendChild(b);
+      if(c>0){const s=document.createElement('span');s.textContent=t.slice(c+1).trim();e.appendChild(s)}stage.appendChild(e);
+      const g=document.createElementNS(NS,'g');g.innerHTML='<polyline/><circle r="5"/><text text-anchor="middle" dy="4"></text>';svg.appendChild(g);
+      const li=document.createElement('li');li.textContent=b.textContent;L.el[id]={e,g,li,name:b.textContent}}
+    key='';last=-1}).catch(()=>{});
+  const pin=(f,cap)=>{if(!L)return;const ids=cap?cap.dataset.parts||'':'';const k2=f+'|'+ids+'|'+innerWidth+'x'+innerHeight;if(k2===key)return;key=k2;
+    const fr=L.d.frames[f]||{},cr=cv.getBoundingClientRect(),sr=stage.getBoundingClientRect(),im=frames[0],FW=(im&&im.naturalWidth)||860,FH=(im&&im.naturalHeight)||1080,c=crop||[0,0,FW,FH];
+    const s=Math.min(cr.width/cv.width,cr.height/cv.height),cw=cv.width*s,ch=cv.height*s,ox=cr.left-sr.left+(cr.width-cw)/2,oy=cr.top-sr.top+(cr.height-ch)/2;
+    const room=Math.min(ox,sr.width-ox-cw)-36,wide=room>=170,colW=Math.min(250,room);
+    L.svg.setAttribute('viewBox',`0 0 ${sr.width} ${sr.height}`);L.svg.classList.toggle('num',!wide);
+    const want=ids?ids.split(','):null,side={l:[],r:[]},on=[];
+    for(const id in L.el){const o=L.el[id],q=fr[id];o.on=false;
+      if(q&&(!want||want.includes(id))){o.x=ox+(q[0]*FW-c[0])/c[2]*cw;o.y=oy+(q[1]*FH-c[1])/c[3]*ch;o.on=o.x>ox&&o.x<ox+cw&&o.y>oy&&o.y<oy+ch}
+      if(o.on){on.push(o);side[o.x<ox+cw/2?'l':'r'].push(o)}}
+    if(wide)for(const sd of['l','r']){const a=side[sd].sort((p,q)=>p.y-q.y);let prev=-1e9;
+      for(const o of a){o.e.style.width=colW+'px';o.e.classList.toggle('r',sd==='r');o.h=o.e.offsetHeight;o.ly=Math.max(o.y-11,prev+12);prev=o.ly+o.h}
+      let lim=Math.max(oy+ch,sr.height-40);for(let n=a.length-1;n>=0;n--){const o=a[n];if(o.ly+o.h>lim)o.ly=lim-o.h;lim=o.ly-12}}
+    on.sort((p,q)=>p.y-q.y||p.x-q.x).forEach((o,n)=>o.n=n+1);
+    for(const id in L.el){const o=L.el[id],[ln,ci,tx]=o.g.children;o.e.classList.toggle('on',o.on&&wide);o.g.classList.toggle('on',o.on);if(!o.on)continue;
+      ci.setAttribute('cx',o.x);ci.setAttribute('cy',o.y);tx.setAttribute('x',o.x);tx.setAttribute('y',o.y);tx.textContent=wide?'':o.n;
+      if(wide){const r=o.e.classList.contains('r'),lx=r?ox+cw+24:ox-24,my=o.ly+11;o.e.style.transform=`translate(${r?lx:lx-colW}px,${o.ly}px)`;
+        ln.setAttribute('points',`${o.x},${o.y} ${r?ox+cw+8:ox-8},${my} ${lx},${my}`)}else ln.setAttribute('points','')}
+    /* phone list, inside the active caption so it never sits on the device */
+    L.lg.replaceChildren(...(wide?[]:on.sort((p,q)=>p.n-q.n).map(o=>{o.li.value=o.n;return o.li})));
+    if(!wide&&cap&&L.lg.parentNode!==cap)cap.appendChild(L.lg);if(wide&&L.lg.parentNode)L.lg.remove()};
+  addEventListener('resize',()=>{key=''});
   return{sec,N,caps:$$('.seq-cap',sec),bar:$('.seq-bar i',sec),tick(){const p=prog(sec);const f=Math.min(N-1,Math.floor(p*N));if(f!==last){last=f;draw(f)}
-    this.caps.forEach(c=>c.classList.toggle('on',p>=+c.dataset.from&&p<+c.dataset.to));if(this.bar)this.bar.style.width=p*100+'%'}};
+    let act=null;this.caps.forEach(c=>{const o=p>=+c.dataset.from&&p<+c.dataset.to;c.classList.toggle('on',o);if(o)act=c});pin(f,act);if(this.bar)this.bar.style.width=p*100+'%'}};
 });
 
 /* layered exploded views */
