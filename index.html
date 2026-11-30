@@ -175,9 +175,9 @@ a.prod{color:inherit;text-decoration:none;display:block}
 .app-grid{display:grid;grid-template-columns:auto 1fr;gap:80px;align-items:center}
 .phone{height:min(calc(100svh - 120px),760px);aspect-ratio:780/1688;background:#000;border-radius:54px;padding:11px;box-shadow:0 60px 120px -40px rgba(0,0,0,.5),0 0 0 1.5px #2a2b2d inset;justify-self:center}
 .screen{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:#000}
-.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateY(40px) scale(.98);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
-.screen img.on{opacity:1;transform:none}
-.screen img.past{opacity:0;transform:translateY(-40px) scale(.98)}
+.screen img,.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateY(40px) scale(.98);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.screen img.on,.screen video.on{opacity:1;transform:none}
+.screen img.past,.screen video.past{opacity:0;transform:translateY(-40px) scale(.98)}
 .asteps{list-style:none;display:grid;gap:2px}
 .asteps li{padding:12px 0 12px 22px;border-left:2px solid rgba(0,0,0,.1);opacity:.38;transition:opacity .5s,border-color .5s}
 .asteps li b{font:500 19px/1.25 var(--display);letter-spacing:-.02em;display:block}
@@ -250,6 +250,8 @@ blockquote small{display:block;font:400 14px var(--sans);color:var(--stone);marg
 .clin-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
 .clin-img{border-radius:32px;overflow:hidden;aspect-ratio:1;background:#000}
 .clin-img img{width:100%;height:100%;object-fit:cover}
+.clin-img{display:grid;place-items:center;background:none!important;border-radius:0!important;overflow:visible!important}.clin-img canvas{height:100%;width:auto;max-width:100%;display:block;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)}
+@media(min-width:1024px){#road h2{max-width:none!important;white-space:nowrap;font-size:clamp(38px,4.6vw,76px)}}
 .badge-line{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
 .badge-line span{font-size:12px;padding:8px 13px;border-radius:99px;border:1px solid var(--line);color:#b9b5ae}
 @media(max-width:900px){.clin-grid{grid-template-columns:1fr}}
@@ -289,7 +291,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 50px;color:var(--stone);f
 .disclaimer{margin-top:36px;max-width:60em;line-height:1.7;font-size:12px;color:#6e6a64}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero-copy h1 .w span,.hero-copy .lede,.hero-actions,.hero-dev{transform:none;opacity:1}}
 
-.mega{font:600 18.6vw/.78 var(--display);letter-spacing:.07em;text-indent:.07em;text-align:center;white-space:nowrap;margin:64px 0 0;padding-bottom:.05em;background:linear-gradient(180deg,#f2f0ec 0%,#f2f0ec 30%,#3DDC97 78%,rgba(61,220,151,.15) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(61,220,151,.18));user-select:none}
+.mega{font:600 18.6vw/.78 var(--display);letter-spacing:.07em;text-indent:.07em;text-align:center;white-space:nowrap;margin:64px 0 0;padding-bottom:.05em;color:#f2f0ec;filter:drop-shadow(0 0 40px rgba(255,255,255,.08));user-select:none}
 footer{overflow:hidden;padding-bottom:0!important}
 @media(min-width:1600px){.mega{font-size:298px}}
 /* PHONE AND TABLET: everything centred and symmetrical */
@@ -489,14 +491,14 @@ footer{overflow:hidden;padding-bottom:0!important}
   <div class="app-stage">
     <div class="wrap app-grid">
       <div class="phone"><div class="screen">
-          <img src="assets/app/01-today.jpg" alt="Ohnera app screen: Wake up to one clear read." class="on">
-          <img src="assets/app/02-breathe.jpg" alt="Ohnera app screen: Breathe out, guided." loading="lazy">
-          <img src="assets/app/03-result.jpg" alt="Ohnera app screen: Your breath print." loading="lazy">
-          <img src="assets/app/04-day.jpg" alt="Ohnera app screen: Your whole day in one ring." loading="lazy">
-          <img src="assets/app/05-trends.jpg" alt="Ohnera app screen: Patterns found for you." loading="lazy">
-          <img src="assets/app/06-all-devices.jpg" alt="Ohnera app screen: Breath, heart and training together." loading="lazy">
-          <img src="assets/app/07-mask-workout.jpg" alt="Ohnera app screen: Train with Odudu." loading="lazy">
-          <img src="assets/app/08-heart-night.jpg" alt="Ohnera app screen: A calm night with Obi." loading="lazy">
+          <video class="on" muted playsinline preload="none" poster="assets/app/01-today.jpg" data-src="assets/app/v/01-today.mp4" aria-label="Ohnera app screen: Wake up to one clear read."></video>
+          <video muted playsinline preload="none" poster="assets/app/02-breathe.jpg" data-src="assets/app/v/02-breathe.mp4" aria-label="Ohnera app screen: Breathe out, guided."></video>
+          <video muted playsinline preload="none" poster="assets/app/03-result.jpg" data-src="assets/app/v/03-result.mp4" aria-label="Ohnera app screen: Your breath print."></video>
+          <video muted playsinline preload="none" poster="assets/app/04-day.jpg" data-src="assets/app/v/04-day.mp4" aria-label="Ohnera app screen: Your whole day in one ring."></video>
+          <video muted playsinline preload="none" poster="assets/app/05-trends.jpg" data-src="assets/app/v/05-trends.mp4" aria-label="Ohnera app screen: Patterns found for you."></video>
+          <video muted playsinline preload="none" poster="assets/app/06-all-devices.jpg" data-src="assets/app/v/06-all-devices.mp4" aria-label="Ohnera app screen: Breath, heart and training together."></video>
+          <video muted playsinline preload="none" poster="assets/app/07-mask-workout.jpg" data-src="assets/app/v/07-mask-workout.mp4" aria-label="Ohnera app screen: Train with Odudu."></video>
+          <video muted playsinline preload="none" poster="assets/app/08-heart-night.jpg" data-src="assets/app/v/08-heart-night.mp4" aria-label="Ohnera app screen: A calm night with Obi."></video>
       </div></div>
       <div>
         <div class="eyebrow">The Ohnera app</div>
@@ -603,7 +605,7 @@ footer{overflow:hidden;padding-bottom:0!important}
       <div class="badge-line reveal d3"><span>For healthcare professionals</span><span>In development</span><span>Not available for sale</span></div>
       <div class="reveal d3" style="margin-top:34px;display:flex;gap:12px;flex-wrap:wrap"><a href="kola.html" class="btn btn-o">How Kola works</a><a href="#join" class="btn btn-g" data-tab="clin">Talk to us about clinical pilots</a></div>
     </div>
-    <div class="clin-img reveal d1"><img src="assets/steth.jpg" alt="Ohnera Kola stethoscope chestpiece concept with its display lit" loading="lazy"></div>
+    <div class="clin-img reveal d1"><canvas class="loopseq" width="860" height="1080" data-src="assets/kola/explode/f_###.jpg" data-n="48" data-fps="14" data-hold="1600" data-zoom="1.25" data-cy="0.5" role="img" aria-label="Ohnera Kola chestpiece opening to show its layers, then closing again"></canvas></div>
   </div>
 </section>
 
@@ -682,7 +684,13 @@ function cload(i){const im=new Image();im.src=`assets/core/f_${String(i).padStar
 addEventListener('load',()=>{for(let i=0;i<CN;i++)cload(i)});
 function cdraw(i){let f=null;for(let d=0;d<CN&&!f;d++){for(const j of[i-d,i+d]){const g=cframes[j];if(g&&g.complete&&g.naturalWidth){f=g;break}}}if(!f)return;ccx.clearRect(0,0,ccv.width,ccv.height);ccx.drawImage(f,0,0,ccv.width,ccv.height)}
 /* app screens */
-const app=$('#app'), aimgs=$$('.screen img'), asteps=$$('.asteps li');let lastA=0;
+const app=$('#app'), aimgs=$$('.screen video'), asteps=$$('.asteps li');let lastA=0;
+/* each screen is a short recorded loop: the intro plays once, then the last 4 s repeat */
+const mp4ok=!!document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"');
+function vsrc(v){if(!v.src&&v.dataset.src){v.src=mp4ok?v.dataset.src:v.dataset.src.replace('.mp4','.webm');v.preload='auto'}}
+function playScreen(i){aimgs.forEach((v,k)=>{if(k===i){vsrc(v);if(aimgs[k+1])vsrc(aimgs[k+1]);if(reduce)return;try{v.currentTime=0}catch(e){}v.play().catch(()=>{})}else if(!v.paused)v.pause()})}
+aimgs.forEach(v=>v.addEventListener('ended',()=>{if(v.classList.contains('on')){v.currentTime=Math.max(0,(v.duration||8)-4);v.play().catch(()=>{})}}));
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){playScreen(lastA);o.disconnect()}},{rootMargin:'50% 0px'}).observe(app);
 
 /* statement words */
 const st=$('#statement');st.innerHTML=st.textContent.split(' ').map(w=>`<span class="wd">${w}</span>`).join(' ');
@@ -721,7 +729,7 @@ function frame(t){
   const fp=prog(fam);const max=track.scrollWidth-innerWidth;track.style.transform=`translate3d(${-fp*Math.max(0,max)}px,0,0)`;
   const cp=prog(core);const ci=Math.min(CN-1,Math.floor(Math.min(1,cp/0.8)*CN));if(ci!==lastC){lastC=ci;cdraw(ci)}
   core.classList.toggle('mask',cp>=0.8);csteps.forEach(li=>li.classList.toggle('on',cp>=+li.dataset.from&&cp<+li.dataset.to));
-  const ai=Math.min(aimgs.length-1,Math.floor(prog(app)*aimgs.length));if(ai!==lastA){lastA=ai;aimgs.forEach((m,k)=>{m.classList.toggle('on',k===ai);m.classList.toggle('past',k<ai)});asteps.forEach((l,k)=>l.classList.toggle('on',k===ai))}
+  const ai=Math.min(aimgs.length-1,Math.floor(prog(app)*aimgs.length));if(ai!==lastA){lastA=ai;aimgs.forEach((m,k)=>{m.classList.toggle('on',k===ai);m.classList.toggle('past',k<ai)});asteps.forEach((l,k)=>l.classList.toggle('on',k===ai));playScreen(ai)}
   dotsTick(t);
   requestAnimationFrame(frame);
 }
@@ -743,6 +751,14 @@ form.addEventListener('submit',async e=>{e.preventDefault();btn.disabled=true;co
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,a=+el.dataset.from,b=+el.dataset.to;if(rm||a===b)return;
 const t0=performance.now(),D=1400;const step=t=>{const u=Math.min(1,(t-t0)/D),k=1-Math.pow(1-u,3);el.textContent=Math.round(a+(b-a)*k);if(u<1)requestAnimationFrame(step)};el.textContent=a;requestAnimationFrame(step)}),{threshold:.6});
 els.forEach(el=>io.observe(el))})();
+</script>
+<script>
+/* looping frame sequences (time based): holds on the first frame, plays through, repeats */
+(()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('canvas.loopseq').forEach(cv=>{const cx=cv.getContext('2d'),N=+cv.dataset.n,fps=+cv.dataset.fps||12,hold=+cv.dataset.hold||1000,src=cv.dataset.src,fr=[];let vis=false,started=false,t0=0,last=-1;
+const load=i=>{const im=new Image();im.src=src.replace('###',String(i).padStart(3,'0'));im.onload=()=>{if(i===0&&last<0)draw(0)};fr[i]=im};
+const draw=i=>{let f=null;for(let d=0;d<N&&!f;d++)for(const j of[i-d,i+d]){const g=fr[j];if(g&&g.complete&&g.naturalWidth){f=g;break}}if(!f)return;const z=+cv.dataset.zoom||1,cy=+cv.dataset.cy||.5,sw=f.naturalWidth/z,sh=f.naturalHeight/z,sy=Math.min(f.naturalHeight-sh,Math.max(0,f.naturalHeight*cy-sh/2));cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(f,(f.naturalWidth-sw)/2,sy,sw,sh,0,0,cv.width,cv.height);last=i};
+load(0);new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!started){started=true;for(let i=1;i<N;i++)load(i)}},{rootMargin:'30% 0px'}).observe(cv);
+if(rm)return;const run=N*1000/fps;const tick=t=>{if(vis){if(!t0)t0=t;const u=(t-t0)%(run+hold);const i=u<hold?0:Math.min(N-1,Math.floor((u-hold)/1000*fps));if(i!==last)draw(i)}requestAnimationFrame(tick)};requestAnimationFrame(tick)})})();
 </script>
 </body>
 </html>
