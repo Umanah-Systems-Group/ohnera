@@ -141,18 +141,23 @@ def layers(id_, eyebrow, title, parts, gap=64):
 </section>
 '''
 
-def seq(id_, src, n, head_title, caps, vh=480, crop=None):
-    cs = ''.join(f'<div class="seq-cap {side}" data-from="{a}" data-to="{b}"><div class="num">{num}</div><h3>{E(h)}</h3><p>{E(p)}</p></div>'
-                 for side, a, b, num, h, p in caps)
+def seq(id_, src, n, head_title, caps, vh=480, crop=None, labels=None):
+    # a caption may end with a list of part ids from labels.json to point at during that step
+    cs = ''.join(f'<div class="seq-cap {c[0]}" data-from="{c[1]}" data-to="{c[2]}"'
+                 + (f' data-parts="{",".join(c[6])}"' if len(c) > 6 else '')
+                 + f'><div class="num">{c[3]}</div><h3>{E(c[4])}</h3><p>{E(c[5])}</p></div>'
+                 for c in caps)
     hd = f'<div class="seq-head"><h2 class="h-m">{head_title}</h2></div>' if head_title else ''
     if crop:
         x, y, w, hh = crop
         cv = f'<canvas width="{w}" height="{hh}"></canvas>'
-        return f'''<section id="{id_}" class="seq wide" data-src="{src}" data-n="{n}" data-crop="{x},{y},{w},{hh}" style="height:{vh}vh;--ar:{w}/{hh};--arn:{w / hh:.4f}">
+        lb = f' data-labels="{labels}"' if labels else ''
+        return f'''<section id="{id_}" class="seq wide"{lb} data-src="{src}" data-n="{n}" data-crop="{x},{y},{w},{hh}" style="height:{vh}vh;--ar:{w}/{hh};--arn:{w / hh:.4f}">
   <div class="seq-stage">{hd}{cv}{cs}<div class="seq-bar"><i></i></div></div>
 </section>
 '''
-    return f'''<section id="{id_}" class="seq" data-src="{src}" data-n="{n}" style="height:{vh}vh">
+    lb = f' data-labels="{labels}"' if labels else ''
+    return f'''<section id="{id_}" class="seq"{lb} data-src="{src}" data-n="{n}" style="height:{vh}vh">
   <div class="seq-stage">{hd}<canvas width="860" height="1080"></canvas>{cs}<div class="seq-bar"><i></i></div></div>
 </section>
 '''
@@ -288,13 +293,15 @@ def page_uwem():
         ('r', 0.45, 1.01, '02', 'And clicks back together', 'Magnets and a quarter-turn lock bring it back into one calm object.')], vh=380)
     h += hotspots('apart', 'Take it apart', 'Twist, lift, twist.', 'Uwem comes apart by hand, without tools. The mouthpiece twists and lifts off, and the core unlocks from the handle with a quarter turn.', 'assets/p/uwem-exploded.jpg', 'Ohnera Uwem taken apart above its charging base', 'tools/data/uwem-exploded.json', ar='1100/1438')
     h += seq('cutaway', 'assets/uwem/cutaway/f_###.jpg', 48, 'See inside.', [
-        ('l', 0.0, 0.26, '01', 'Lift the cover', 'The magnetic cover comes off, and the mouthpiece is ready for your breath.'),
-        ('r', 0.26, 0.68, '02', 'Look through the shell', 'Inside are the 64-sensor breath array, the board that reads it, and two batteries: a small one in the core and an extra one in the handle.'),
-        ('l', 0.68, 1.01, '03', 'Follow your breath', 'Breath flows in through the mouthpiece, across the sensors in the core and out again. The green lines show its path.')], vh=440)
+        ('c', 0.0, 0.26, '01', 'Lift the cover', 'The magnetic cover comes off, and the mouthpiece is ready for your breath.', ['mouth', 'cradle']),
+        ('c', 0.26, 0.68, '02', 'Look through the shell', 'Inside are the 64-sensor breath array, the board that reads it, and two batteries: a small one in the core and an extra one in the handle.', ['sensor', 'board', 'cell', 'hcell', 'hboard']),
+        ('c', 0.68, 1.01, '03', 'Follow your breath', 'Breath flows in through the mouthpiece, across the sensors in the core and out again. The green lines show its path.', ['mouth', 'sensor'])],
+        vh=440, crop=(180, 80, 500, 960), labels='assets/uwem/cutaway/labels.json')
     h += seq('core', 'assets/uwem/coreswap/f_###.jpg', 48, 'Buy once. Grow with it.', [
-        ('l', 0.0, 0.3, '01', 'Lift the cover off', 'The magnetic cover lifts straight off.'),
-        ('r', 0.3, 0.62, '02', 'Twist, then lift the mouthpiece', 'Magnets pull it into place and a quarter turn locks it, so it cannot fall off. Twist it back to lift it off and rinse it.'),
-        ('l', 0.62, 1.01, '03', 'Twist and lift the core', 'A quarter turn unlocks the core from the handle. Everything that reads your breath is inside it, ready to slide into Ohnera Odudu.')], vh=440)
+        ('c', 0.0, 0.23, '01', 'Lift the cover off', 'The magnetic cover lifts straight off.', ['cover', 'handle', 'cradle']),
+        ('c', 0.23, 0.55, '02', 'Twist the mouthpiece, then lift it off', 'Magnets pull it on and a short twist locks it, so it cannot fall off. Twist until the dots line up, then lift it off to rinse it.', ['mouth', 'lock']),
+        ('c', 0.55, 1.01, '03', 'Turn the core, then lift it out', 'A quarter turn unlocks it. Everything that reads your breath is inside the core, ready to slide into Ohnera Odudu.', ['core', 'handle'])],
+        vh=460, crop=(100, 40, 660, 1040), labels='assets/uwem/coreswap/labels.json')
     h += sec_open('lights', 'The button', 'One button. Three lights.', 'The button is the split kola from our logo. Its colours tell you how Uwem is doing, without a screen.') + cards([
         ('On', 'Orange and green, steady', 'Uwem is awake and ready for a breath.', 'assets/btn-on.jpg', 'Power button lit orange and green'),
         ('Charging', 'The green half pulses', 'Uwem is on its base and filling up.', 'assets/btn-charging.jpg', 'Power button with green half glowing'),
@@ -345,13 +352,15 @@ def page_odudu():
         ('c', 0.55, 1.01, '02', 'And comes back together', 'Magnets hold the pod to the shield, and one latch holds the core inside.')], vh=360, crop=(100, 270, 720, 470))
     h += hotspots('apart', 'Each part, named', 'What you just saw.', 'Point at a number to see what each part does.', 'assets/p/odudu-exploded.jpg', 'Ohnera Odudu taken apart, with the core and side pod pulled out', 'tools/data/odudu-exploded.json', drop=('button', 'power'), ar='1600/1067', nudge={'o2': (0, -0.04), 'flow': (0, 0.03)})
     h += seq('cutaway', 'assets/odudu/cutaway/f_###.jpg', 48, 'See inside.', [
-        ('c', 0.0, 0.3, '01', 'The pod on the side', 'The core sits in a sealed pod beside your cheek, so your view stays clear.'),
-        ('c', 0.3, 0.62, '02', 'Look inside the pod', 'The same core from Uwem lies sideways in the pod, with the airflow and oxygen sensors around it.'),
-        ('c', 0.62, 1.01, '03', 'Every breath, measured', 'Breath passes across the sensors and out through the honeycomb grille. The green lines show its path.')], vh=400, crop=(0, 90, 830, 670))
+        ('c', 0.0, 0.3, '01', 'The pod on the side', 'The core sits in a sealed pod beside your cheek, so your view stays clear.', ['seal', 'shield', 'pod']),
+        ('c', 0.3, 0.62, '02', 'Look inside the pod', 'The same core from Uwem lies sideways in the pod, with the airflow and oxygen sensors around it.', ['core', 'flow', 'o2']),
+        ('c', 0.62, 1.01, '03', 'Every breath, measured', 'Breath passes across the sensors and out through the honeycomb grille. The green lines show its path.', ['door', 'cap'])],
+        vh=400, crop=(0, 90, 830, 670), labels='assets/odudu/cutaway/labels.json')
     h += seq('core', 'assets/odudu/corein/f_###.jpg', 48, 'Slide, click, train.', [
-        ('c', 0.0, 0.45, '01', 'Slide the core in', 'The core from Uwem slides sideways into the pod.'),
-        ('c', 0.45, 0.78, '02', 'Close the side door', 'The door carries the green light and the flush power button.'),
-        ('c', 0.78, 1.01, '03', 'Slide the latch up', 'The latch locks the core in, sealed against sweat. Slide it down to take the core back to Uwem.')], vh=400, crop=(0, 210, 780, 680))
+        ('c', 0.0, 0.45, '01', 'Slide the core in', 'The core from Uwem slides sideways into the pod.', ['core', 'pod', 'shield']),
+        ('c', 0.45, 0.78, '02', 'Close the side door', 'The door carries the green light, the flush power button and the pins the core plugs into.', ['door']),
+        ('c', 0.78, 1.01, '03', 'Slide the latch up', 'The latch locks the core in, sealed against sweat. Slide it down to take the core back to Uwem.', ['latch'])],
+        vh=400, crop=(0, 210, 780, 680), labels='assets/odudu/corein/labels.json')
     h += split('colours', 'Colours', 'Black for training. White for the studio.', ['Odudu starts in black, with a white version planned. The pod, light and core are the same in both.'],
                'assets/p/odudu-white.jpg', 'Odudu in white', rev=True, ar='4/3')
     h += sec_open('session', 'A session', 'What a workout looks like.', 'Odudu is made for steady training, not for wearing all day.', light=True) + day([

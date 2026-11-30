@@ -332,3 +332,18 @@ footer{overflow:hidden;padding-bottom:0!important}
 .seq.wide .seq-cap.on{transform:none}
 .seq.wide .seq-bar{bottom:26px}
 @media(max-width:860px){.seq.wide .seq-stage{padding:132px 0 52px;row-gap:8px}.seq.wide .seq-stage canvas{width:calc(100vw - 24px)!important}.seq.wide .seq-cap{width:auto!important;margin:0 20px}}
+
+/* part labels: beside the device with leader lines on wide screens, numbered dots plus a list on phones */
+.seq-lines{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
+.seq-lines g{opacity:0;transition:opacity .35s}.seq-lines g.on{opacity:1}
+.seq-lines polyline{fill:none;stroke:rgba(61,220,151,.55);stroke-width:1}
+.seq-lines circle{fill:var(--green);stroke:rgba(61,220,151,.3);stroke-width:5;paint-order:stroke}
+.seq-lines.num circle{r:9;fill:#0e0f10;stroke:var(--green);stroke-width:1.5}
+.seq-lines text{font:600 10px Inter,sans-serif;fill:var(--green)}
+.seq-lab{position:absolute;left:0;top:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .35s;text-align:right}
+.seq-lab.r{text-align:left}.seq-lab.on{opacity:1}
+.seq-lab b{display:block;font:600 14px/22px var(--sans);color:#f2f0ec}
+.seq-lab span{display:block;font:400 12.5px/1.45 var(--sans);color:rgba(242,240,236,.62)}
+.seq-legend{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px}
+.seq-legend li{font:500 12.5px/1.3 var(--sans);color:#f2f0ec;display:flex;align-items:center;gap:6px}
+.seq-legend li::before{content:attr(value);width:18px;height:18px;border-radius:50%;border:1.5px solid var(--green);color:var(--green);font:600 10px/15px Inter,sans-serif;text-align:center;box-sizing:border-box}
