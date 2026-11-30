@@ -60,9 +60,11 @@ nav.light{color:var(--char)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 17px/1 var(--display);letter-spacing:.32em}
 .logo svg{height:40px;width:auto;aspect-ratio:375/112}
-.nav-links{display:flex;gap:34px;list-style:none;font-size:14px}
+.nav-links{display:flex;gap:26px;list-style:none;font-size:14px}
 .nav-links a{text-decoration:none;opacity:.72;transition:opacity .2s}
 .nav-links a:hover{opacity:1}
+a.prod{color:inherit;text-decoration:none;display:block}
+.prod .more{display:inline-block;margin-top:14px;font-size:13px;color:var(--orange,#FF7A2F)}
 .nav-cta{padding:11px 20px;font-size:14px}
 @media(max-width:860px){.nav-links{display:none}}
 
@@ -279,10 +281,12 @@ footer{border-top:1px solid var(--line);padding:60px 0 50px;color:var(--stone);f
   <div class="wrap nav-in">
     <a href="#hero" class="logo" aria-label="Ohnera home"><svg viewBox="10 44 375 112" role="img" aria-label="Ohnera"><use href="#wordmark"/></svg></a>
     <ul class="nav-links">
-      <li><a href="#spin">Ohnera Uwem</a></li>
-      <li><a href="#family">The family</a></li>
-      <li><a href="#kola">Our story</a></li>
-      <li><a href="#clinical">Clinical</a></li>
+      <li><a href="platform.html">Platform</a></li>
+      <li><a href="uwem.html">Uwem</a></li>
+      <li><a href="odudu.html">Odudu</a></li>
+      <li><a href="obi.html">Obi</a></li>
+      <li><a href="eka.html">Eka</a></li>
+      <li><a href="kola.html">Kola (clinical)</a></li>
     </ul>
     <a href="#join" class="btn btn-o nav-cta">Join the list</a>
   </div>
@@ -484,11 +488,11 @@ footer{border-top:1px solid var(--line);padding:60px 0 50px;color:var(--stone);f
       <p class="muted" style="max-width:24em">Breath and heart, not wrist. Each device reads the body where the signal begins.</p>
     </div>
     <div class="fam-track" id="famTrack">
-      <article class="prod"><img src="assets/handheld-hero.jpg" alt="Ohnera Uwem breath handheld" loading="lazy"><div class="pc"><span class="status first">First release</span><h3>Ohnera Uwem</h3><div class="kind">Breath handheld</div><p>The morning ritual. One breath into the handheld, a calm read on your fuel for the day.</p></div></article>
-      <article class="prod"><img src="assets/mask-life.jpg" alt="Person wearing the Ohnera Odudu mask concept during training" loading="lazy" style="object-position:60% 30%"><div class="pc"><span class="status">In development</span><h3>Ohnera Odudu</h3><div class="kind">Training mask</div><p>For training. The same core slides into Odudu, a light sport mask and follows every breath of your workout.</p></div></article>
-      <article class="prod"><img src="assets/pod-hero.jpg" alt="Ohnera Obi heart pod on its four-lobed charging base" loading="lazy"><div class="pc"><span class="status">In development</span><h3>Ohnera Obi</h3><div class="kind">Heart pod</div><p>A slim pod you wear overnight to follow heart and breathing patterns while you sleep.</p></div></article>
-      <article class="prod"><img src="assets/pod-mounts.jpg" alt="Heart pod on a clear patch, a chest band and a belt" loading="lazy"><div class="pc"><span class="status">In development</span><h3>Patch, band or Ohnera Eka</h3><div class="kind">Ways to wear Obi</div><p>Wear the pod on a clear skin patch, a soft chest band, or Ohnera Eka, a gentle pregnancy belt.</p></div></article>
-      <article class="prod" style="margin-right:max(24px,calc(50vw - 620px))"><img src="assets/family.jpg" alt="Ohnera devices on matching four-lobed bases" loading="lazy"><div class="pc"><span class="status">One base</span><h3>One shared base</h3><p>Every device charges on the same four-lobed kola base, with the same quiet green light.</p></div></article>
+      <a class="prod" href="uwem.html"><img src="assets/handheld-hero.jpg" alt="Ohnera Uwem breath handheld" loading="lazy"><div class="pc"><span class="status first">First release</span><h3>Ohnera Uwem</h3><div class="kind">Breath handheld</div><p>The morning ritual. One breath into the handheld, a calm read on your fuel for the day.</p><span class="more">Explore →</span></div></a>
+      <a class="prod" href="odudu.html"><img src="assets/mask-life.jpg" alt="Person wearing the Ohnera Odudu mask concept during training" loading="lazy" style="object-position:60% 30%"><div class="pc"><span class="status">In development</span><h3>Ohnera Odudu</h3><div class="kind">Training mask</div><p>For training. The same core slides into Odudu, a light sport mask and follows every breath of your workout.</p><span class="more">Explore →</span></div></a>
+      <a class="prod" href="obi.html"><img src="assets/pod-hero.jpg" alt="Ohnera Obi heart pod on its four-lobed charging base" loading="lazy"><div class="pc"><span class="status">In development</span><h3>Ohnera Obi</h3><div class="kind">Heart pod</div><p>A slim pod you wear overnight to follow heart and breathing patterns while you sleep.</p><span class="more">Explore →</span></div></a>
+      <a class="prod" href="eka.html"><img src="assets/pod-mounts.jpg" alt="Heart pod on a clear patch, a chest band and a belt" loading="lazy"><div class="pc"><span class="status">In development</span><h3>Patch, band or Ohnera Eka</h3><div class="kind">Ways to wear Obi</div><p>Wear the pod on a clear skin patch, a soft chest band, or Ohnera Eka, a gentle pregnancy belt.</p><span class="more">Explore →</span></div></a>
+      <a class="prod" href="platform.html" style="margin-right:max(24px,calc(50vw - 620px))"><img src="assets/family.jpg" alt="Ohnera devices on matching four-lobed bases" loading="lazy"><div class="pc"><span class="status">One base</span><h3>One shared base</h3><p>Every device charges on the same four-lobed kola base, with the same quiet green light.</p><span class="more">Explore →</span></div></a>
     </div>
   </div>
 </section>
@@ -537,7 +541,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 50px;color:var(--stone);f
       <h2 class="h-l reveal d1" style="margin:22px 0 26px">Ohnera Kola.</h2>
       <p class="lede reveal d2">A separate line, built for clinicians. Ohnera Kola is a digital stethoscope with a chestpiece in the kola shape, designed to capture very low sounds from the chest, including sounds below the range of human hearing.</p>
       <div class="badge-line reveal d3"><span>For healthcare professionals</span><span>In development</span><span>Not available for sale</span></div>
-      <a href="#join" class="btn btn-g reveal d3" style="margin-top:34px" data-tab="clin">Talk to us about clinical pilots</a>
+      <div class="reveal d3" style="margin-top:34px;display:flex;gap:12px;flex-wrap:wrap"><a href="kola.html" class="btn btn-o">How Kola works</a><a href="#join" class="btn btn-g" data-tab="clin">Talk to us about clinical pilots</a></div>
     </div>
     <div class="clin-img reveal d1"><img src="assets/steth.jpg" alt="Ohnera Kola stethoscope chestpiece concept with its display lit" loading="lazy"></div>
   </div>
@@ -586,7 +590,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 50px;color:var(--stone);f
   <div class="wrap">
     <div class="foot">
       <a href="#hero" class="logo" style="color:#F2F0EC" aria-label="Ohnera"><svg viewBox="10 44 375 112" aria-hidden="true"><use href="#wordmark"/></svg></a>
-      <nav><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><span>A Umanah Systems Group company</span></nav>
+      <nav><a href="platform.html">Platform</a><a href="uwem.html">Uwem</a><a href="odudu.html">Odudu</a><a href="obi.html">Obi</a><a href="eka.html">Eka</a><a href="kola.html">Kola</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><span>A Umanah Systems Group company</span></nav>
     </div>
     <p class="disclaimer">Ohnera wellness products are designed for general wellness and lifestyle use. They are not medical devices and are not intended to diagnose, treat, cure or prevent any disease. Ohnera Clinical products are in development and are not available for sale. Product images are design concepts and may change. Charts and app screens show illustrative sample data. © 2026 Ohnera.</p>
   </div>
