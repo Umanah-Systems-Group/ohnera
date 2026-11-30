@@ -350,8 +350,10 @@ def page_odudu():
     h += wave('train', 'While you train', 'Breath by breath, live.', 'Odudu measures how much air moves with each breath, and the core reads what is in it. Together they show your effort and your fuel as you go.',
               [('#5BC8F5', 'Air in and out'), ('#FF7A2F', 'Effort')])
     h += seq('explode', 'assets/odudu/explode/f_###.jpg', 48, 'Every part, in its place.', [
-        ('c', 0.04, 0.5, '01', 'It opens up', 'The seal and strap, the knit shield, the side pod, the shared core, the side door and the grille cap.'),
-        ('c', 0.55, 1.01, '02', 'And comes back together', 'Magnets hold the pod to the shield, and one latch holds the core inside.')], vh=360, crop=(100, 270, 720, 470))
+        ('c', 0.0, 0.2, '01', 'One mask, one pod', 'A soft seal and a knit shield over your nose and mouth, with the pod on the side.', ['seal', 'shield', 'pod']),
+        ('c', 0.2, 0.62, '02', 'It opens up', 'The side door, the shared core, the airflow and oxygen sensors, and the grille cap come apart.', ['door', 'core', 'flow', 'o2', 'cap']),
+        ('c', 0.62, 1.01, '03', 'And comes back together', 'Magnets hold the pod to the shield, and one latch holds the core inside.', ['pod', 'latch', 'shield'])],
+        vh=440, crop=(80, 250, 740, 600), labels='assets/odudu/explode/labels.json')
     h += hotspots('apart', 'Each part, named', 'What you just saw.', 'Point at a number to see what each part does.', 'assets/p/odudu-exploded.jpg', 'Ohnera Odudu taken apart, with the core and side pod pulled out', 'tools/data/odudu-exploded.json', drop=('button', 'power'), ar='1600/1067', nudge={'o2': (0, -0.04), 'flow': (0, 0.03)})
     h += seq('cutaway', 'assets/odudu/cutaway/f_###.jpg', 48, 'See inside.', [
         ('c', 0.0, 0.3, '01', 'The pod on the side', 'The core sits in a sealed pod beside your cheek, so your view stays clear.', ['seal', 'shield', 'pod']),
