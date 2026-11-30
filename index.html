@@ -102,7 +102,8 @@ a.prod{color:inherit;text-decoration:none;display:block}
 .spin-num{font:500 12px var(--sans);letter-spacing:.2em;color:var(--green)}
 .spin-bar{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);width:180px;height:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
 .spin-bar i{display:block;height:100%;width:0;background:var(--green)}
-@media(max-width:860px){.spin-cap{width:auto;left:24px!important;right:24px!important;top:auto!important;bottom:84px;text-align:center!important;background:rgba(5,5,5,.78);padding:18px;border-radius:18px}}
+/* Phones: device on top, words in their own space below it, never on top of the device */
+@media(max-width:860px){.spin-stage{grid-template-rows:minmax(0,1fr) auto;grid-template-columns:100%;place-items:center;padding:76px 0 70px;row-gap:8px}.spin-stage canvas{grid-area:1/1;height:100%;width:auto;max-width:100%;min-height:0}.spin-cap{grid-area:2/1;position:relative;width:auto;max-width:440px;left:auto!important;right:auto!important;top:auto!important;align-self:start;margin:0 24px;text-align:center!important;transform:translateY(14px)}.spin-cap.on{transform:none}.spin-cap h3{font-size:24px;margin:10px 0 8px}.spin-cap p{font-size:15px;line-height:1.5}.spin-bar{bottom:34px}}
 
 /* DETAILS */
 #details{padding:140px 0 120px}

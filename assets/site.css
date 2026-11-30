@@ -113,7 +113,8 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:500;letter-spacing:-.035em;li
 .num{font:500 12px var(--sans);letter-spacing:.2em;color:var(--green)}
 .seq-bar{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);width:180px;height:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
 .seq-bar i{display:block;height:100%;width:0;background:var(--green)}
-@media(max-width:860px){.seq-head{top:84px}.seq-head .h-m{font-size:26px}.seq-cap{width:auto;left:20px!important;right:20px!important;top:auto!important;bottom:70px;text-align:center!important;background:rgba(5,5,5,.8);padding:16px;border-radius:18px}}
+/* Phones: heading, then device, then words in their own space, never on top of the device */
+@media(max-width:860px){.seq-stage{grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:100%;place-items:center;padding:132px 0 62px;row-gap:6px}.seq-head{grid-area:1/1;position:relative;top:auto}.seq-head .h-m{font-size:26px}.seq-stage canvas{grid-area:2/1;margin-top:0;height:100%;width:auto;max-width:100%;min-height:0}.seq-cap{grid-area:3/1;position:relative;width:auto;max-width:440px;left:auto!important;right:auto!important;top:auto!important;align-self:start;margin:0 24px;text-align:center!important;transform:translateY(14px)}.seq-cap.on{transform:none}.seq-cap h3{font-size:22px;margin:8px 0 6px}.seq-cap p{font-size:15px;line-height:1.5}.seq-bar{bottom:30px}}
 
 /* LAYERS (animated exploded view, pinned) */
 .layers{position:relative}
