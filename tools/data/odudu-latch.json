@@ -1,0 +1,29 @@
+{
+ "image": "odudu-latch.jpg",
+ "points": [
+  {
+   "id": "power",
+   "x": 0.2911,
+   "y": 0.495,
+   "label": "Flush power button: press to turn on, press again to turn off"
+  },
+  {
+   "id": "button",
+   "x": 0.4451,
+   "y": 0.437,
+   "label": "Flush slide-down latch: slide it down and the core comes out sideways"
+  },
+  {
+   "id": "light",
+   "x": 0.1727,
+   "y": 0.58,
+   "label": "Breath light: glows green while you breathe"
+  },
+  {
+   "id": "cap",
+   "x": 0.6551,
+   "y": 0.467,
+   "label": "Magnetic honeycomb cap"
+  }
+ ]
+}

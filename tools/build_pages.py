@@ -285,7 +285,7 @@ def page_uwem():
         ('shell', 'Handle', 'The four-sided body you hold. It carries the flush logo button.'),
         ('battery', 'Extra battery', 'A second battery in the handle for longer between charges.'),
         ('contacts', 'Charging contacts', 'Four gold contacts and a magnet ring that meet the base.')])
-    h += hotspots('apart', 'Take it apart', 'Pull, twist, lift.', 'Uwem comes apart by hand, without tools. The mouthpiece pulls off on magnets, and the core unlocks from the handle with a quarter turn.', 'assets/p/uwem-exploded.jpg', 'Ohnera Uwem taken apart above its charging base', '/mnt/project-files/ohnera-design/web-clean/uwem-exploded.json', ar='1100/1438')
+    h += hotspots('apart', 'Take it apart', 'Pull, twist, lift.', 'Uwem comes apart by hand, without tools. The mouthpiece pulls off on magnets, and the core unlocks from the handle with a quarter turn.', 'assets/p/uwem-exploded.jpg', 'Ohnera Uwem taken apart above its charging base', 'tools/data/uwem-exploded.json', ar='1100/1438')
     h += seq('core', 'assets/core/f_###.jpg', 60, 'Buy once. Grow with it.', [
         ('l', 0.0, 0.3, '01', 'Lift the mouthpiece off', 'Magnets hold it on, so it pulls straight off. Rinse it and click it back.'),
         ('r', 0.3, 0.58, '02', 'Twist the core a quarter turn', 'The sensing core unlocks from the handle with a short twist.'),
@@ -345,8 +345,8 @@ def page_odudu():
         ('mic', 'Oxygen sensor', 'A small sensor that works at room temperature, so there is nothing to warm up.'),
         ('honey', 'Magnetic grille cap', 'Your breath leaves through the honeycomb. It pulls off to rinse.'),
         ('ring', 'Side door with light', 'Holds the green light, the flush power button and the slide-down latch.')])
-    h += hotspots('apart', 'Take it apart', 'Every part, laid out.', 'The seal, the shield, the side pod and the shared core. Each one comes apart for cleaning.', 'assets/p/odudu-exploded.jpg', 'Ohnera Odudu taken apart, with the core and side pod pulled out', '/mnt/project-files/ohnera-design/web-clean/odudu-exploded.json', drop=('button', 'power'), ar='1600/1067', nudge={'o2': (0, -0.04), 'flow': (0, 0.03)})
-    h += hotspots('door', 'The side door', 'One light. One button. One latch.', 'Everything you touch on Odudu sits on the side door, flush with the surface so nothing catches during a workout.', 'assets/p/odudu-latch.jpg', 'Close-up of the Odudu side door with its light ring, power button and latch', '/mnt/project-files/ohnera-design/web-clean/odudu-latch.json', ar='1000/1091', light=True)
+    h += hotspots('apart', 'Take it apart', 'Every part, laid out.', 'The seal, the shield, the side pod and the shared core. Each one comes apart for cleaning.', 'assets/p/odudu-exploded.jpg', 'Ohnera Odudu taken apart, with the core and side pod pulled out', 'tools/data/odudu-exploded.json', drop=('button', 'power'), ar='1600/1067', nudge={'o2': (0, -0.04), 'flow': (0, 0.03)})
+    h += hotspots('door', 'The side door', 'One light. One button. One latch.', 'Everything you touch on Odudu sits on the side door, flush with the surface so nothing catches during a workout.', 'assets/p/odudu-latch.jpg', 'Close-up of the Odudu side door with its light ring, power button and latch', 'tools/data/odudu-latch.json', ar='1000/1091', light=True)
     h += split('core', 'The core', 'Slide, click, train.', ['Slide the latch down and the core comes out sideways. Slide it back in and it clicks home, sealed against sweat.', 'When you are done, the core goes back into Uwem for your morning breath.'],
                'assets/p/odudu-coreout.jpg', 'Odudu with the core sliding out of its side pod', ['One core for both devices', 'Sealed against sweat and rain', 'Flush power button and slide-down latch'], ar='4/3')
     h += sec_open('fit', 'Fit', 'Light enough to forget.', 'A low profile that sits close to your face, with the pod on the side so your view stays clear.') + \
