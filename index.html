@@ -294,6 +294,13 @@ footer{border-top:1px solid var(--line);padding:60px 0 50px;color:var(--stone);f
 @media(min-width:861px){.hero-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}.hero-copy h1{font-size:min(76px,calc((min(1240px,100vw - 48px) - 40px)/20))}.hero-glow{display:none}}
 @media(max-width:860px){.hero-dev{width:min(560px,100%)}}
 .hero-dev.hero-solo{aspect-ratio:4/5;max-width:520px;justify-self:center}@media(max-width:860px){.hero-dev.hero-solo{width:min(360px,80vw)}}
+.swap{margin:clamp(28px,4vw,48px) auto 0;max-width:1100px}
+.swap canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:22px;background:#000;border:1px solid var(--line)}
+.swap-caps{display:flex;justify-content:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.swap-caps p{margin:0;padding:12px 18px;border-radius:14px;border:1px solid var(--line);font-size:15px;line-height:1.45;color:rgba(242,240,236,.5);transition:color .4s,border-color .4s;max-width:24em;text-align:center}
+.swap-caps p b{display:block;font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.swap-caps p.b b{color:var(--orange)}.swap-caps p.h b{color:var(--green)}
+.swap-caps p.on{color:#f2f0ec;border-color:rgba(242,240,236,.35)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero-copy h1 .w span,.hero-copy .lede,.hero-actions,.hero-dev{transform:none;opacity:1}}
 
 .mega{font:600 18.6vw/.78 var(--display);letter-spacing:.07em;text-indent:.07em;text-align:center;white-space:nowrap;margin:64px 0 0;padding-bottom:.05em;color:#f2f0ec;filter:drop-shadow(0 0 40px rgba(255,255,255,.08));user-select:none}
@@ -455,6 +462,10 @@ footer{overflow:hidden;padding-bottom:0!important}
         <p>A sensitive microphone follows your heartbeat and the slow rise and fall of your breathing.</p>
         <div class="cc-rides"><span>Rides in</span><a href="obi.html">Obi patch or band</a><a href="eka.html">Eka belt</a><a href="kola.html">Kola, for clinicians</a></div></div>
       </article>
+    </div>
+    <div class="swap reveal">
+      <canvas class="loopseq" id="swapSeq" width="1280" height="720" data-src="assets/home/cores/f_###.jpg" data-n="48" data-fps="9" data-hold="1400" data-zoom="1" data-cy="0.5" role="img" aria-label="The breath core lifts out of Uwem and slides into the Odudu mask, then the heart core moves from the Obi patch into the Eka belt"></canvas>
+      <div class="swap-caps"><p class="b on" data-from="0" data-to="25"><b>Breath core</b>Lifts out of Uwem and slides into Odudu.</p><p class="h" data-from="25" data-to="48"><b>Heart core</b>Moves from the Obi patch into the Eka belt.</p></div>
     </div>
   </div>
 </section>
@@ -855,9 +866,13 @@ els.forEach(el=>io.observe(el))})();
 /* looping frame sequences (time based): holds on the first frame, plays through, repeats */
 (()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('canvas.loopseq').forEach(cv=>{const cx=cv.getContext('2d'),N=+cv.dataset.n,fps=+cv.dataset.fps||12,hold=+cv.dataset.hold||1000,src=cv.dataset.src,fr=[];let vis=false,started=false,t0=0,last=-1;
 const load=i=>{const im=new Image();im.src=src.replace('###',String(i).padStart(3,'0'));im.onload=()=>{if(i===0&&last<0)draw(0)};fr[i]=im};
-const draw=i=>{let f=null;for(let d=0;d<N&&!f;d++)for(const j of[i-d,i+d]){const g=fr[j];if(g&&g.complete&&g.naturalWidth){f=g;break}}if(!f)return;const z=+cv.dataset.zoom||1,cy=+cv.dataset.cy||.5,sh=f.naturalHeight/z,sw=Math.min(f.naturalWidth,sh*cv.width/cv.height),sy=Math.min(f.naturalHeight-sh,Math.max(0,f.naturalHeight*cy-sh/2));cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(f,(f.naturalWidth-sw)/2,sy,sw,sh,0,0,cv.width,cv.height);last=i};
+const draw=i=>{let f=null;for(let d=0;d<N&&!f;d++)for(const j of[i-d,i+d]){const g=fr[j];if(g&&g.complete&&g.naturalWidth){f=g;break}}if(!f)return;const z=+cv.dataset.zoom||1,cy=+cv.dataset.cy||.5,sh=f.naturalHeight/z,sw=Math.min(f.naturalWidth,sh*cv.width/cv.height),sy=Math.min(f.naturalHeight-sh,Math.max(0,f.naturalHeight*cy-sh/2));cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(f,(f.naturalWidth-sw)/2,sy,sw,sh,0,0,cv.width,cv.height);last=i;cv.dispatchEvent(new CustomEvent('frame',{detail:i}))};
 load(0);new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!started){started=true;for(let i=1;i<N;i++)load(i)}},{rootMargin:'30% 0px'}).observe(cv);
 if(rm)return;const run=N*1000/fps;const tick=t=>{if(vis){if(!t0)t0=t;const u=(t-t0)%(run+hold);const i=u<hold?0:Math.min(N-1,Math.floor((u-hold)/1000*fps));if(i!==last)draw(i)}requestAnimationFrame(tick)};requestAnimationFrame(tick)})})();
+</script>
+<script>
+(()=>{const cv=document.getElementById('swapSeq');if(!cv)return;const ps=[...document.querySelectorAll('.swap-caps p')];
+cv.addEventListener('frame',e=>{const f=e.detail;ps.forEach(p=>p.classList.toggle('on',f>=+p.dataset.from&&f<+p.dataset.to))})})();
 </script>
 </body>
 </html>
