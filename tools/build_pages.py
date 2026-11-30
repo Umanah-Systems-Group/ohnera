@@ -414,7 +414,7 @@ def page_obi():
     h += fits('Heart core', 'Obi carries the heart core. It hears your heartbeat and your breathing at the chest, pairs with Odudu in training and with Uwem in the morning.', [('Uwem', 'uwem.html'), ('Odudu', 'odudu.html'), ('Eka', 'eka.html')])
     h += stats([('<em>~30</em> mm', 'across, about the size of a coin'), ('<em>~7</em> mm', 'thin'), ('<em>2-3</em> days', 'battery, target'), ('<em>0</em>', 'screens. It just listens')])
     h += flow([('patch', 'Click it in', 'Obi clicks into a clear skin patch, a soft chest band or Ohnera Eka.'),
-               ('moon', 'Wear it to sleep', 'Light enough to forget. No screen, no glow while you sleep.'),
+               ('moon', 'Wear it to sleep', 'Light enough to forget. The display and light stay dark while you sleep.'),
                ('heart', 'It listens', 'A very sensitive microphone hears your heartbeat and the slow rise and fall of your breathing.'),
                ('sun', 'A calm morning read', 'The app shows how rested you are, in one simple line.')],
               title='Wear it tonight. Read it tomorrow.', lede='Obi is not a watch and not a ring. It sits on your chest, close to the heart.')
@@ -442,11 +442,11 @@ def page_obi():
     h += app('app', 'Your night, in one line.', 'Obi shows your heart and breathing overnight as a simple rest score, next to your morning breath.', [
         ('08-heart-night', 'Night', 'Your heart and breathing overnight, shown simply as how rested you are.'),
         ('06-all-devices', 'All devices', 'Obi sits next to Uwem and Odudu on one Today screen.')])
-    h += specs([('Size', 'About 30 mm across and 7 mm thin (target)'), ('Screen', 'None. A light ring under a dark glass top'), ('Sensing', 'Low-frequency microphone and motion sensor'),
+    h += specs([('Size', 'About 30 mm across and 7 mm thin (target)'), ('Display', 'A small display under the dark glass top, with a light ring around it'), ('Sensing', 'Low-frequency microphone and motion sensor'),
                 ('Battery', 'Two to three nights per charge (target)'), ('Chip', 'Low-power Bluetooth'), ('Ways to wear', 'Clear patch, chest band, Ohnera Eka belt'), ('Charging', 'On the shared four-lobed base')])
     h += faq([('Is Obi a medical device?', 'No. Obi is a wellness device that shows patterns in your heart and breathing to help you understand your rest. It does not diagnose anything.'),
-              ('Does it have a screen?', 'No. Obi only senses and sends. Everything shows in the app, so nothing lights up while you sleep.'),
-              ('How is it different from Ohnera Kola?', 'Kola is a clinical stethoscope for doctors, with a screen. Obi is a small wellness pod you wear at home.'),
+              ('Does it have a screen?', 'Yes. A small display under the glass top shows your heart wave and status at a glance. It stays dark while you sleep, and the full picture is in the app.'),
+              ('How is it different from Ohnera Kola?', 'Kola is a clinical stethoscope for doctors. Obi is a small wellness pod you wear at home.'),
               ('Is the patch reusable?', 'The pod is. The clear patch is designed to be replaced, and the band and belt are washable.')])
     h += next_products('obi.html')
     h += cta('Sleep with Obi.', 'Join the early list and we will tell you when Ohnera Obi is ready.', [JOIN, ('Explore the platform', 'platform.html', 'btn-g')])
