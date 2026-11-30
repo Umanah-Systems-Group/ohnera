@@ -334,7 +334,7 @@ def page_odudu():
               'Odudu means strength in Ibibio. Slide the core from Uwem into this light sport mask, and it follows every breath in and out while you run, ride or lift.',
               'assets/p/odudu-hero.jpg', 'Ohnera Odudu training mask in black with a green light on the side pod',
               ('In development', ''), [JOIN, ('See how it works', '#how', 'btn-g')])
-    h += subnav('Ohnera Odudu', [('how', 'How it works'), ('signal', 'While you train'), ('inside', 'Inside'), ('apart', 'Apart'), ('core', 'The core'), ('fit', 'Fit'), ('session', 'A session'), ('app', 'App'), ('specs', 'Details'), ('faq', 'FAQ')])
+    h += subnav('Ohnera Odudu', [('how', 'How it works'), ('signal', 'While you train'), ('inside', 'Inside'), ('apart', 'Apart'), ('cutaway', 'See inside'), ('core', 'The core'), ('fit', 'Fit'), ('session', 'A session'), ('app', 'App'), ('specs', 'Details'), ('faq', 'FAQ')])
     h += stats([('<em>1</em> core', 'shared with Uwem'), ('<em>2</em> sensors', 'for airflow and oxygen in the mask'), ('<em>Live</em>', 'every breath in and out, followed'), ('<em>0</em>', 'tubes or carts')])
     h += flow([('core', 'Slide the core in', 'Twist the core out of Uwem and slide it sideways into the mask pod. It clicks in.'),
                ('mask', 'Put it on', 'A soft seal sits over your nose and mouth. One strap goes around your head.'),
@@ -343,6 +343,9 @@ def page_odudu():
               title='From nightstand to training in a twist.', lede='Odudu has no sensing core of its own. It borrows the one from Uwem, so you buy the sensors once.')
     h += wave('train', 'While you train', 'Breath by breath, live.', 'Odudu measures how much air moves with each breath, and the core reads what is in it. Together they show your effort and your fuel as you go.',
               [('#5BC8F5', 'Air in and out'), ('#FF7A2F', 'Effort')])
+    h += seq('explode', 'assets/odudu/explode/f_###.jpg', 48, 'Every part, in its place.', [
+        ('l', 0.04, 0.45, '01', 'It opens up', 'Seal, shield, pod, core, side door and grille cap separate.'),
+        ('r', 0.5, 1.01, '02', 'And comes back together', 'Magnets and one latch hold it all as one light mask.')], vh=380)
     h += layers('inside', 'Inside Odudu', 'Built around the core.', [
         ('strap', 'Head strap', 'One soft strap that adjusts with a single pull.'),
         ('seal', 'Soft silicone seal', 'Sits gently over your nose and mouth so every breath goes through the pod.'),
@@ -355,8 +358,14 @@ def page_odudu():
         ('ring', 'Side door with light', 'Holds the green light, the flush power button and the slide-down latch.')])
     h += hotspots('apart', 'Take it apart', 'Every part, laid out.', 'The seal, the shield, the side pod and the shared core. Each one comes apart for cleaning.', 'assets/p/odudu-exploded.jpg', 'Ohnera Odudu taken apart, with the core and side pod pulled out', 'tools/data/odudu-exploded.json', drop=('button', 'power'), ar='1600/1067', nudge={'o2': (0, -0.04), 'flow': (0, 0.03)})
     h += hotspots('door', 'The side door', 'One light. One button. One latch.', 'Everything you touch on Odudu sits on the side door, flush with the surface so nothing catches during a workout.', 'assets/p/odudu-latch.jpg', 'Close-up of the Odudu side door with its light ring, power button and latch', 'tools/data/odudu-latch.json', ar='1000/1091', light=True)
-    h += split('core', 'The core', 'Slide, click, train.', ['Slide the latch down and the core comes out sideways. Slide it back in and it clicks home, sealed against sweat.', 'When you are done, the core goes back into Uwem for your morning breath.'],
-               'assets/p/odudu-coreout.jpg', 'Odudu with the core sliding out of its side pod', ['One core for both devices', 'Sealed against sweat and rain', 'Flush power button and slide-down latch'], ar='4/3')
+    h += seq('cutaway', 'assets/odudu/cutaway/f_###.jpg', 48, 'See inside.', [
+        ('r', 0.0, 0.3, '01', 'The pod on the side', 'The core sits in a sealed pod beside your cheek, so your view stays clear.'),
+        ('r', 0.3, 0.6, '02', 'Look inside the pod', 'The same core from Uwem lies sideways in the pod, with the flow and oxygen sensors around it.'),
+        ('l', 0.6, 1.01, '03', 'Every breath, measured', 'Breath passes across the sensors and out through the honeycomb grille. The green lines show its path.')], vh=420)
+    h += seq('core', 'assets/odudu/corein/f_###.jpg', 48, 'Slide, click, train.', [
+        ('l', 0.0, 0.5, '01', 'Slide the core in', 'The core from Uwem slides sideways into the pod.'),
+        ('r', 0.5, 0.8, '02', 'Close the side door', 'The door with the light and power button swings shut over it.'),
+        ('l', 0.8, 1.01, '03', 'Slide the latch up', 'The latch locks the core in, sealed against sweat. Slide it down to take the core back to Uwem.')], vh=420)
     h += sec_open('fit', 'Fit', 'Light enough to forget.', 'A low profile that sits close to your face, with the pod on the side so your view stays clear.') + \
         '<div class="gallery" style="--c:3">' + ''.join(f'<figure class="reveal d{i}"><img src="{s}" alt="{E(a)}" loading="lazy"><figcaption>{E(c)}</figcaption></figure>' for i, (s, a, c) in enumerate([
             ('assets/p/odudu-front.jpg', 'Odudu from the front on a head form', 'Front'), ('assets/p/odudu-3q.jpg', 'Odudu from three quarters', 'Three quarters'), ('assets/p/odudu-side.jpg', 'Odudu from the side showing the pod', 'Side')])) + '</div>\n' + SEC_CLOSE
