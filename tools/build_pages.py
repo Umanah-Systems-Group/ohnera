@@ -289,8 +289,10 @@ def page_uwem():
         ('l', 0.43, 0.62, '03', 'A cover that clicks on.', 'The magnetic cover protects the mouthpiece in your bag. Lift it off and the mouthpiece is ready.'),
         ('r', 0.66, 1.01, '04', 'Charges on its kola base.', 'Four gold contacts underneath meet spring pins in the base, and magnets centre it as you set it down.')], vh=520)
     h += seq('explode', 'assets/uwem/explode/f_###.jpg', 48, 'Three parts. No tools.', [
-        ('l', 0.04, 0.4, '01', 'It opens up', 'Cover, mouthpiece, core and handle separate along one line.'),
-        ('r', 0.45, 1.01, '02', 'And clicks back together', 'Magnets and a quarter-turn lock bring it back into one calm object.')], vh=380)
+        ('c', 0.0, 0.2, '01', 'Twist to unlock', 'A short twist of the mouthpiece lines up the dots and frees it.', ['cover', 'mouth']),
+        ('c', 0.2, 0.62, '02', 'It opens up', 'Cover, mouthpiece, core and handle separate along one line.', ['cover', 'mouth', 'core', 'handle', 'cradle']),
+        ('c', 0.62, 1.01, '03', 'And clicks back together', 'Magnets and a quarter-turn lock bring it back into one calm object.', ['mouth', 'core', 'handle'])],
+        vh=460, crop=(230, 140, 400, 900), labels='assets/uwem/explode/labels.json')
     h += hotspots('apart', 'Take it apart', 'Twist, lift, twist.', 'Uwem comes apart by hand, without tools. The mouthpiece twists and lifts off, and the core unlocks from the handle with a quarter turn.', 'assets/p/uwem-exploded.jpg', 'Ohnera Uwem taken apart above its charging base', 'tools/data/uwem-exploded.json', ar='1100/1438')
     h += seq('cutaway', 'assets/uwem/cutaway/f_###.jpg', 48, 'See inside.', [
         ('c', 0.0, 0.26, '01', 'Lift the cover', 'The magnetic cover comes off, and the mouthpiece is ready for your breath.', ['mouth', 'cradle']),
