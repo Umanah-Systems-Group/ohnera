@@ -260,7 +260,7 @@ def page_uwem():
               'Uwem means life in Ibibio. One slow breath each morning, and Uwem tells you in plain words how your body is using fuel today. It lives on your nightstand, not on your wrist.',
               'assets/handheld-hero.jpg', 'Ohnera Uwem breath handheld standing on its charging base with a green light',
               ('First release', 'first'), [JOIN, ('See how it works', '#how', 'btn-g')])
-    h += subnav('Ohnera Uwem', [('how', 'How it works'), ('close', 'Up close'), ('inside', 'Inside'), ('apart', 'Apart'), ('core', 'The core'), ('lights', 'Lights'), ('base', 'Base'), ('day', 'Your day'), ('app', 'App'), ('specs', 'Details'), ('faq', 'FAQ')])
+    h += subnav('Ohnera Uwem', [('how', 'How it works'), ('close', 'Up close'), ('inside', 'Inside'), ('apart', 'Apart'), ('cutaway', 'See inside'), ('core', 'The core'), ('lights', 'Lights'), ('base', 'Base'), ('day', 'Your day'), ('app', 'App'), ('specs', 'Details'), ('faq', 'FAQ')])
     h += stats([('<em>1</em> breath', 'is all a reading takes'), ('<em>64</em>', 'tiny sensors read every breath'), ('<em>3</em> parts', 'mouthpiece, core and handle'), ('<em>0</em>', 'buzzing notifications during the day')])
     h += flow([('breath', 'Breathe in slowly', 'Sit down, relax, and take one calm breath in through your nose.'),
                ('core', 'Breathe out into Uwem', 'The light guides your pace. Uwem waits for the air from deep in your lungs.'),
@@ -275,6 +275,9 @@ def page_uwem():
         ('r', 0.22, 0.41, '02', 'One flush button, shaped like our logo.', 'Its two halves light up in orange and green, so you can see at a glance that Uwem is on.'),
         ('l', 0.43, 0.62, '03', 'A cover that clicks on.', 'The magnetic cover protects the mouthpiece in your bag. Lift it off and the mouthpiece is ready.'),
         ('r', 0.66, 1.01, '04', 'Charges on its kola base.', 'Four gold contacts underneath meet spring pins in the base, and magnets centre it as you set it down.')], vh=520)
+    h += seq('explode', 'assets/uwem/explode/f_###.jpg', 48, 'Three parts. No tools.', [
+        ('l', 0.04, 0.4, '01', 'It opens up', 'Cover, mouthpiece, core and handle separate along one line.'),
+        ('r', 0.45, 1.01, '02', 'And clicks back together', 'Magnets and a quarter-turn lock bring it back into one calm object.')], vh=380)
     h += layers('inside', 'Inside Uwem', 'Nine parts. One calm object.', [
         ('cap', 'Magnetic cover', 'Clicks over the mouthpiece to keep it clean in a bag or a drawer.'),
         ('shell', 'Mouthpiece', 'Held on by magnets. It pulls straight off to rinse and clicks back.'),
@@ -286,10 +289,14 @@ def page_uwem():
         ('battery', 'Extra battery', 'A second battery in the handle for longer between charges.'),
         ('contacts', 'Charging contacts', 'Four gold contacts and a magnet ring that meet the base.')])
     h += hotspots('apart', 'Take it apart', 'Pull, twist, lift.', 'Uwem comes apart by hand, without tools. The mouthpiece pulls off on magnets, and the core unlocks from the handle with a quarter turn.', 'assets/p/uwem-exploded.jpg', 'Ohnera Uwem taken apart above its charging base', 'tools/data/uwem-exploded.json', ar='1100/1438')
-    h += seq('core', 'assets/core/f_###.jpg', 60, 'Buy once. Grow with it.', [
-        ('l', 0.0, 0.3, '01', 'Lift the mouthpiece off', 'Magnets hold it on, so it pulls straight off. Rinse it and click it back.'),
-        ('r', 0.3, 0.58, '02', 'Twist the core a quarter turn', 'The sensing core unlocks from the handle with a short twist.'),
-        ('l', 0.58, 1.01, '03', 'Lift it out', 'Everything that reads your breath is in the core. Slide it into Ohnera Odudu to train with it.')], vh=420)
+    h += seq('cutaway', 'assets/uwem/cutaway/f_###.jpg', 48, 'See inside.', [
+        ('l', 0.0, 0.26, '01', 'Lift the cover', 'The magnetic cover comes off, and the mouthpiece is ready for your breath.'),
+        ('r', 0.26, 0.68, '02', 'Look through the shell', 'Inside are the 64-sensor breath array, the board that reads it, and two batteries: a small one in the core and an extra one in the handle.'),
+        ('l', 0.68, 1.01, '03', 'Follow your breath', 'Breath flows in through the mouthpiece, across the sensors in the core and out again. The green lines show its path.')], vh=440)
+    h += seq('core', 'assets/uwem/coreswap/f_###.jpg', 48, 'Buy once. Grow with it.', [
+        ('l', 0.0, 0.3, '01', 'Lift the cover off', 'The magnetic cover lifts straight off.'),
+        ('r', 0.3, 0.62, '02', 'Pull the mouthpiece away', 'Magnets hold it on, so it pulls straight off. Rinse it and click it back.'),
+        ('l', 0.62, 1.01, '03', 'Twist and lift the core', 'A quarter turn unlocks the core from the handle. Everything that reads your breath is inside it, ready to slide into Ohnera Odudu.')], vh=440)
     h += sec_open('lights', 'The button', 'One button. Three lights.', 'The button is the split kola from our logo. Its colours tell you how Uwem is doing, without a screen.') + cards([
         ('On', 'Orange and green, steady', 'Uwem is awake and ready for a breath.', 'assets/btn-on.jpg', 'Power button lit orange and green'),
         ('Charging', 'The green half pulses', 'Uwem is on its base and filling up.', 'assets/btn-charging.jpg', 'Power button with green half glowing'),
