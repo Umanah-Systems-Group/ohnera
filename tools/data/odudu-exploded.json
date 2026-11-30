@@ -1,0 +1,65 @@
+{
+ "image": "odudu-exploded.jpg",
+ "points": [
+  {
+   "id": "seal",
+   "x": 0.5,
+   "y": 0.324,
+   "label": "Soft silicone face seal that sits over the nose"
+  },
+  {
+   "id": "shield",
+   "x": 0.444,
+   "y": 0.516,
+   "label": "Knit-covered front shield"
+  },
+  {
+   "id": "pod",
+   "x": 0.692,
+   "y": 0.456,
+   "label": "Pod housing: clicks onto the shield with magnets"
+  },
+  {
+   "id": "door",
+   "x": 0.308,
+   "y": 0.672,
+   "label": "Side door: holds the light, power button, latch and charging contacts"
+  },
+  {
+   "id": "button",
+   "x": 0.3098,
+   "y": 0.6974,
+   "label": "Slide-down latch: slide it down and the core comes out sideways"
+  },
+  {
+   "id": "power",
+   "x": 0.2863,
+   "y": 0.7064,
+   "label": "Power button: push to turn on and off"
+  },
+  {
+   "id": "flow",
+   "x": 0.8372,
+   "y": 0.3892,
+   "label": "Flow sensor: measures every breath in and out"
+  },
+  {
+   "id": "o2",
+   "x": 0.8404,
+   "y": 0.3403,
+   "label": "Oxygen sensor that works at room temperature"
+  },
+  {
+   "id": "core",
+   "x": 0.548,
+   "y": 0.672,
+   "label": "Shared core: 64-sensor breath array, chip and battery"
+  },
+  {
+   "id": "cap",
+   "x": 0.884,
+   "y": 0.564,
+   "label": "Magnetic grille cap: breath leaves through the honeycomb"
+  }
+ ]
+}

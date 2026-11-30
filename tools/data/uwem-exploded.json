@@ -1,0 +1,41 @@
+{
+ "image": "uwem-exploded.jpg",
+ "points": [
+  {
+   "id": "mouth",
+   "x": 0.5156,
+   "y": 0.1525,
+   "label": "Mouthpiece: magnetic, pulls straight off to wash"
+  },
+  {
+   "id": "pull",
+   "x": 0.3822,
+   "y": 0.2828,
+   "label": "Magnets hold it on, no twisting"
+  },
+  {
+   "id": "core",
+   "x": 0.5218,
+   "y": 0.4458,
+   "label": "The core: 64-sensor breath array, chip and battery. The same core slides into the Mask"
+  },
+  {
+   "id": "twist",
+   "x": 0.5312,
+   "y": 0.4949,
+   "label": "Quarter turn to unlock the core from the handle"
+  },
+  {
+   "id": "handle",
+   "x": 0.5555,
+   "y": 0.68,
+   "label": "Handle: logo power button, extra battery, charging contacts underneath"
+  },
+  {
+   "id": "base",
+   "x": 0.5319,
+   "y": 0.8364,
+   "label": "Charging cradle: the handheld sits down into it. Plugs in with USB-C"
+  }
+ ]
+}
