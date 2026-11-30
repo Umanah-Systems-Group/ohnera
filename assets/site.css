@@ -323,3 +323,12 @@ footer{overflow:hidden;padding-bottom:0!important}
 @media(max-width:860px){.seq.wide .seq-stage{--ch:calc((100vw - 24px) / var(--arn))}.seq.wide .seq-stage canvas{width:calc(100vw - 24px);margin-top:var(--top)}
 .seq.wide .seq-cap{left:20px!important;right:20px!important;width:auto;bottom:auto;transform:translateY(26px)}.seq.wide .seq-cap.on{transform:none}}
 @media(max-width:860px){.seq.wide .seq-stage{--top:200px}}
+/* Wide scroll sequences (Odudu): heading, device and words each get their own row, at every screen size,
+   so the words can never sit on the product. The device fills whatever height is left. */
+.seq.wide .seq-stage{display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:100%;justify-items:center;align-items:center;place-items:initial;padding:138px 0 60px;row-gap:12px}
+.seq.wide .seq-head{grid-area:1/1;position:relative;top:auto;justify-self:center}
+.seq.wide .seq-stage canvas{grid-area:2/1;justify-self:center;align-self:stretch;margin:0!important;width:min(1180px,94vw)!important;height:100%!important;max-width:none;min-height:0;aspect-ratio:auto;object-fit:contain}
+.seq.wide .seq-cap{grid-area:3/1;position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;justify-self:center;align-self:start;width:min(640px,90vw)!important;text-align:center!important;transform:translateY(16px)}
+.seq.wide .seq-cap.on{transform:none}
+.seq.wide .seq-bar{bottom:26px}
+@media(max-width:860px){.seq.wide .seq-stage{padding:132px 0 52px;row-gap:8px}.seq.wide .seq-stage canvas{width:calc(100vw - 24px)!important}.seq.wide .seq-cap{width:auto!important;margin:0 20px}}
