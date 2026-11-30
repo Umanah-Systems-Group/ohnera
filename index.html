@@ -96,6 +96,9 @@ body.app.v-phone .side{display:none}
 body.app.v-phone .phone{position:fixed;inset:0;width:100%;max-width:none;height:100%;border:0;border-radius:0;box-shadow:none}
 body.app.v-phone .notch{display:none}
 body.app.v-phone .phone .scr{padding-bottom:calc(100px + env(safe-area-inset-bottom, 0px));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.tabs[hidden]{display:none!important}
+.phone:has(.tabs[hidden]) .scr{padding-bottom:calc(24px + env(safe-area-inset-bottom, 0px))!important}
+.phone:has(.tabs[hidden]) .scr>.welc{min-height:calc(100% + 24px + env(safe-area-inset-bottom, 0px));margin-bottom:calc(-24px - env(safe-area-inset-bottom, 0px))}
 body.app.v-phone .tabs{height:auto;padding:8px 6px calc(10px + env(safe-area-inset-bottom, 0px));background:rgba(0,0,0,.94);backdrop-filter:blur(12px)}
 body.app button{user-select:none;-webkit-user-select:none}
 body.app .top{padding-top:calc(10px + env(safe-area-inset-top, 0px))}
@@ -219,9 +222,9 @@ const sw = (on, act, i, label) => `<button class="sw" role="switch" aria-checked
 
 // ---------- phone screens
 const PH = {};
-PH.welcome = () => `<div style="min-height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--top) + 66px) 26px 40px;background:radial-gradient(70% 40% at 50% 30%,rgba(255,122,47,.16),transparent 70%)">
- <div style="display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center">${logo(96, false)}<span class="sora" style="font-weight:600;font-size:20px;letter-spacing:.32em;margin-right:-.32em">OHNERA</span>
- <h1 style="margin:10px 0 0;font-size:28px;line-height:1.15">Your breath, your heart, your body. One calm app.</h1>
+PH.welcome = () => `<div class="welc" style="min-height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(20px,4vh,32px);padding:calc(var(--top) + clamp(8px,6vh,56px)) 26px calc(clamp(18px,4vh,32px) + env(safe-area-inset-bottom, 0px));background:radial-gradient(70% 40% at 50% 30%,rgba(255,122,47,.16),transparent 70%)">
+ <div style="display:flex;flex-direction:column;align-items:center;gap:clamp(14px,3vh,26px);text-align:center">${logo(96, false)}<span class="sora" style="font-weight:600;font-size:20px;letter-spacing:.32em;margin-right:-.32em">OHNERA</span>
+ <h1 style="margin:10px 0 0;font-size:28px;line-height:1.15;text-wrap:balance">Your breath, your heart, your body. One calm app.</h1>
  <p class="muted" style="margin:0">Scan the code in your box. Ohnera opens only what you bought.</p></div>
  <div style="display:flex;flex-direction:column;gap:10px"><button class="btn" data-go="scan">${ic('grid', 18)}Scan the code on your box</button><button class="btn sec" data-act="signin">I already have Ohnera</button></div></div>`;
 PH.scan = () => `${hdr('Scan your box', S.owned.length ? 'you' : 'welcome')}
