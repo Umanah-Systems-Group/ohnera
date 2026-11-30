@@ -118,7 +118,7 @@ def flow(steps, light=False, id_='how', eyebrow='How it works', title='', lede='
 
 def wave(kind, eyebrow, title, lede, legend, light=False, id_='signal'):
     lg = ''.join(f'<span><b style="background:{c}"></b>{E(t)}</span>' for c, t in legend)
-    return sec_open(id_, eyebrow, title, lede, light) + f'''    <div class="wave-card reveal"><span class="wave-tag">Illustrative</span><canvas data-wave="{kind}" aria-label="Illustrative animated signal"></canvas><div class="wave-legend">{lg}</div></div>
+    return sec_open(id_, eyebrow, title, lede, light) + f'''    <div class="wave-card reveal"><canvas data-wave="{kind}" aria-label="Sample animated signal"></canvas><div class="wave-legend">{lg}</div></div>
 ''' + SEC_CLOSE
 
 def layers(id_, eyebrow, title, parts, gap=64):
@@ -340,7 +340,7 @@ def page_odudu():
               'Odudu means strength in Ibibio. Slide the core from Uwem into this light sport mask, and it follows every breath in and out while you run, ride or lift.',
               'assets/p/odudu-hero.jpg', 'Ohnera Odudu training mask in black with a green light on the side pod',
               ('In development', ''), [JOIN, ('See how it works', '#how', 'btn-g')])
-    h += subnav('Ohnera Odudu', [('how', 'How it works'), ('signal', 'While you train'), ('explode', 'Apart'), ('apart', 'Parts'), ('cutaway', 'See inside'), ('core', 'The core'), ('colours', 'Colours'), ('session', 'A session'), ('app', 'App'), ('specs', 'Details'), ('faq', 'FAQ')])
+    h += subnav('Ohnera Odudu', [('how', 'How it works'), ('signal', 'While you train'), ('explode', 'Apart'), ('apart', 'Parts'), ('cutaway', 'See inside'), ('core', 'The core'), ('fit', 'Fit'), ('colours', 'Colours'), ('session', 'A session'), ('app', 'App'), ('specs', 'Details'), ('faq', 'FAQ')])
     h += stats([('<em>1</em> core', 'shared with Uwem'), ('<em>2</em> sensors', 'for airflow and oxygen in the mask'), ('<em>Live</em>', 'every breath in and out, followed'), ('<em>0</em>', 'tubes or carts')])
     h += flow([('core', 'Slide the core in', 'Twist the core out of Uwem and slide it sideways into the mask pod. It clicks in.'),
                ('mask', 'Put it on', 'A soft seal sits over your nose and mouth. One strap goes around your head.'),
@@ -363,6 +363,9 @@ def page_odudu():
         ('c', 0.45, 0.78, '02', 'Close the side door', 'The door carries the green light, the flush power button and the pins the core plugs into.', ['door']),
         ('c', 0.78, 1.01, '03', 'Slide the latch up', 'The latch locks the core in, sealed against sweat. Slide it down to take the core back to Uwem.', ['latch'])],
         vh=400, crop=(0, 210, 780, 680), labels='assets/odudu/corein/labels.json')
+    h += sec_open('fit', 'Fit', 'Light enough to forget.', 'It sits low over your nose and mouth, with the pod on the side so your view stays clear.') + \
+        '<div class="gallery under" style="--c:3;--ar:900/1050">' + ''.join(f'<figure class="reveal d{i}"><img src="{s}" alt="{E(a)}" loading="lazy"><figcaption>{E(c)}</figcaption></figure>' for i, (s, a, c) in enumerate([
+            ('assets/p/odudu-worn-front.jpg', 'Odudu on a head form, from the front', 'Front'), ('assets/p/odudu-worn-tq.jpg', 'Odudu on a head form, from three quarters', 'Three quarters'), ('assets/p/odudu-worn-side.jpg', 'Odudu on a head form, from the side, showing the pod', 'Side')])) + '</div>\n' + SEC_CLOSE
     h += split('colours', 'Colours', 'Black for training. White for the studio.', ['Odudu starts in black, with a white version planned. The pod, light and core are the same in both.'],
                'assets/p/odudu-white.jpg', 'Odudu in white', rev=True, ar='4/3')
     h += sec_open('session', 'A session', 'What a workout looks like.', 'Odudu is made for steady training, not for wearing all day.', light=True) + day([
