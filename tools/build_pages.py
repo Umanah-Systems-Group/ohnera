@@ -141,6 +141,18 @@ def layers(id_, eyebrow, title, parts, gap=64):
 </section>
 '''
 
+
+def fits(core, line, pairs):
+    """Opening band on each product page: which core it carries and what it pairs with."""
+    cls = 'b' if core.startswith('Breath') else 'h'
+    chips = ''.join(f'<a href="{u}">{E(t)}</a>' for t, u in pairs)
+    return f'''<section class="fits"><div class="wrap fits-in reveal">
+  <span class="cc-kind {cls}">{E(core)}</span>
+  <p>{E(line)}</p>
+  <div class="cc-rides"><span>Works with</span>{chips}<a href="index.html#together">One app, one base, one timeline</a></div>
+</div></section>
+'''
+
 def seq(id_, src, n, head_title, caps, vh=480, crop=None, labels=None):
     # a caption may end with a list of part ids from labels.json to point at during that step
     cs = ''.join(f'<div class="seq-cap {c[0]}" data-from="{c[1]}" data-to="{c[2]}"'
@@ -274,6 +286,7 @@ def page_uwem():
               'assets/handheld-hero.jpg', 'Ohnera Uwem breath handheld standing on its charging base with a green light',
               ('First release', 'first'), [JOIN, ('See how it works', '#how', 'btn-g')])
     h += subnav('Ohnera Uwem', [('how', 'How it works'), ('close', 'Up close'), ('apart', 'Apart'), ('cutaway', 'See inside'), ('core', 'The core'), ('lights', 'Lights'), ('base', 'Base'), ('day', 'Your day'), ('app', 'App'), ('specs', 'Details'), ('faq', 'FAQ')])
+    h += fits('Breath core', 'Uwem carries the breath core at home. Lift the core out and it rides in Odudu when you train. Wear Obi overnight and your night and morning breath land side by side.', [('Odudu', 'odudu.html'), ('Obi', 'obi.html')])
     h += stats([('<em>1</em> breath', 'is all a reading takes'), ('<em>64</em>', 'tiny sensors read every breath'), ('<em>3</em> parts', 'mouthpiece, core and handle'), ('<em>0</em>', 'buzzing notifications during the day')])
     h += flow([('breath', 'Breathe in slowly', 'Sit down, relax, and take one calm breath in through your nose.'),
                ('core', 'Breathe out into Uwem', 'The light guides your pace. Uwem waits for the air from deep in your lungs.'),
@@ -341,6 +354,7 @@ def page_odudu():
               'assets/p/odudu-hero.jpg', 'Ohnera Odudu training mask in black with a green light on the side pod',
               ('In development', ''), [JOIN, ('See how it works', '#how', 'btn-g')])
     h += subnav('Ohnera Odudu', [('how', 'How it works'), ('signal', 'While you train'), ('explode', 'Apart'), ('apart', 'Parts'), ('cutaway', 'See inside'), ('core', 'The core'), ('fit', 'Fit'), ('colours', 'Colours'), ('session', 'A session'), ('app', 'App'), ('specs', 'Details'), ('faq', 'FAQ')])
+    h += fits('Breath core', 'Odudu carries the same breath core as Uwem. Wear Obi on your chest too, and breath, effort and heart show up together, live.', [('Uwem', 'uwem.html'), ('Obi', 'obi.html')])
     h += stats([('<em>1</em> core', 'shared with Uwem'), ('<em>2</em> sensors', 'for airflow and oxygen in the mask'), ('<em>Live</em>', 'every breath in and out, followed'), ('<em>0</em>', 'tubes or carts')])
     h += flow([('core', 'Slide the core in', 'Twist the core out of Uwem and slide it sideways into the mask pod. It clicks in.'),
                ('mask', 'Put it on', 'A soft seal sits over your nose and mouth. One strap goes around your head.'),
@@ -397,6 +411,7 @@ def page_obi():
               'assets/p/obi-hero.jpg', 'Ohnera Obi heart pod on its four-lobed charging base with a green glow',
               ('In development', ''), [JOIN, ('See how it works', '#how', 'btn-g')])
     h += subnav('Ohnera Obi', [('how', 'How it works'), ('signal', 'What it hears'), ('explode', 'Inside'), ('wear', 'Ways to wear'), ('charge', 'Charging'), ('night', 'Your night'), ('app', 'App'), ('specs', 'Details'), ('faq', 'FAQ')])
+    h += fits('Heart core', 'Obi carries the heart core. It hears your heartbeat and your breathing at the chest, pairs with Odudu in training and with Uwem in the morning.', [('Uwem', 'uwem.html'), ('Odudu', 'odudu.html'), ('Eka', 'eka.html')])
     h += stats([('<em>~30</em> mm', 'across, about the size of a coin'), ('<em>~7</em> mm', 'thin'), ('<em>2-3</em> days', 'battery, target'), ('<em>0</em>', 'screens. It just listens')])
     h += flow([('patch', 'Click it in', 'Obi clicks into a clear skin patch, a soft chest band or Ohnera Eka.'),
                ('moon', 'Wear it to sleep', 'Light enough to forget. No screen, no glow while you sleep.'),
@@ -444,6 +459,7 @@ def page_eka():
               'assets/p/eka-belt.jpg', 'Ohnera Eka belt worn across a pregnant body form with the Obi pod at the front',
               ('Coming later', ''), [JOIN, ('See how it works', '#how', 'btn-g')])
     h += subnav('Ohnera Eka', [('how', 'How it works'), ('signal', 'What it shows'), ('inside', 'Inside'), ('fit', 'Fit'), ('moments', 'Moments'), ('care', 'Our promise'), ('faq', 'FAQ')])
+    h += fits('Heart core', 'Eka carries the same heart core as Obi, in a gentle belt, on the same app and the same base as the rest of the family.', [('Obi', 'obi.html'), ('Uwem', 'uwem.html')])
     h += stats([('<em>1</em> pod', 'Ohnera Obi, clicked into the belt'), ('<em>Soft</em>', 'adjustable, washable band'), ('<em>0</em>', 'alarms or alerts'), ('<em>1</em> app', 'shared with your family')])
     h += flow([('heart', 'Click Obi in', 'The same Obi pod clicks into a dock on the front of the belt.'),
                ('strap', 'Wear it low and soft', 'The band sits gently under or across the bump and adjusts as you grow.'),
@@ -484,6 +500,7 @@ def page_kola():
               'assets/p/kola-hero.jpg', 'Ohnera Kola stethoscope chestpiece with a screen showing an orange listening arc',
               ('In development · Not for sale', 'clin'), [('Ask about a clinical pilot', 'index.html#join', 'btn-o'), ('See how it works', '#how', 'btn-g')])
     h += subnav('Ohnera Kola', [('how', 'How it works'), ('signal', 'Below hearing'), ('explode', 'Inside'), ('design', 'Design'), ('clinical-app', 'Clinical app'), ('path', 'Path to clinic'), ('faq', 'FAQ')])
+    h += fits('Heart core, clinical', 'Kola is the same heart core, built into a stethoscope for clinicians, with its own clinical app.', [('Obi', 'obi.html')])
     h += stats([('<em>1</em> chestpiece', 'all the electronics, no middle box'), ('<em>Screen</em>', 'shows the sound as you listen'), ('<em>Record</em>', 'and share to the clinical app'), ('<em>510(k)</em>', 'FDA clearance planned')])
     h += flow([('heart', 'Place the chestpiece', 'Use it like any stethoscope. The finger grip keeps it steady on the chest.'),
                ('ear', 'Listen as usual', 'Tubing and earpieces work the way clinicians expect, with optional amplification.'),
