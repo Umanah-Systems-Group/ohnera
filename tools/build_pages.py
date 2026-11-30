@@ -118,7 +118,7 @@ def flow(steps, light=False, id_='how', eyebrow='How it works', title='', lede='
 
 def wave(kind, eyebrow, title, lede, legend, light=False, id_='signal'):
     lg = ''.join(f'<span><b style="background:{c}"></b>{E(t)}</span>' for c, t in legend)
-    return sec_open(id_, eyebrow, title, lede, light) + f'''    <div class="wave-card reveal"><span class="wave-tag">Illustrative</span><canvas data-wave="{kind}" aria-label="Illustrative animated signal"></canvas><div class="wave-legend">{lg}</div></div>
+    return sec_open(id_, eyebrow, title, lede, light) + f'''    <div class="wave-card reveal"><canvas data-wave="{kind}" aria-label="Sample animated signal"></canvas><div class="wave-legend">{lg}</div></div>
 ''' + SEC_CLOSE
 
 def layers(id_, eyebrow, title, parts, gap=64):
@@ -289,8 +289,10 @@ def page_uwem():
         ('l', 0.43, 0.62, '03', 'A cover that clicks on.', 'The magnetic cover protects the mouthpiece in your bag. Lift it off and the mouthpiece is ready.'),
         ('r', 0.66, 1.01, '04', 'Charges on its kola base.', 'Four gold contacts underneath meet spring pins in the base, and magnets centre it as you set it down.')], vh=520)
     h += seq('explode', 'assets/uwem/explode/f_###.jpg', 48, 'Three parts. No tools.', [
-        ('l', 0.04, 0.4, '01', 'It opens up', 'Cover, mouthpiece, core and handle separate along one line.'),
-        ('r', 0.45, 1.01, '02', 'And clicks back together', 'Magnets and a quarter-turn lock bring it back into one calm object.')], vh=380)
+        ('c', 0.0, 0.2, '01', 'Twist to unlock', 'A short twist of the mouthpiece lines up the dots and frees it.', ['cover', 'mouth']),
+        ('c', 0.2, 0.62, '02', 'It opens up', 'Cover, mouthpiece, core and handle separate along one line.', ['cover', 'mouth', 'core', 'handle', 'cradle']),
+        ('c', 0.62, 1.01, '03', 'And clicks back together', 'Magnets and a quarter-turn lock bring it back into one calm object.', ['mouth', 'core', 'handle'])],
+        vh=460, crop=(230, 140, 400, 900), labels='assets/uwem/explode/labels.json')
     h += hotspots('apart', 'Take it apart', 'Twist, lift, twist.', 'Uwem comes apart by hand, without tools. The mouthpiece twists and lifts off, and the core unlocks from the handle with a quarter turn.', 'assets/p/uwem-exploded.jpg', 'Ohnera Uwem taken apart above its charging base', 'tools/data/uwem-exploded.json', ar='1100/1438')
     h += seq('cutaway', 'assets/uwem/cutaway/f_###.jpg', 48, 'See inside.', [
         ('c', 0.0, 0.26, '01', 'Lift the cover', 'The magnetic cover comes off, and the mouthpiece is ready for your breath.', ['mouth', 'cradle']),
@@ -338,7 +340,7 @@ def page_odudu():
               'Odudu means strength in Ibibio. Slide the core from Uwem into this light sport mask, and it follows every breath in and out while you run, ride or lift.',
               'assets/p/odudu-hero.jpg', 'Ohnera Odudu training mask in black with a green light on the side pod',
               ('In development', ''), [JOIN, ('See how it works', '#how', 'btn-g')])
-    h += subnav('Ohnera Odudu', [('how', 'How it works'), ('signal', 'While you train'), ('explode', 'Apart'), ('apart', 'Parts'), ('cutaway', 'See inside'), ('core', 'The core'), ('colours', 'Colours'), ('session', 'A session'), ('app', 'App'), ('specs', 'Details'), ('faq', 'FAQ')])
+    h += subnav('Ohnera Odudu', [('how', 'How it works'), ('signal', 'While you train'), ('explode', 'Apart'), ('apart', 'Parts'), ('cutaway', 'See inside'), ('core', 'The core'), ('fit', 'Fit'), ('colours', 'Colours'), ('session', 'A session'), ('app', 'App'), ('specs', 'Details'), ('faq', 'FAQ')])
     h += stats([('<em>1</em> core', 'shared with Uwem'), ('<em>2</em> sensors', 'for airflow and oxygen in the mask'), ('<em>Live</em>', 'every breath in and out, followed'), ('<em>0</em>', 'tubes or carts')])
     h += flow([('core', 'Slide the core in', 'Twist the core out of Uwem and slide it sideways into the mask pod. It clicks in.'),
                ('mask', 'Put it on', 'A soft seal sits over your nose and mouth. One strap goes around your head.'),
@@ -348,8 +350,10 @@ def page_odudu():
     h += wave('train', 'While you train', 'Breath by breath, live.', 'Odudu measures how much air moves with each breath, and the core reads what is in it. Together they show your effort and your fuel as you go.',
               [('#5BC8F5', 'Air in and out'), ('#FF7A2F', 'Effort')])
     h += seq('explode', 'assets/odudu/explode/f_###.jpg', 48, 'Every part, in its place.', [
-        ('c', 0.04, 0.5, '01', 'It opens up', 'The seal and strap, the knit shield, the side pod, the shared core, the side door and the grille cap.'),
-        ('c', 0.55, 1.01, '02', 'And comes back together', 'Magnets hold the pod to the shield, and one latch holds the core inside.')], vh=360, crop=(100, 270, 720, 470))
+        ('c', 0.0, 0.2, '01', 'One mask, one pod', 'A soft seal and a knit shield over your nose and mouth, with the pod on the side.', ['seal', 'shield', 'pod']),
+        ('c', 0.2, 0.62, '02', 'It opens up', 'The side door, the shared core, the airflow and oxygen sensors, and the grille cap come apart.', ['door', 'core', 'flow', 'o2', 'cap']),
+        ('c', 0.62, 1.01, '03', 'And comes back together', 'Magnets hold the pod to the shield, and one latch holds the core inside.', ['pod', 'latch', 'shield'])],
+        vh=440, crop=(80, 250, 740, 600), labels='assets/odudu/explode/labels.json')
     h += hotspots('apart', 'Each part, named', 'What you just saw.', 'Point at a number to see what each part does.', 'assets/p/odudu-exploded.jpg', 'Ohnera Odudu taken apart, with the core and side pod pulled out', 'tools/data/odudu-exploded.json', drop=('button', 'power'), ar='1600/1067', nudge={'o2': (0, -0.04), 'flow': (0, 0.03)})
     h += seq('cutaway', 'assets/odudu/cutaway/f_###.jpg', 48, 'See inside.', [
         ('c', 0.0, 0.3, '01', 'The pod on the side', 'The core sits in a sealed pod beside your cheek, so your view stays clear.', ['seal', 'shield', 'pod']),
@@ -361,6 +365,9 @@ def page_odudu():
         ('c', 0.45, 0.78, '02', 'Close the side door', 'The door carries the green light, the flush power button and the pins the core plugs into.', ['door']),
         ('c', 0.78, 1.01, '03', 'Slide the latch up', 'The latch locks the core in, sealed against sweat. Slide it down to take the core back to Uwem.', ['latch'])],
         vh=400, crop=(0, 210, 780, 680), labels='assets/odudu/corein/labels.json')
+    h += sec_open('fit', 'Fit', 'Light enough to forget.', 'It sits low over your nose and mouth, with the pod on the side so your view stays clear.') + \
+        '<div class="gallery under" style="--c:3;--ar:900/1050">' + ''.join(f'<figure class="reveal d{i}"><img src="{s}" alt="{E(a)}" loading="lazy"><figcaption>{E(c)}</figcaption></figure>' for i, (s, a, c) in enumerate([
+            ('assets/p/odudu-worn-front.jpg', 'Odudu on a head form, from the front', 'Front'), ('assets/p/odudu-worn-tq.jpg', 'Odudu on a head form, from three quarters', 'Three quarters'), ('assets/p/odudu-worn-side.jpg', 'Odudu on a head form, from the side, showing the pod', 'Side')])) + '</div>\n' + SEC_CLOSE
     h += split('colours', 'Colours', 'Black for training. White for the studio.', ['Odudu starts in black, with a white version planned. The pod, light and core are the same in both.'],
                'assets/p/odudu-white.jpg', 'Odudu in white', rev=True, ar='4/3')
     h += sec_open('session', 'A session', 'What a workout looks like.', 'Odudu is made for steady training, not for wearing all day.', light=True) + day([
