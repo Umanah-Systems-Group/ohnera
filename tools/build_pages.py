@@ -407,6 +407,9 @@ def page_obi():
     h += wave('heart', 'What Obi hears', 'Your heartbeat, and the slow wave beneath it.',
               'Obi uses a microphone that hears very low sounds, including the slow swell of your breathing that sits below the range of human hearing.',
               [('#FF7A2F', 'Heartbeat'), ('#5BC8F5', 'Slow breathing wave')])
+    h += seq('explode', 'assets/obi/explode/f_###.jpg', 48, 'Small outside. Layered inside.', [
+        ('l', 0.04, 0.6, '01', 'It opens up', 'Top shell, light ring and main board, battery, then the microphone on the base.'),
+        ('r', 0.66, 1.01, '02', 'And closes again', 'Every layer stacks back into one thin pod about the size of a coin.')], vh=380)
     h += layers('inside', 'Inside Obi', 'Six thin layers.', [
         ('glass', 'Top shell and dark glass', 'A polished bezel and a dark glass face, the same family look as Ohnera Kola.'),
         ('ring', 'Light ring', 'A thin ring that glows orange while listening and green when done. It stays dark at night.'),
@@ -494,6 +497,9 @@ def page_kola():
               title='Listen, see and record.', lede='Kola keeps the familiar stethoscope routine and adds a screen and recording.')
     h += wave('steth', 'Below hearing', 'Half of the signal is silent.', 'Some slow chest sounds and movements sit below the range of human hearing. Kola is designed to capture them and show them on screen.',
               [('#FF7A2F', 'Sounds you can hear'), ('#5BC8F5', 'Slow sounds below hearing')])
+    h += seq('explode', 'assets/kola/explode/f_###.jpg', 48, 'One chestpiece. Everything inside.', [
+        ('l', 0.04, 0.6, '01', 'It opens up', 'Screen, screen module, main board, battery, microphone and body.'),
+        ('r', 0.66, 1.01, '02', 'And closes again', 'No box on the tubing. All of it fits in the kola-shaped chestpiece.')], vh=380)
     h += layers('inside', 'Inside Kola', 'All in the chestpiece.', [
         ('screen', 'Screen', 'A small round screen with an orange listening arc and the live sound wave.'),
         ('ring', 'Light ring', 'Orange while listening, green when a recording is saved.'),
