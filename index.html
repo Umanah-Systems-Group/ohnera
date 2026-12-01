@@ -493,8 +493,13 @@ footer{overflow:hidden;padding-bottom:0!important}
 .faq summary::after{content:'+';font:300 26px/1 var(--sans);color:var(--stone);transition:transform .3s}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{padding:0 0 24px;color:#b9b5ae;font-weight:300;max-width:46em}
-.join-pic{margin-top:30px;max-width:230px}@media(max-width:860px){.join-pic{margin:24px auto 0;max-width:180px}}
-.join-pic img{width:100%;height:auto;mix-blend-mode:lighten;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+@media(min-width:901px){#join .join-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"t p" "f p";column-gap:clamp(40px,6vw,100px);row-gap:44px;align-items:center}
+#join .join-grid>div:first-child{grid-area:t;align-self:end}#join .join-grid>div.reveal.d1{grid-area:f;align-self:start}#join .join-pic{grid-area:p}}
+.join-pic{position:relative;justify-self:center;height:min(86svh,900px);max-width:100%;aspect-ratio:1344/2397;margin:0}
+.join-pic::before{content:"";position:absolute;inset:10% -40% 20%;background:radial-gradient(closest-side,rgba(61,220,151,.14),transparent 70%);pointer-events:none}
+.join-pic img{position:relative;display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:900px){.join-pic{height:min(70svh,560px);margin:40px auto 0}}
+.join-pic img{mix-blend-mode:lighten;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 
 /* HERO: two cores, labelled */
 #hero{display:block;min-height:0;padding:clamp(104px,12vh,140px) 0 clamp(50px,7vh,80px);text-align:center}
@@ -1075,7 +1080,6 @@ footer{overflow:hidden;padding-bottom:0!important}
       <div class="eyebrow reveal"><span class="dot"></span>Get involved</div>
       <h2 class="h-l reveal d1" style="margin:22px 0 26px">Be first to breathe with Ohnera.</h2>
       <p class="lede reveal d2">Join the early list for launch news. If you invest in or partner with health companies, ask for our investor briefing on the Ohnera platform.</p>
-      <div class="join-pic reveal d3"><img src="assets/home-hero-2x.jpg" alt="Ohnera Uwem standing beside Ohnera Obi, its display showing a heart wave" loading="lazy"></div>
     </div>
     <div class="reveal d1">
       <div class="tabs" role="tablist">
@@ -1091,6 +1095,7 @@ footer{overflow:hidden;padding-bottom:0!important}
         <button type="submit" class="btn btn-o" id="joinBtn">Join the list</button>
       </form>
     </div>
+    <div class="join-pic reveal"><img src="assets/join-devices.jpg" width="1344" height="2397" alt="Ohnera Uwem standing beside Ohnera Obi, its display showing a heart wave" loading="lazy"></div>
   </div>
 </section>
 
