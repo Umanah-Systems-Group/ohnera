@@ -15,8 +15,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 $$('.reveal,.flow,.split-img,.hs-fig').forEach(el=>io.observe(el));
 
 /* hotspots: numbered parts on clean stills; steps on its own until the visitor points at one */
-$$('.hs').forEach(sec=>{const d=$$('.hs-dot',sec),li=$$('.hs-list li',sec);let k=0,timer,vis=false;
-  const show=i=>{k=i;d.forEach((x,j)=>x.classList.toggle('on',j===i));li.forEach((x,j)=>x.classList.toggle('on',j===i))};
+$$('.hs').forEach(sec=>{const d=$$('.hs-dot',sec),li=$$('.hs-list li',sec),ex=[...$$('.hs-lines line',sec),...$$('.hs-pin',sec)];let k=0,timer,vis=false;
+  const show=i=>{k=i;d.forEach((x,j)=>x.classList.toggle('on',j===i));li.forEach((x,j)=>x.classList.toggle('on',j===i));ex.forEach(x=>x.classList.toggle('on',+x.dataset.i===i))};
   const auto=()=>{clearInterval(timer);timer=setInterval(()=>{if(vis)show((k+1)%d.length)},2600)};
   [...d,...li].forEach(x=>{const i=+x.dataset.i;x.addEventListener('mouseenter',()=>{show(i);clearInterval(timer)});x.addEventListener('click',()=>{show(i);auto()});x.addEventListener('mouseleave',auto)});
   new IntersectionObserver(es=>vis=es[0].isIntersecting,{threshold:.3}).observe(sec);

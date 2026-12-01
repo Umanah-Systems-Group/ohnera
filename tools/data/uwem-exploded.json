@@ -5,37 +5,49 @@
    "id": "mouth",
    "x": 0.5156,
    "y": 0.1525,
-   "label": "Mouthpiece: magnetic, pulls straight off to wash"
+   "label": "Mouthpiece: a magnet seats it, then twist and lift it off to wash",
+   "bx": 0.82,
+   "by": 0.14
   },
   {
    "id": "pull",
    "x": 0.3822,
    "y": 0.2828,
-   "label": "Magnets hold it on, no twisting"
+   "label": "A short twist locks it in place, so it cannot fall off",
+   "bx": 0.18,
+   "by": 0.27
   },
   {
    "id": "core",
    "x": 0.5218,
    "y": 0.4458,
-   "label": "The core: 64-sensor breath array, chip and battery. The same core slides into the Mask"
+   "label": "The core: 64-sensor breath array, chip and battery. The same core slides into the Mask",
+   "bx": 0.82,
+   "by": 0.4
   },
   {
    "id": "twist",
    "x": 0.5312,
    "y": 0.4949,
-   "label": "Quarter turn to unlock the core from the handle"
+   "label": "Quarter turn to unlock the core from the handle",
+   "bx": 0.82,
+   "by": 0.52
   },
   {
    "id": "handle",
    "x": 0.5555,
    "y": 0.68,
-   "label": "Handle: logo power button, extra battery, charging contacts underneath"
+   "label": "Handle: logo power button, extra battery, charging contacts underneath",
+   "bx": 0.18,
+   "by": 0.68
   },
   {
    "id": "base",
    "x": 0.5319,
    "y": 0.8364,
-   "label": "Charging cradle: the handheld sits down into it. Plugs in with USB-C"
+   "label": "Charging cradle: the handheld sits down into it. Plugs in with USB-C",
+   "bx": 0.18,
+   "by": 0.86
   }
  ]
 }
