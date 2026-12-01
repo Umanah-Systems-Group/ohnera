@@ -646,6 +646,19 @@ footer{overflow:hidden;padding-bottom:0!important}
 .aw-name{margin-top:44px;font-weight:600;font-size:clamp(15px,1.2vw,17px);letter-spacing:-.01em}
 .aw-fine{margin:clamp(30px,4vw,44px) auto 0;max-width:62ch;font-size:13px;line-height:1.55;color:var(--stone)}
 @media(max-width:640px){.aw-kicker{font-size:11px;letter-spacing:.14em;gap:10px}.aw-kicker::before,.aw-kicker::after{width:20px}.aw-tile{border-radius:22px}.aw-orbit i,.aw-orbit b{left:-122px;top:-24px;width:244px;height:244px}.aw-orbit i+i{display:none}}
+
+/* JOIN: centred heading, large product picture beside the form */
+#join{padding:clamp(100px,12vw,160px) 0 clamp(80px,10vw,130px)}
+#join .join-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head head" "pic form";gap:clamp(36px,5vw,80px) clamp(40px,6vw,100px);align-items:center;text-align:center}
+.join-head{grid-area:head;max-width:860px;margin:0 auto}
+.join-head .eyebrow{justify-content:center}
+.join-head h2{margin:22px auto 22px!important}
+.join-head .lede{margin:0 auto;max-width:34em}
+#join .join-pic{grid-area:pic;margin:0;max-width:none;justify-self:end;width:min(100%,360px)}
+#join .join-pic img{width:100%;height:auto;display:block;mix-blend-mode:lighten;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.join-form{grid-area:form;width:100%;max-width:520px;justify-self:start;text-align:left}
+.join-form .tabs{display:flex;width:max-content;max-width:100%}
+@media(max-width:900px){#join .join-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "pic" "form"}#join .join-pic{width:min(78%,360px);justify-self:center}.join-form{justify-self:center}.join-form .tabs{margin-left:auto;margin-right:auto}}
 </style>
 </head>
 <body>
@@ -1069,13 +1082,13 @@ footer{overflow:hidden;padding-bottom:0!important}
 <section id="join">
   <div class="hero-glow" style="top:80%;opacity:.6"></div>
   <div class="wrap join-grid" style="position:relative">
-    <div>
+    <div class="join-head">
       <div class="eyebrow reveal"><span class="dot"></span>Get involved</div>
-      <h2 class="h-l reveal d1" style="margin:22px 0 26px">Be first to breathe with Ohnera.</h2>
+      <h2 class="h-l reveal d1">Be first to breathe with Ohnera.</h2>
       <p class="lede reveal d2">Join the early list for launch news. If you invest in or partner with health companies, ask for our investor briefing on the Ohnera platform.</p>
-      <div class="join-pic reveal d3"><img src="assets/home-hero-2x.jpg" alt="Ohnera Uwem standing beside Ohnera Obi, its display showing a heart wave" loading="lazy"></div>
     </div>
-    <div class="reveal d1">
+    <div class="join-pic reveal d2"><img src="assets/join-pair.jpg" width="1042" height="2302" alt="Ohnera Uwem standing beside Ohnera Obi, its display showing a heart wave" loading="lazy"></div>
+    <div class="join-form reveal d3">
       <div class="tabs" role="tablist">
         <button type="button" class="on" data-mode="list">Early list</button>
         <button type="button" data-mode="inv">Investors and partners</button>
@@ -1098,7 +1111,7 @@ footer{overflow:hidden;padding-bottom:0!important}
       <a href="#hero" class="logo" style="color:#F2F0EC" aria-label="Ohnera"><svg viewBox="10 44 375 112" aria-hidden="true"><use href="#wordmark"/></svg></a>
       <nav><a href="platform.html">Platform</a><a href="uwem.html">Uwem</a><a href="odudu.html">Odudu</a><a href="obi.html">Obi</a><a href="eka.html">Eka</a><a href="kola.html">Kola</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><span>A Umanah Systems Group company</span></nav>
     </div>
-    <p class="disclaimer">Ohnera wellness products are designed for general wellness and lifestyle use. They are not medical devices and are not intended to diagnose, treat, cure or prevent any disease. Ohnera Clinical products are in development and are not available for sale. Product images are design concepts and may change. Charts and app screens show illustrative sample data. © 2026 Ohnera.</p>
+    <p class="disclaimer">Ohnera wellness products are designed for general wellness and lifestyle use. They are not medical devices and are not intended to diagnose, treat, cure or prevent any disease. Ohnera Clinical products are in development, have not been cleared by the FDA and are not available for sale. Product images are design concepts and may change. Charts, signals and app screens show illustrative sample data. © 2026 Ohnera.</p>
   </div>
   <div class="mega" aria-hidden="true">OHNERA</div>
 </footer>

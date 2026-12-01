@@ -193,7 +193,12 @@ def hotspots(id_, eyebrow, title, lede, img, alt, jsn, drop=(), ar='1', light=Fa
         if nudge and q['id'] in nudge:
             q['x'] += nudge[q['id']][0]; q['y'] += nudge[q['id']][1]
     l = ' light" data-nav="light' if light else ''
-    dots = ''.join(f'<button class="hs-dot" style="left:{q['x']*100:.2f}%;top:{q['y']*100:.2f}%" data-i="{i}" aria-label="{E(q['label'])}">{i + 1}</button>' for i, q in enumerate(pts))
+    # the number sits beside the device; a thin line runs from it to a small pin on the part
+    for q in pts:
+        q.setdefault('bx', q['x']); q.setdefault('by', q['y'])
+    lines = ''.join(f'<line x1="{q['bx']*100:.2f}" y1="{q['by']*100:.2f}" x2="{q['x']*100:.2f}" y2="{q['y']*100:.2f}" data-i="{i}"/>' for i, q in enumerate(pts))
+    pins = ''.join(f'<i class="hs-pin" style="left:{q['x']*100:.2f}%;top:{q['y']*100:.2f}%" data-i="{i}"></i>' for i, q in enumerate(pts))
+    dots = f'<svg class="hs-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{lines}</svg>{pins}' + ''.join(f'<button class="hs-dot" style="left:{q['bx']*100:.2f}%;top:{q['by']*100:.2f}%" data-i="{i}" aria-label="{E(q['label'])}">{i + 1}</button>' for i, q in enumerate(pts))
     items = ''.join(f'<li data-i="{i}"><b>{i + 1}</b><span>{E(q['label'])}</span></li>' for i, q in enumerate(pts))
     return f'''<section id="{id_}" class="sec hs{l}">
   <div class="wrap">

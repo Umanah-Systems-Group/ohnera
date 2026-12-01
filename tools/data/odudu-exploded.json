@@ -5,61 +5,81 @@
    "id": "seal",
    "x": 0.5,
    "y": 0.324,
-   "label": "Soft silicone face seal that sits over the nose"
+   "label": "Soft silicone face seal that sits over the nose",
+   "bx": 0.62,
+   "by": 0.13
   },
   {
    "id": "shield",
    "x": 0.444,
    "y": 0.516,
-   "label": "Knit-covered front shield"
+   "label": "Knit-covered front shield",
+   "bx": 0.2,
+   "by": 0.5
   },
   {
    "id": "pod",
    "x": 0.692,
    "y": 0.456,
-   "label": "Pod housing: clicks onto the shield with magnets"
+   "label": "Pod housing: clicks onto the shield with magnets",
+   "bx": 0.7,
+   "by": 0.24
   },
   {
    "id": "door",
    "x": 0.308,
    "y": 0.672,
-   "label": "Side door: holds the light, power button, latch and charging contacts"
+   "label": "Side door: holds the light, power button, latch and charging contacts",
+   "bx": 0.15,
+   "by": 0.74
   },
   {
    "id": "button",
    "x": 0.3098,
    "y": 0.6974,
-   "label": "Slide-down latch: slide it down and the core comes out sideways"
+   "label": "Slide-down latch: slide it down and the core comes out sideways",
+   "bx": 0.1,
+   "by": 0.9
   },
   {
    "id": "power",
    "x": 0.2863,
    "y": 0.7064,
-   "label": "Power button: push to turn on and off"
+   "label": "Power button: push to turn on and off",
+   "bx": 0.1,
+   "by": 0.9
   },
   {
    "id": "flow",
    "x": 0.8372,
    "y": 0.3892,
-   "label": "Flow sensor: measures every breath in and out"
+   "label": "Flow sensor: measures every breath in and out",
+   "bx": 0.95,
+   "by": 0.43
   },
   {
    "id": "o2",
    "x": 0.8404,
    "y": 0.3403,
-   "label": "Oxygen sensor that works at room temperature"
+   "label": "Oxygen sensor that works at room temperature",
+   "bx": 0.95,
+   "by": 0.29
   },
   {
    "id": "core",
    "x": 0.548,
    "y": 0.672,
-   "label": "Shared core: 64-sensor breath array, chip and battery"
+   "label": "Shared core: 64-sensor breath array, chip and battery",
+   "bx": 0.55,
+   "by": 0.9
   },
   {
    "id": "cap",
    "x": 0.884,
    "y": 0.564,
-   "label": "Magnetic grille cap: breath leaves through the honeycomb"
+   "label": "Magnetic grille cap: breath leaves through the honeycomb",
+   "bx": 0.88,
+   "by": 0.84
   }
  ]
 }
