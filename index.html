@@ -11,11 +11,11 @@
 <meta property="og:title" content="Your breath knows something you don't. · Ohnera">
 <meta name="twitter:title" content="Your breath knows something you don't. · Ohnera">
 <meta property="og:description" content="One breath. A calm read on your body's fuel. A family of devices grown from one seed.">
-<meta property="og:image" content="https://ohnera.com/og-image.png?v=5">
+<meta property="og:image" content="https://ohnera.com/og-image.png?v=6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The narrow Ohnera Uwem breath handheld glowing green in the dark, with the words Your breath knows something you don't.">
-<meta name="twitter:image" content="https://ohnera.com/og-image.png?v=5">
+<meta property="og:image:alt" content="The Ohnera breath core and heart core shown opened up, beside the words Two small cores. One family.">
+<meta name="twitter:image" content="https://ohnera.com/og-image.png?v=6">
 <meta property="og:site_name" content="Ohnera">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ohnera.com/">
@@ -622,6 +622,30 @@ footer{overflow:hidden;padding-bottom:0!important}
   .raise-in .btn{justify-content:center;text-align:center;padding:15px 22px}
 }
 @media(max-width:400px){.raise-in .btn{font-size:14px;padding:14px 18px}}
+
+/* AWARDABLE band under the hero */
+#awardable{position:relative;padding:clamp(88px,11vw,160px) 0;overflow:hidden;text-align:center;background:radial-gradient(ellipse 55% 60% at 50% 0%,rgba(255,214,115,.10),transparent 70%)}
+#awardable .gold-dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.aw-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:min(1180px,calc(100% - 40px));margin:0 auto}
+.aw-kicker{display:inline-flex;align-items:center;gap:14px;font:500 13px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#FFD673}
+.aw-kicker::before,.aw-kicker::after{content:"";width:36px;height:1px;background:currentColor;opacity:.8}
+.aw-h{margin-top:26px;font:700 clamp(2.6rem,7.2vw,7rem)/.96 Sora,sans-serif;letter-spacing:-.05em;color:#fff;text-wrap:balance}
+.aw-lead{margin:28px auto 0;max-width:46ch;font-size:clamp(17px,1.5vw,22px);line-height:1.5;color:#cfcac2}
+.aw-badge{position:relative;margin-top:clamp(40px,5vw,60px);display:grid;justify-items:center;gap:16px;text-decoration:none;color:#f4f1ec}
+.aw-tile{display:block;width:clamp(150px,15vw,212px);aspect-ratio:1;padding:14px;border-radius:28px;background:#fff;box-shadow:0 30px 70px -26px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.6),0 0 80px -20px rgba(255,214,115,.35);animation:awglow 5s ease-in-out infinite;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.aw-badge:hover .aw-tile{transform:translateY(-6px)}
+.aw-tile img{width:100%;height:100%;object-fit:contain}
+.aw-orbit{position:absolute;left:50%;top:0;width:0;height:0;pointer-events:none}
+.aw-orbit i,.aw-orbit b{position:absolute;border-radius:50%}
+.aw-orbit i{left:-150px;top:-52px;width:300px;height:300px;border:1px dashed rgba(255,214,115,.38);animation:awspin 40s linear infinite}
+.aw-orbit i+i{left:-186px;top:-88px;width:372px;height:372px;border:1px solid rgba(255,214,115,.14);animation-duration:70s;animation-direction:reverse}
+.aw-orbit b{left:-150px;top:-52px;width:300px;height:300px;animation:awspin 9s linear infinite}
+.aw-orbit b::after{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#FFD673;box-shadow:0 0 14px 4px rgba(255,214,115,.55)}
+@keyframes awspin{to{transform:rotate(360deg)}}
+@keyframes awglow{0%,100%{box-shadow:0 0 40px 0 rgba(255,214,115,.10)}50%{box-shadow:0 0 70px 6px rgba(255,214,115,.26)}}
+.aw-name{margin-top:44px;font-weight:600;font-size:clamp(15px,1.2vw,17px);letter-spacing:-.01em}
+.aw-fine{margin:clamp(30px,4vw,44px) auto 0;max-width:62ch;font-size:13px;line-height:1.55;color:var(--stone)}
+@media(max-width:640px){.aw-kicker{font-size:11px;letter-spacing:.14em;gap:10px}.aw-kicker::before,.aw-kicker::after{width:20px}.aw-tile{border-radius:22px}.aw-orbit i,.aw-orbit b{left:-122px;top:-24px;width:244px;height:244px}.aw-orbit i+i{display:none}}
 </style>
 </head>
 <body>
@@ -686,6 +710,22 @@ footer{overflow:hidden;padding-bottom:0!important}
       <a href="#join" class="btn btn-o">Join the early list</a>
       <a href="#together" class="btn btn-g">See how it fits together</a>
     </div>
+  </div>
+</section>
+
+<!-- AWARDABLE -->
+<section id="awardable" aria-labelledby="aw-h">
+  <canvas class="gold-dust" aria-hidden="true"></canvas>
+  <div class="aw-in">
+    <p class="aw-kicker reveal">Defense innovation marketplace</p>
+    <h2 class="aw-h reveal d1" id="aw-h">Assessed as Awardable.</h2>
+    <p class="aw-lead reveal d2">Ohnera was assessed as Awardable on the CDAO Tradewinds Solutions Marketplace.</p>
+    <a class="aw-badge reveal d2" href="https://www.tradewindai.com" target="_blank" rel="noopener">
+      <span class="aw-orbit" aria-hidden="true"><i></i><i></i><b></b></span>
+      <span class="aw-tile"><img src="assets/badge-tradewinds-awardable.png" width="196" height="196" alt="Awardable badge, CDAO Tradewinds Solutions Marketplace"></span>
+      <span class="aw-name">CDAO Tradewinds Solutions Marketplace</span>
+    </a>
+    <p class="aw-fine reveal d3">Assessment as Awardable does not constitute a government contract, funding commitment, endorsement, sole-source authorization, or guarantee of an award.</p>
   </div>
 </section>
 
@@ -1224,6 +1264,20 @@ function upd(){ticking=false;const H=innerHeight;
     const p=Math.min(1,Math.max(0,1-(nt-top)/span));c.style.transform=`scale(${(1-p*.06).toFixed(4)})`;c.style.setProperty('--dim',(p*.55).toFixed(3))});}
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();
 })();
+</script>
+<script>
+(()=>{const cv=document.querySelector('#awardable .gold-dust');if(!cv)return;const ctx=cv.getContext('2d'),P=[],R=Math.random,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let w=0,h=0,dpr=Math.min(2,devicePixelRatio||1),on=false,raf=0,last=0;
+const size=()=>{w=cv.clientWidth;h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};
+const make=()=>({x:R()*w,y:R()*h,r:.4+Math.pow(R(),3)*2,v:4+R()*10,a:.15+R()*.6,ph:R()*6.28});
+size();for(let i=0;i<150;i++)P.push(make());
+addEventListener('resize',()=>{size();P.forEach(p=>{p.x=R()*w;p.y=R()*h});if(reduce)draw(0)});
+function draw(dt){ctx.clearRect(0,0,w,h);const cx=w/2;P.forEach(p=>{p.y-=p.v*dt;p.ph+=dt*1.6;if(p.y<-4){Object.assign(p,make());p.y=h+4}
+const pull=1-Math.min(1,Math.abs(p.x-cx)/(w*.55)),a=p.a*(.55+.45*Math.sin(p.ph))*(.35+.65*pull);
+ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fillStyle=`rgba(255,214,115,${a.toFixed(3)})`;ctx.fill()})}
+const loop=t=>{raf=on?requestAnimationFrame(loop):0;draw(Math.min(.05,(t-last)/1000||0));last=t};
+if(reduce){draw(0);return}
+new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}}).observe(cv)})();
 </script>
 </body>
 </html>
