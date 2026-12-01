@@ -365,3 +365,7 @@ footer{overflow:hidden;padding-bottom:0!important}
 .cc-rides span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,240,236,.55);margin-right:4px}
 .cc-rides a{font-size:14px;padding:7px 13px;border-radius:99px;background:var(--ink3,#16181a);border:1px solid var(--line);color:#f2f0ec;text-decoration:none}
 .cc-rides a:hover{border-color:var(--green)}
+/* product pictures carry plain pins, never numbers or words; the numbered list beside the picture explains each pin */
+.hs-dot{width:14px;height:14px;font-size:0;color:transparent;box-shadow:0 0 0 4px rgba(255,122,47,.22)}
+.hs-dot.on{box-shadow:0 0 0 7px rgba(61,220,151,.22),0 0 20px rgba(61,220,151,.6)}
+@media(max-width:860px){.hs-dot{width:12px;height:12px;font-size:0}}
