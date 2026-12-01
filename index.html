@@ -294,10 +294,16 @@ footer{border-top:1px solid var(--line);padding:60px 0 50px;color:var(--stone);f
 @media(min-width:861px){.hero-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}.hero-copy h1{font-size:min(76px,calc((min(1240px,100vw - 48px) - 40px)/20))}.hero-glow{display:none}}
 @media(max-width:860px){.hero-dev{width:min(560px,100%)}}
 .hero-dev.hero-solo{aspect-ratio:4/5;max-width:520px;justify-self:center}@media(max-width:860px){.hero-dev.hero-solo{width:min(360px,80vw)}}
-.hero-dev.hero-big{aspect-ratio:880/1600;max-width:none;width:auto;height:min(84svh,1060px);justify-self:center;align-self:center}
-.hero-dev.hero-big img{object-fit:contain;-webkit-mask-image:linear-gradient(#000 72%,transparent 99%);mask-image:linear-gradient(#000 72%,transparent 99%)}
-@media(min-width:861px){#hero{padding:90px 0 40px}}
-@media(max-width:860px){.hero-dev.hero-big{width:auto!important;height:min(46svh,460px)}}
+.hero-stack{position:relative;width:min(1240px,calc(100% - 48px));text-align:center}
+.hero-stack .hero-copy .lede{margin:0 auto;max-width:36em}
+.hero-stack .hero-actions{justify-content:center}
+.hero-stack h1{font-size:clamp(40px,min(5.4vw,7.6svh),84px);margin:16px 0 18px}
+@media(min-width:861px){#hero{padding:92px 0 40px}.hero-stack .hero-actions{margin-top:24px}}
+.hero-stack .core-pair{margin-top:clamp(24px,3.2vw,44px);opacity:0;animation:fade 1.4s 1.3s forwards}
+.hero-stack .core-card canvas{max-height:min(440px,38svh)}
+.hero-stack .cc-body{padding:22px 26px 26px}
+@media(max-width:860px){.hero-stack .core-card canvas{max-height:56vw}}
+@media (prefers-reduced-motion:reduce){.hero-stack .core-pair{opacity:1}}
 .swap{margin:clamp(28px,4vw,48px) auto 0;max-width:1100px}
 .swap canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:22px;background:#000;border:1px solid var(--line)}
 .swap-caps{display:flex;justify-content:center;gap:14px;margin-top:18px;flex-wrap:wrap}
@@ -429,22 +435,34 @@ footer{overflow:hidden;padding-bottom:0!important}
 <!-- HERO -->
 <section id="hero">
   <div class="hero-glow"></div>
-  <div class="hero-grid">
+  <div class="hero-stack">
     <div class="hero-copy">
       <div class="eyebrow"><span class="dot"></span>Ohnera · Breath and heart · Wellness</div>
       <h1 class="h-xl">
         <span class="w"><span>Breath&nbsp;and&nbsp;heart,</span></span><br>
         <span class="w"><span style="animation-delay:.15s">in&nbsp;sync.</span></span>
       </h1>
-      <p class="lede">Ohnera reads your breath and listens to your heart, close to the source, and brings both into one calm picture of you. Two small cores, a family of devices, one app.</p>
+      <p class="lede">Two small cores do the sensing. One reads the air you breathe out, one listens at your chest. Every Ohnera device carries one of them, and one app brings both into one calm picture of you.</p>
       <div class="hero-actions">
         <a href="#join" class="btn btn-o">Join the early list</a>
         <a href="#together" class="btn btn-g">See how it fits together</a>
       </div>
     </div>
-    <div class="hero-dev hero-big"><img src="assets/home-hero-2x.jpg" width="880" height="1600" alt="Ohnera Uwem breath handheld standing beside Ohnera Obi, its display showing a heart wave"></div>
+    <div class="core-pair">
+      <article class="core-card">
+        <canvas class="loopseq" width="700" height="700" data-src="assets/uwem/explode/f_###.jpg" data-n="48" data-fps="12" data-hold="1400" data-zoom="1.3" data-cy="0.52" role="img" aria-label="Ohnera Uwem opening to show the breath core in its middle"></canvas>
+        <div class="cc-body"><span class="cc-kind b">Breath core</span><h3>Reads the air you breathe out.</h3>
+        <p>64 tiny sensors turn your breath into a simple read on how your body is using fuel.</p>
+        <div class="cc-rides"><span>Rides in</span><a href="uwem.html">Uwem, at home</a><a href="odudu.html">Odudu, in training</a></div></div>
+      </article>
+      <article class="core-card">
+        <canvas class="loopseq" width="700" height="700" data-src="assets/obi/explode/f_###.jpg" data-n="48" data-fps="12" data-hold="1400" data-zoom="1.7" data-cy="0.5" role="img" aria-label="The heart core opening to show its layers"></canvas>
+        <div class="cc-body"><span class="cc-kind h">Heart core</span><h3>Listens at your chest.</h3>
+        <p>A sensitive microphone follows your heartbeat and the slow rise and fall of your breathing.</p>
+        <div class="cc-rides"><span>Rides in</span><a href="obi.html">Obi patch or band</a><a href="eka.html">Eka belt</a><a href="kola.html">Kola, for clinicians</a></div></div>
+      </article>
+    </div>
   </div>
-  <div class="scroll-hint">Scroll<i></i></div>
 </section>
 
 <!-- CORES -->
@@ -453,20 +471,7 @@ footer{overflow:hidden;padding-bottom:0!important}
     <div class="eyebrow reveal">The platform</div>
     <h2 class="h-l reveal d1" style="margin:22px auto 0;max-width:13em">Two small cores. One family.</h2>
     <p class="lede reveal d2" style="margin:22px auto 0;max-width:34em">Everything that senses lives in a small core. The core moves between devices, and every device shares the same app, the same base and the same timeline.</p>
-    <div class="core-pair">
-      <article class="core-card reveal">
-        <canvas class="loopseq" width="700" height="700" data-src="assets/uwem/explode/f_###.jpg" data-n="48" data-fps="12" data-hold="1400" data-zoom="1.3" data-cy="0.52" role="img" aria-label="Ohnera Uwem opening to show the breath core in its middle"></canvas>
-        <div class="cc-body"><span class="cc-kind b">Breath core</span><h3>Reads the air you breathe out.</h3>
-        <p>64 tiny sensors turn your breath into a simple read on how your body is using fuel.</p>
-        <div class="cc-rides"><span>Rides in</span><a href="uwem.html">Uwem, at home</a><a href="odudu.html">Odudu, in training</a></div></div>
-      </article>
-      <article class="core-card reveal d1">
-        <canvas class="loopseq" width="700" height="700" data-src="assets/obi/explode/f_###.jpg" data-n="48" data-fps="12" data-hold="1400" data-zoom="1.7" data-cy="0.5" role="img" aria-label="The heart core opening to show its layers"></canvas>
-        <div class="cc-body"><span class="cc-kind h">Heart core</span><h3>Listens at your chest.</h3>
-        <p>A sensitive microphone follows your heartbeat and the slow rise and fall of your breathing.</p>
-        <div class="cc-rides"><span>Rides in</span><a href="obi.html">Obi patch or band</a><a href="eka.html">Eka belt</a><a href="kola.html">Kola, for clinicians</a></div></div>
-      </article>
-    </div>
+    <div style="height:clamp(20px,3vw,32px)"></div>
     <div class="swap reveal">
       <canvas class="loopseq" id="swapSeq" width="1280" height="720" data-src="assets/home/cores/f_###.jpg" data-n="48" data-fps="9" data-hold="1400" data-zoom="1" data-cy="0.5" role="img" aria-label="The breath core lifts out of Uwem and slides into the Odudu mask, then the heart core moves from the Obi patch into the Eka belt"></canvas>
       <div class="swap-caps"><p class="b on" data-from="0" data-to="25"><b>Breath core</b>Lifts out of Uwem and slides into Odudu.</p><p class="h" data-from="25" data-to="48"><b>Heart core</b>Moves from the Obi patch into the Eka belt.</p></div>
