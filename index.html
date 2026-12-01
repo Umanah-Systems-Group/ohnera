@@ -288,6 +288,8 @@ footer{border-top:1px solid var(--line);padding:60px 0 50px;color:var(--stone);f
 .foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
 .foot nav{position:static;display:flex;gap:22px}
 .foot nav a{text-decoration:none}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap}.foot-links a{text-decoration:none}.foot-links a:hover{color:#fff}
+@media(max-width:860px){.foot{flex-direction:column;align-items:center;text-align:center;gap:22px}.foot-links{justify-content:center;gap:14px 20px}.disclaimer{margin-left:auto;margin-right:auto;text-align:center}}
 .disclaimer{margin-top:36px;max-width:60em;line-height:1.7;font-size:12px;color:#6e6a64}
 .hero-dev{aspect-ratio:840/1043;width:100%;max-width:540px;justify-self:center}@media(max-width:860px){.hero-dev{width:min(290px,70vw)!important}}
 .hero-dev img{-webkit-mask-image:radial-gradient(ellipse 66% 64% at 52% 50%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 66% 64% at 52% 50%,#000 50%,transparent 100%)}
@@ -718,8 +720,8 @@ footer{overflow:hidden;padding-bottom:0!important}
   <canvas class="gold-dust" aria-hidden="true"></canvas>
   <div class="aw-in">
     <p class="aw-kicker reveal">Defense innovation marketplace</p>
-    <h2 class="aw-h reveal d1" id="aw-h">Assessed as Awardable.</h2>
-    <p class="aw-lead reveal d2">Ohnera, built by an elite team of founders, was assessed as Awardable on the CDAO Tradewinds Solutions Marketplace.</p>
+    <h2 class="aw-h reveal d1" id="aw-h">Built by an Awardable team.</h2>
+    <p class="aw-lead reveal d2">Ohnera is built by an elite team of founders whose solutions have been assessed as Awardable on the CDAO Tradewinds Solutions Marketplace.</p>
     <a class="aw-badge reveal d2" href="https://www.tradewindai.com" target="_blank" rel="noopener">
       <span class="aw-orbit" aria-hidden="true"><i></i><i></i><b></b></span>
       <span class="aw-tile"><img src="assets/badge-tradewinds-awardable.png" width="196" height="196" alt="Awardable badge, CDAO Tradewinds Solutions Marketplace"></span>
@@ -1092,13 +1094,13 @@ footer{overflow:hidden;padding-bottom:0!important}
   </div>
 </section>
 
-<footer>
+<footer class="ofoot">
   <div class="wrap">
     <div class="foot">
-      <a href="#hero" class="logo" style="color:#F2F0EC" aria-label="Ohnera"><svg viewBox="10 44 375 112" aria-hidden="true"><use href="#wordmark"/></svg></a>
-      <nav><a href="platform.html">Platform</a><a href="uwem.html">Uwem</a><a href="odudu.html">Odudu</a><a href="obi.html">Obi</a><a href="eka.html">Eka</a><a href="kola.html">Kola</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><span>A Umanah Systems Group company</span></nav>
+      <a href="index.html" class="logo" style="color:#F2F0EC" aria-label="Ohnera home"><svg viewBox="10 44 375 112" aria-hidden="true"><use href="#wordmark"/></svg></a>
+      <div class="foot-links"><a href="platform.html">Platform</a><a href="uwem.html">Uwem</a><a href="odudu.html">Odudu</a><a href="obi.html">Obi</a><a href="eka.html">Eka</a><a href="kola.html">Kola</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><span>A Umanah Systems Group company</span></div>
     </div>
-    <p class="disclaimer">Ohnera wellness products are designed for general wellness and lifestyle use. They are not medical devices and are not intended to diagnose, treat, cure or prevent any disease. Ohnera Clinical products are in development and are not available for sale. Product images are design concepts and may change. Charts and app screens show illustrative sample data. © 2026 Ohnera.</p>
+    <p class="disclaimer">Ohnera wellness products are designed for general wellness and lifestyle use. They are not medical devices and are not intended to diagnose, treat, cure or prevent any disease. Ohnera Clinical products are in development, have not been cleared by the FDA and are not available for sale. Product images are design concepts and may change. Charts, signals and app screens show illustrative sample data. © 2026 Ohnera.</p>
   </div>
   <div class="mega" aria-hidden="true">OHNERA</div>
 </footer>
