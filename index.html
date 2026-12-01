@@ -599,6 +599,29 @@ footer{overflow:hidden;padding-bottom:0!important}
   .raise-in::before{animation:none;display:none}
   .loop-rail i{transform:scaleX(1)!important}
 }
+
+/* phones and tablets: story sections centered and symmetrical */
+@media(max-width:860px){
+  .loop-card,.ben-txt,.how-head,.how-txt,.intel,#box .box-grid>div:last-child,.box-list li,.raise-in,#faq h2{text-align:center}
+  .loop-card h3,.loop-card p{margin-left:auto;margin-right:auto}
+  .loop-n{margin:18px 0 6px}
+  .ben-txt h3{max-width:14em;margin-left:auto;margin-right:auto}
+  .ben-txt p{margin:0 auto;max-width:30em}
+  .how-head h2{margin-left:auto;margin-right:auto}
+  .how-txt p{margin:0 auto}
+  .how-txt ul{align-items:center}
+  .intel svg{display:block;margin:0 auto}
+  .intel p{max-width:30em;margin:0 auto}
+  .box-list li{align-items:center}
+  .raise-in{flex-direction:column;justify-content:center}
+  .raise-in p{margin:0 auto}
+  .link-label,.state{text-align:center}
+  .chips li{justify-content:center}
+  .chips li b{min-width:0}
+  .state em{text-align:center}
+  .raise-in .btn{justify-content:center;text-align:center;padding:15px 22px}
+}
+@media(max-width:400px){.raise-in .btn{font-size:14px;padding:14px 18px}}
 </style>
 </head>
 <body>
