@@ -1,4 +1,4 @@
-/* Ohnera shared styles for the platform and product pages */
+/* Unwanah shared styles for the platform and product pages */
 :root{
   --ink:#000;--ink2:#0d0e0f;--ink3:#16181a;--line:rgba(255,255,255,.09);
   --paper:#f4f1ec;--paper2:#ebe6df;--stone:#8d877f;--char:#1b1a18;
@@ -45,7 +45,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:500;letter-spacing:-.035em;li
 #nav.light.solid{background:rgba(244,241,236,.84);border-bottom-color:rgba(0,0,0,.08)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
 .logo{display:flex;align-items:center;text-decoration:none}
-.logo svg{height:40px;width:auto;aspect-ratio:375/112}
+.logo svg{height:40px;width:auto;aspect-ratio:437/112}
 .nav-links{display:flex;gap:28px;list-style:none;font-size:14px}
 .nav-links a{text-decoration:none;opacity:.7;transition:opacity .2s;white-space:nowrap}
 .nav-links a:hover,.nav-links a.cur{opacity:1}
@@ -323,7 +323,7 @@ footer{overflow:hidden;padding-bottom:0!important}
 @media(max-width:860px){.seq.wide .seq-stage{--ch:calc((100vw - 24px) / var(--arn))}.seq.wide .seq-stage canvas{width:calc(100vw - 24px);margin-top:var(--top)}
 .seq.wide .seq-cap{left:20px!important;right:20px!important;width:auto;bottom:auto;transform:translateY(26px)}.seq.wide .seq-cap.on{transform:none}}
 @media(max-width:860px){.seq.wide .seq-stage{--top:200px}}
-/* Wide scroll sequences (Odudu): heading, device and words each get their own row, at every screen size,
+/* Wide scroll sequences (Ukeme): heading, device and words each get their own row, at every screen size,
    so the words can never sit on the product. The device fills whatever height is left. */
 .seq.wide .seq-stage{display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:100%;justify-items:center;align-items:center;place-items:initial;padding:138px 0 60px;row-gap:12px}
 .seq.wide .seq-head{grid-area:1/1;position:relative;top:auto;justify-self:center}

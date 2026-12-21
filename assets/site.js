@@ -1,4 +1,4 @@
-/* Ohnera shared page behaviour: nav, reveals, pinned scroll scenes, live waves */
+/* Unwanah shared page behaviour: nav, reveals, pinned scroll scenes, live waves */
 (()=>{
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const clamp=v=>Math.min(1,Math.max(0,v));
