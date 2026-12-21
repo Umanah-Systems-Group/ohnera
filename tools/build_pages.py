@@ -52,7 +52,7 @@ def head(title, desc, url):
 <meta property="og:url" content="https://unwanah.com/{url}">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
-<meta property="og:image" content="https://unwanah.com/og-image.png?v=7">
+<meta property="og:image" content="https://unwanah.com/og-image.png?v=8">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://unwanah.com/{url}">
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
